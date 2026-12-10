@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it">
-<head><script>document.documentElement.classList.add("js")</script>
+<head><meta name="description" content="Splash, Bologna: servizi su misura per piccole attività, aziende e studi. Siti, preventivi, prenotazioni, menu digitali, aree clienti e messaggi fatti per la tua attività."><script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Splash — Servizi su misura per piccole attività</title>
@@ -885,7 +885,8 @@ footer .c>div:first-child{perspective:900px}
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function loop(now) { if (!vis) return; draw(now); if (!RM) requestAnimationFrame(loop); }
-  requestAnimationFrame(function (n) { draw(n); cv.style.opacity = '1'; if (!RM) requestAnimationFrame(loop); });
+  draw(performance.now()); cv.style.opacity = '1';
+  if (!RM) requestAnimationFrame(loop);
 })();
 
 </script>
