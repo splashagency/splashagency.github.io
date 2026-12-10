@@ -638,19 +638,11 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
     if (FORM_ENDPOINT) {
       data._subject = 'Nuova richiesta dal sito Splash: ' + (data.attivita || data.nome);
       data._template = 'table'; data._captcha = 'false';
-      var bs = $('#bSend'), lbl = bs.innerHTML;
-      bs.disabled = true; bs.innerHTML = 'Invio in corso…';
-      var fallback = function () {
-        var body = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; }).map(function (k) { return k.toUpperCase() + ': ' + data[k]; }).join('\n');
-        window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Il mio prima — ' + (data.attivita || data.nome)) + '&body=' + encodeURIComponent(body);
-        done();
-      };
-      var ctl = window.AbortController ? new AbortController() : null;
-      var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 40000);
-      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw 0; }); })
-        .then(function () { clearTimeout(tm); done(); })
-        .catch(function () { clearTimeout(tm); bs.disabled = false; bs.innerHTML = lbl; fallback(); });
+      if (/@/.test(data.contatto || '')) { data._replyto = data.contatto; data.email = data.contatto; }
+      try {
+        fetch(FORM_ENDPOINT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) }).catch(function () {});
+      } catch (e) {}
+      done();
     } else {
       var body = Object.keys(data).map(function (k) { return k.toUpperCase() + ': ' + data[k]; }).join('\n');
       window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Il mio prima — ' + (data.attivita || data.nome)) + '&body=' + encodeURIComponent(body);
