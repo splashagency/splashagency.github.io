@@ -561,7 +561,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
   // ===== CONFIGURA QUI =====
   var POSTI_TOTALI = 5;          // nuovi progetti che accettate ogni mese
   var POSTI_OCCUPATI = 0;        // quanti sono già presi questo mese
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/assistenzasplash@gmail.com';        // es. 'https://formspree.io/f/abcdwxyz' — se vuoto apre l'email
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxQwO5EK-E7MzofROWayPDUy5L8g1_lmF9ebrwGO6Gp-7cj3o29TQwy-6T_Og1DwhXP/exec';        // es. 'https://formspree.io/f/abcdwxyz' — se vuoto apre l'email
   var EMAIL = 'assistenzasplash@gmail.com';
   // =========================
   var $ = function (q, r) { return (r || document).querySelector(q); };
@@ -676,27 +676,8 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
       $('#doneMsg').textContent = 'Grazie' + (data.nome ? ', ' + data.nome.split(' ')[0] : '') + '. La tua storia è arrivata. Ti contattiamo entro 24 ore lavorative per parlare del tuo dopo.';
     };
     if (FORM_ENDPOINT) {
-      var mail = {
-        '_subject': '🟦 Nuova richiesta Splash: ' + data.attivita + ' (' + data.settore + ')',
-        '_template': 'box',
-        '_captcha': 'false',
-        'Attività': data.attivita,
-        'Settore': data.settore,
-        'Persone che ci lavorano': data.persone,
-        'Cosa pesa di più': data.problemi,
-        'La sua giornata, in parole sue': data.situazione,
-        'Cosa vorrebbe tra tre mesi': data.obiettivo,
-        'Nome e cognome': data.nome,
-        'Contatto': data.contatto,
-        'Preferisce essere contattato': data.preferenza,
-        'Inviata il': new Date().toLocaleString('it-IT', { dateStyle: 'full', timeStyle: 'short' })
-      };
-      if (/@/.test(data.contatto || '')) {
-        mail._replyto = data.contatto; mail.email = data.contatto;
-        mail._autoresponse = 'Ciao ' + (data.nome || '').split(' ')[0] + ', abbiamo ricevuto la tua storia. Una persona del team Splash la legge e ti ricontatta entro 24 ore lavorative. A presto! Il team Splash';
-      }
       try {
-        fetch(FORM_ENDPOINT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(mail) }).catch(function () {});
+        fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(function () {});
       } catch (e) {}
       done();
     } else {
