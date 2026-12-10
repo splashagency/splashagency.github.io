@@ -95,6 +95,11 @@ header a.nl,header nav a{position:relative}
 header a.act{color:#FFFFFF!important}
 header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--a)}
 #top h1{font-size:clamp(52px,6.4vw,104px)!important}
+.req{color:#D93025;font-weight:700}
+.fi.bad{border-color:#D93025!important;box-shadow:0 0 0 3px rgba(217,48,37,.12)}
+.cg.bad{outline:2px solid rgba(217,48,37,.55);outline-offset:6px;border-radius:14px}
+.ferr{margin:14px 0 0;color:#D93025;font-size:15px;font-weight:600;line-height:1.4}
+.ferr:empty{display:none}
 
 </style>
 </head>
@@ -461,20 +466,20 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 48px"><div class="bar" data-on="si" style="height: 5px; border-radius: 3px; background: #E5E5EA; transition: background .4s"></div><div class="bar" data-on="no" style="height: 5px; border-radius: 3px; background: #E5E5EA; transition: background .4s"></div><div class="bar" data-on="no" style="height: 5px; border-radius: 3px; background: #E5E5EA; transition: background .4s"></div></div>
 <div class="fs pop" data-step="1" style="display: flex; flex-direction: column; gap: 36px">
 <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Partiamo da te. <span class="se" style="font-weight: 400">Che attività hai?</span></h3>
-<div><label class="lb" for="f-biz">Nome dell'attività</label><input id="f-biz" name="attivita" class="fi" type="text" placeholder="Es. Trattoria da Ilario"></div>
-<div><span class="lb">Di cosa ti occupi?</span><div class="cg" data-name="settore" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Ristorazione</button><button type="button" class="chip" data-on="no" aria-pressed="false">Studio o professionista</button><button type="button" class="chip" data-on="no" aria-pressed="false">Bellezza e benessere</button><button type="button" class="chip" data-on="no" aria-pressed="false">Commercio</button><button type="button" class="chip" data-on="no" aria-pressed="false">Ospitalità</button><button type="button" class="chip" data-on="no" aria-pressed="false">Artigianato e officine</button><button type="button" class="chip" data-on="no" aria-pressed="false">Azienda e produzione</button><button type="button" class="chip" data-on="no" aria-pressed="false">Altro</button></div></div>
-<div><span class="lb">Quante persone ci lavorano?</span><div class="cg" data-name="persone" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Solo io</button><button type="button" class="chip" data-on="no" aria-pressed="false">2–5</button><button type="button" class="chip" data-on="no" aria-pressed="false">6–15</button><button type="button" class="chip" data-on="no" aria-pressed="false">16–50</button></div></div>
+<div><label class="lb" for="f-biz">Nome dell'attività <span class="req" aria-hidden="true">*</span></label><input id="f-biz" required name="attivita" class="fi" type="text" placeholder="Es. Trattoria da Ilario"></div>
+<div><span class="lb">Di cosa ti occupi? <span class="req" aria-hidden="true">*</span></span><div class="cg" data-name="settore" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Ristorazione</button><button type="button" class="chip" data-on="no" aria-pressed="false">Studio o professionista</button><button type="button" class="chip" data-on="no" aria-pressed="false">Bellezza e benessere</button><button type="button" class="chip" data-on="no" aria-pressed="false">Commercio</button><button type="button" class="chip" data-on="no" aria-pressed="false">Ospitalità</button><button type="button" class="chip" data-on="no" aria-pressed="false">Artigianato e officine</button><button type="button" class="chip" data-on="no" aria-pressed="false">Azienda e produzione</button><button type="button" class="chip" data-on="no" aria-pressed="false">Altro</button></div></div>
+<div><span class="lb">Quante persone ci lavorano? <span class="req" aria-hidden="true">*</span></span><div class="cg" data-name="persone" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Solo io</button><button type="button" class="chip" data-on="no" aria-pressed="false">2–5</button><button type="button" class="chip" data-on="no" aria-pressed="false">6–15</button><button type="button" class="chip" data-on="no" aria-pressed="false">16–50</button></div></div>
 </div>
 <div class="fs pop" data-step="2" hidden style="display: flex; flex-direction: column; gap: 36px">
 <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Il tuo prima. <span class="se" style="font-weight: 400">Cosa non funziona?</span></h3>
-<div><span class="lb">Cosa ti pesa di più? Scegli tutto quello che vale.</span><div class="cg" data-name="problemi" data-multi="1" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Mail e messaggi</button><button type="button" class="chip" data-on="no" aria-pressed="false">Appuntamenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Preventivi e documenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Logo e grafica</button><button type="button" class="chip" data-on="no" aria-pressed="false">Menu e listini</button><button type="button" class="chip" data-on="no" aria-pressed="false">Farsi trovare online</button><button type="button" class="chip" data-on="no" aria-pressed="false">Social</button><button type="button" class="chip" data-on="no" aria-pressed="false">Organizzazione interna</button></div></div>
-<div><label class="lb" for="f-story">Raccontaci una giornata tipo, o il momento in cui hai pensato: «così non va».</label><textarea id="f-story" name="situazione" class="fi" rows="6" placeholder="Es. Ogni sera chiudo il locale e passo un'ora a rispondere ai messaggi…"></textarea></div>
+<div><span class="lb">Cosa ti pesa di più? Scegli tutto quello che vale. <span class="req" aria-hidden="true">*</span></span><div class="cg" data-name="problemi" data-multi="1" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Mail e messaggi</button><button type="button" class="chip" data-on="no" aria-pressed="false">Appuntamenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Preventivi e documenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Logo e grafica</button><button type="button" class="chip" data-on="no" aria-pressed="false">Menu e listini</button><button type="button" class="chip" data-on="no" aria-pressed="false">Farsi trovare online</button><button type="button" class="chip" data-on="no" aria-pressed="false">Social</button><button type="button" class="chip" data-on="no" aria-pressed="false">Organizzazione interna</button></div></div>
+<div><label class="lb" for="f-story">Raccontaci una giornata tipo, o il momento in cui hai pensato: «così non va». <span class="req" aria-hidden="true">*</span></label><textarea id="f-story" required name="situazione" class="fi" rows="6" placeholder="Es. Ogni sera chiudo il locale e passo un'ora a rispondere ai messaggi…"></textarea></div>
 </div>
 <div class="fs pop" data-step="3" hidden style="display: flex; flex-direction: column; gap: 32px">
 <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Il tuo dopo. <span class="se" style="font-weight: 400">Come lo immagini?</span></h3>
-<div><label class="lb" for="f-goal">Tra tre mesi, cosa vorresti che fosse diverso?</label><textarea id="f-goal" name="obiettivo" class="fi" rows="4" placeholder="Es. Avere le serate libere e un locale che si presenta bene online"></textarea></div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 260px; min-width: 0"><label class="lb" for="f-name">Nome e cognome</label><input id="f-name" name="nome" class="fi" type="text" autocomplete="name"></div><div style="flex: 1 1 260px; min-width: 0"><label class="lb" for="f-contact">Email o telefono</label><input id="f-contact" name="contatto" class="fi" type="text" autocomplete="email"></div></div>
-<div><span class="lb">Come preferisci essere contattato?</span><div class="cg" data-name="preferenza" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Chiamata</button><button type="button" class="chip" data-on="no" aria-pressed="false">WhatsApp</button><button type="button" class="chip" data-on="no" aria-pressed="false">Email</button><button type="button" class="chip" data-on="no" aria-pressed="false">Di persona</button></div></div>
+<div><label class="lb" for="f-goal">Tra tre mesi, cosa vorresti che fosse diverso? <span class="req" aria-hidden="true">*</span></label><textarea id="f-goal" required name="obiettivo" class="fi" rows="4" placeholder="Es. Avere le serate libere e un locale che si presenta bene online"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 260px; min-width: 0"><label class="lb" for="f-name">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="f-name" required name="nome" class="fi" type="text" autocomplete="name"></div><div style="flex: 1 1 260px; min-width: 0"><label class="lb" for="f-contact">Email o telefono <span class="req" aria-hidden="true">*</span></label><input id="f-contact" required name="contatto" class="fi" type="text" autocomplete="email"></div></div>
+<div><span class="lb">Come preferisci essere contattato? <span class="req" aria-hidden="true">*</span></span><div class="cg" data-name="preferenza" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Chiamata</button><button type="button" class="chip" data-on="no" aria-pressed="false">WhatsApp</button><button type="button" class="chip" data-on="no" aria-pressed="false">Email</button><button type="button" class="chip" data-on="no" aria-pressed="false">Di persona</button></div></div>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E73">Inviando accetti che Splash usi questi dati solo per ricontattarti. Leggi la <a href="#privacy" style="color: #1D1D1F; text-decoration: underline">privacy policy</a>.</p>
 <p id="fmErr" role="alert" style="margin: 0; font-size: 15px; color: #C5221F"></p>
 </div>
@@ -622,14 +627,49 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
       $('#sWho').textContent = ($('#f-name').value || '') + ' · ' + ($('#f-contact').value || '') + ' · ' + (pick('preferenza')[0] || 'come preferisci');
     }
   };
+  var errOf = function (st) {
+    var f = $('.fs[data-step="' + st + '"]'), e = $('.ferr', f);
+    if (!e) { e = document.createElement('p'); e.className = 'ferr'; e.setAttribute('role', 'alert'); f.appendChild(e); }
+    return e;
+  };
+  var mark = function (el, bad) { if (el) el.classList.toggle('bad', !!bad); };
+  var validate = function (st) {
+    var miss = [];
+    var need = function (ok, el, msg) { mark(el, !ok); if (!ok) miss.push(msg); };
+    if (st === 1) {
+      need($('#f-biz').value.trim().length >= 2, $('#f-biz'), 'il nome dell\'attività');
+      need(pick('settore').length > 0, $('.cg[data-name="settore"]'), 'di cosa ti occupi');
+      need(pick('persone').length > 0, $('.cg[data-name="persone"]'), 'quante persone ci lavorano');
+    }
+    if (st === 2) {
+      need(pick('problemi').length > 0, $('.cg[data-name="problemi"]'), 'almeno una cosa che ti pesa');
+      need($('#f-story').value.trim().length >= 20, $('#f-story'), 'qualche riga sulla tua giornata (almeno 20 caratteri)');
+    }
+    if (st === 3) {
+      var c = $('#f-contact').value.trim();
+      var okC = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c) || c.replace(/\D/g, '').length >= 8;
+      need($('#f-goal').value.trim().length >= 10, $('#f-goal'), 'cosa vorresti che fosse diverso');
+      need($('#f-name').value.trim().length >= 2, $('#f-name'), 'nome e cognome');
+      need(okC, $('#f-contact'), 'una email o un numero di telefono validi');
+      need(pick('preferenza').length > 0, $('.cg[data-name="preferenza"]'), 'come preferisci essere contattato');
+    }
+    var e = errOf(st);
+    e.textContent = miss.length ? 'Manca ancora: ' + miss.join(', ') + '.' : '';
+    if (miss.length) { var first = $('.fs[data-step="' + st + '"] .bad'); if (first && first.focus) first.focus({ preventScroll: true }); }
+    return !miss.length;
+  };
+  $$('.fi').forEach(function (i) { i.addEventListener('input', function () { mark(i, false); }); });
+  $$('.cg').forEach(function (g) { g.addEventListener('click', function () { mark(g, false); }); });
   $('#bNext').addEventListener('click', function () {
-    if (step === 3 && (!$('#f-name').value.trim() || !$('#f-contact').value.trim())) { $('#fmErr').textContent = 'Lasciaci almeno nome e un contatto, così possiamo risponderti.'; return; }
-    $('#fmErr').textContent = ''; step = Math.min(4, step + 1); show();
+    if (!validate(step)) return;
+    if ($('#fmErr')) $('#fmErr').textContent = '';
+    step = Math.min(4, step + 1); show();
     $('#racconta').scrollIntoView({ behavior: 'smooth' });
   });
   $('#bBack').addEventListener('click', function () { step = Math.max(1, step - 1); show(); });
   $('#fm').addEventListener('submit', function (e) {
     e.preventDefault();
+    for (var k = 1; k <= 3; k++) { if (!validate(k)) { step = k; show(); return; } }
     var data = { attivita: $('#f-biz').value, settore: pick('settore').join(''), persone: pick('persone').join(''), problemi: pick('problemi').join(', '), situazione: $('#f-story').value, obiettivo: $('#f-goal').value, nome: $('#f-name').value, contatto: $('#f-contact').value, preferenza: pick('preferenza').join('') };
     var done = function () {
       $('#fmBody').hidden = true; $('#fmDone').hidden = false;
