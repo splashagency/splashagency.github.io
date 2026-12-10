@@ -513,7 +513,7 @@ article{position:relative}
   // ===== CONFIGURA QUI =====
   var POSTI_TOTALI = 5;          // nuovi progetti che accettate ogni mese
   var POSTI_OCCUPATI = 0;        // quanti sono già presi questo mese
-  var FORM_ENDPOINT = '';        // es. 'https://formspree.io/f/abcdwxyz' — se vuoto apre l'email
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/assistenzasplash@gmail.com';        // es. 'https://formspree.io/f/abcdwxyz' — se vuoto apre l'email
   var EMAIL = 'assistenzasplash@gmail.com';
   // =========================
   var $ = function (q, r) { return (r || document).querySelector(q); };
@@ -593,6 +593,8 @@ article{position:relative}
       $('#doneMsg').textContent = 'Grazie' + (data.nome ? ', ' + data.nome.split(' ')[0] : '') + '. La tua storia è arrivata. Ti contattiamo entro 24 ore lavorative per parlare del tuo dopo.';
     };
     if (FORM_ENDPOINT) {
+      data._subject = 'Nuova richiesta dal sito Splash: ' + (data.attivita || data.nome);
+      data._template = 'table'; data._captcha = 'false';
       $('#bSend').disabled = true;
       fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw 0; done(); })
