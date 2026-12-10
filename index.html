@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="it">
+<head><script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splash — Servizi su misura per piccole attività</title>
+<meta name="description" content="Splash trasforma il prima della tua attività: mail, messaggi, menu, grafiche, appuntamenti e preventivi, con un servizio fatto solo per te.">
+<meta property="og:title" content="Splash — Ogni attività ha un prima. Noi siamo il dopo.">
+<meta property="og:description" content="Servizi su misura, uno su uno, per piccole attività.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234A86FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--a:#4A86FF;--x:50}
+[hidden]{display:none!important}
+.sl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73}
+.nm{flex:none;width:32px;height:32px;border-radius:50%;background:#1D1D1F;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+
+body{margin:0;background:#0A0A0A}html{scroll-behavior:smooth}
+a{color:#F5F5F7;text-decoration:none}a:hover{color:#FFFFFF}
+.c{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box}
+.se{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:0;font:600 17px 'Inter Tight',sans-serif;cursor:pointer;transition:transform .3s}.btn:hover{transform:scale(1.04)}
+.sg{min-height:44px;padding:0 24px;border-radius:999px;border:0;background:transparent;color:#A1A1A6;font:600 15px 'Inter Tight',sans-serif;cursor:pointer;transition:all .3s}.sg[data-on="si"]{background:#F5F5F7;color:#0A0A0A}.sg.dp[data-on="si"]{background:var(--a);color:#0A0A0A}
+.chip{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #C7C7CC;background:#FFFFFF;color:#1D1D1F;font:500 16px 'Inter Tight',sans-serif;cursor:pointer;transition:all .25s}.chip[data-on="si"]{background:#1D1D1F;color:#FFFFFF;border-color:#1D1D1F}
+.fi{width:100%;box-sizing:border-box;min-height:52px;padding:14px 18px;border-radius:14px;border:1px solid #C7C7CC;background:#FFFFFF;font:400 17px/1.5 'Inter Tight',sans-serif;color:#1D1D1F;resize:vertical}.fi:focus{outline:2px solid var(--a);outline-offset:1px}
+.lb{display:block;font-size:16px;font-weight:600;margin:0 0 12px;color:#1D1D1F}
+.ba{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3;-webkit-appearance:none;appearance:none}
+.bar[data-on="si"]{background:var(--a)!important}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}details[open] .pl{transform:rotate(45deg)}.pl{transition:transform .3s}
+.ls{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:16px;color:#D1D1D6}.ls li{display:flex;gap:12px}.ls li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--a);margin-top:9px}
+.hc{display:grid;width:270px;background:rgba(20,20,22,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #2A2A2E;border-radius:20px;padding:16px 18px;box-shadow:0 24px 50px rgba(0,0,0,.5)}.hl{grid-area:1/1;display:flex;gap:14px;align-items:center}
+.hx,.hv{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}.hx{background:#3A1515;color:#FF6961}.hv{background:var(--a);color:#0A0A0A}.ht{font-size:16px;font-weight:700}.hs{font-size:13px;color:#8E8E93;margin-top:2px}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}@keyframes xa{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}@keyframes xb{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.fl{animation:fl 6s ease-in-out infinite}.f2{animation-delay:-2s}.f3{animation-delay:-4s}.xa{animation:xa 8s infinite}.xb{animation:xb 8s infinite}.d-1{animation-delay:1s}.d-2{animation-delay:2s}.d-3{animation-delay:3s}
+.pk{display:flex;gap:14px;align-items:center;text-align:left;min-height:64px;padding:14px 18px;border-radius:18px;border:1px solid #2A2A2E;background:transparent;color:#F5F5F7;font:500 17px/1.35 'Inter Tight',sans-serif;cursor:pointer;transition:all .25s}.pk:hover{border-color:#48484A}
+.bx{flex:none;width:26px;height:26px;border-radius:8px;border:1.5px solid #48484A;display:flex;align-items:center;justify-content:center;transition:all .25s}.bx svg{opacity:0}.pk[data-on="si"]{background:#141416;border-color:var(--a)}.pk[data-on="si"] .bx{background:var(--a);border-color:var(--a)}.pk[data-on="si"] .bx svg{opacity:1}
+.sv{background:#141416;border:1px solid #2A2A2E;border-radius:28px;padding:36px 32px;transition:border-color .3s}.sv:hover{border-color:var(--a)}.si{width:56px;height:56px;border-radius:16px;background:#1F2A44;color:var(--a);display:flex;align-items:center;justify-content:center}.sn{margin-top:28px;font-size:14px;color:#8E8E93}.st{margin:6px 0 10px;font-size:30px;letter-spacing:-.03em;font-weight:700}.sp{margin:0 0 24px;font-size:17px;line-height:1.5;color:#A1A1A6}
+.rg{width:100%;height:36px;accent-color:#0A0A0A;margin:14px 0 6px;cursor:pointer}.cx{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid #2A2A2E;background:#111113;color:#F5F5F7;font-size:16px;font-weight:500;transition:border-color .3s}.cx:hover{border-color:var(--a)}
+.dt{width:28px;height:28px;border-radius:50%;border:2px solid #1D1D1F;box-sizing:border-box}.dt[data-on="si"]{background:#1D1D1F}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;color:#1D1D1F;border-radius:28px}.t th,.t td{padding:20px 22px;border-bottom:1px solid #E5E5EA;text-align:left;vertical-align:top;font-size:16px;line-height:1.4}.t thead th{font-size:15px;font-weight:700}.t tbody th{font-weight:700}.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes mq{to{transform:translateX(-50%)}}@keyframes rp{from{transform:scale(.1);opacity:.9}to{transform:scale(1);opacity:0}}@keyframes dr{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes rv{from{opacity:0;transform:translateY(72px)}to{opacity:1;transform:none}}@keyframes lit{from{opacity:.16}to{opacity:1}}@keyframes zm{from{opacity:.3;transform:scale(.9)}to{opacity:1;transform:none}}
+.in{animation:up 1.3s cubic-bezier(.2,.7,.2,1) both}.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.pop{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.mq{animation:mq 38s linear infinite}
+.rp{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--a);animation:rp 6s cubic-bezier(.1,.6,.3,1) infinite}.rp2{animation-delay:1.5s}.rp3{animation-delay:3s}.rp4{animation-delay:4.5s}.drop{animation:dr 3s ease-in-out infinite}
+
+@media (max-width: 700px){.nl{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ===== livello animazioni ===== */
+.ic{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 14px;border-radius:999px;border:1px solid #2A2A2E;background:#111113;color:#D1D1D6;font-size:14px;font-weight:500}
+.ic:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a)}
+#pg{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#4A86FF,#9CC0FF);transform-origin:0 50%;transform:scaleX(0);z-index:50;pointer-events:none}
+.js .rv{opacity:0;transform:translateY(56px);filter:blur(10px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dl,0s)}
+.js .rv.on{opacity:1;transform:none;filter:none}
+.js .zm{opacity:0;transform:perspective(1400px) rotateX(14deg) translateY(80px) scale(.92);transform-origin:50% 100%;transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .zm.on{opacity:1;transform:none}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.wi{display:inline-block;transform:translateY(105%) rotate(4deg);transform-origin:0 100%;transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 55ms + var(--d0,0s))}
+.sp-on .wi{transform:none}
+.js .w{opacity:.16;transition:opacity .25s linear}
+.js .w.lt{opacity:1}
+#top{overflow:hidden}
+#spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(74,134,255,.16),transparent 60%);z-index:0;transition:background .2s}
+.btn,.cx{will-change:translate;transition:transform .3s,translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.btn:hover{box-shadow:0 12px 40px rgba(74,134,255,.35)}
+.sv{position:relative;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.sv:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(74,134,255,.18),transparent 55%);opacity:0;transition:opacity .4s}
+.sv:hover:after{opacity:1}
+article{position:relative}
+.bg-n{position:absolute;right:-1%;top:40px;font-size:clamp(140px,22vw,320px);font-weight:800;letter-spacing:-.08em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(74,134,255,.16);pointer-events:none;user-select:none;z-index:-1;will-change:transform}
+#storie{position:relative;isolation:isolate;overflow:hidden}
+.bf .hd{animation:hp 2.4s ease-in-out infinite}
+@keyframes hp{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 14px rgba(255,255,255,0)}}
+.bf.us .hd{animation:none}
+.mqo{animation:mqo 9s linear infinite}@keyframes mqo{from{transform:translateX(30%)}to{transform:translateX(-100%)}}
+.lt-f{display:inline-block;transform:translateY(60%);opacity:0;transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity 1.2s;transition-delay:calc(var(--i) * 70ms)}
+.sp-on .lt-f{transform:none;opacity:1}
+.cnt{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .zm{opacity:1!important;transform:none!important;filter:none!important}.wi,.lt-f{transform:none!important;opacity:1!important}.js .w{opacity:1}#spot,.bg-n{display:none}}
+
+</style>
+</head>
+<body>
+<div style="background: #0A0A0A; color: #F5F5F7; font-family: 'Inter Tight', Inter, system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(10,10,10,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid #1C1C1E">
+<nav class="c" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 64px">
+<a href="#top" style="display: flex; align-items: center; gap: 2px; font-size: 24px; font-weight: 800; letter-spacing: -.05em">splash<span style="width: 9px; height: 9px; border-radius: 50%; background: var(--a); margin: 9px 0 0 2px"></span></a>
+<div style="display: flex; gap: clamp(14px,3vw,36px); flex-wrap: wrap; align-items: center; font-size: 15px">
+<a href="#servizi" class="nl" style="color: #A1A1A6">Servizi</a>
+<a href="#calcola" class="nl" style="color: #A1A1A6">Calcola</a>
+<a href="#storie" class="nl" style="color: #A1A1A6">Prima e dopo</a>
+<a href="#faq" class="nl" style="color: #A1A1A6">Domande</a>
+<a href="#racconta" class="btn" style="min-height: 40px; padding: 0 18px; font-size: 14px; background: #F5F5F7; color: #0A0A0A">Racconta il tuo caso</a>
+</div>
+</nav>
+</header>
+
+<section id="top" style="position: relative; padding: clamp(80px, 10vw, 140px) 0 100px">
+<div class="c" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 560px; min-width: 0; position: relative; z-index: 1">
+<p class="in" style="margin: 0 0 28px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #D1D1D6; border: 1px solid #2A2A2E; border-radius: 999px; padding: 8px 16px"><span style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #30D158"></span><span>Posti liberi a <span class="js-mese">dicembre</span>: <span class="js-liberi">5</span> su <span class="js-tot">5</span></span></p>
+<h1 class="in d1" style="margin: 0; font-size: clamp(56px, 8vw, 128px); line-height: .94; letter-spacing: -.055em; font-weight: 800">Ogni attività<br>ha un prima.<br><span class="se" style="color: var(--a); font-weight: 400">Noi siamo il dopo.</span></h1>
+<p class="in d2" style="margin: 36px 0 0; max-width: 560px; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #A1A1A6">Mail, messaggi, menu, grafiche, appuntamenti, preventivi. Tutto quello che ti ruba tempo e clienti, lo trasformiamo in un servizio <strong style="color: #F5F5F7">fatto solo per la tua attività</strong>. Tu torni a fare il tuo mestiere.</p>
+<div class="in d3" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px">
+<a href="#racconta" class="btn" style="background: var(--a); color: #0A0A0A">Racconta il tuo prima <span aria-hidden="true">→</span></a>
+<a href="#calcola" class="btn" style="border: 1px solid #3A3A3C; color: #F5F5F7">Quanto ti costa oggi?</a>
+</div>
+<div class="in d3" style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; font-size: 15px; color: #A1A1A6">
+<span style="display: inline-flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prima analisi gratuita</span>
+<span style="display: inline-flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Nessun pacchetto standard</span>
+<span style="display: inline-flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Un referente fisso</span>
+</div>
+</div>
+<div class="in d2" aria-hidden="true" style="flex: 1 1 420px; min-width: 0; position: relative; height: 560px">
+<div style="position: absolute; left: 50%; top: 50%; width: 560px; height: 560px; margin: -280px 0 0 -280px"><div class="rp"></div><div class="rp rp2"></div><div class="rp rp3"></div><div class="rp rp4"></div><div class="drop" style="position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--a)"></div></div>
+<div class="fl" style="position: absolute; left: 0; top: 30px"><div class="hc"><div class="xa hl"><span class="hx">!</span><div><div class="ht">Disegni persi nelle mail</div><div class="hs">Torneria · preventivi in Excel</div></div></div><div class="xb hl"><span class="hv">✓</span><div><div class="ht">Preventivi ordinati</div><div class="hs">Ogni richiesta con il suo disegno</div></div></div></div></div>
+<div class="fl f2" style="position: absolute; right: 0; top: 150px"><div class="hc"><div class="xa d-1 hl"><span class="hx">!</span><div><div class="ht">9 chiamate perse</div><div class="hs">Autofficina · sabato, 9:00</div></div></div><div class="xb d-1 hl"><span class="hv">✓</span><div><div class="ht">Prenotazioni online</div><div class="hs">Promemoria revisione su WhatsApp</div></div></div></div></div>
+<div class="fl f3" style="position: absolute; left: 20px; top: 300px"><div class="hc"><div class="xa d-2 hl"><span class="hx">!</span><div><div class="ht">Menu del 2009</div><div class="hs">Trattoria · prezzi corretti a penna</div></div></div><div class="xb d-2 hl"><span class="hv">✓</span><div><div class="ht">Menu nuovo in 3 lingue</div><div class="hs">Con QR su ogni tavolo</div></div></div></div></div>
+<div class="fl f2" style="position: absolute; right: 10px; top: 430px"><div class="hc"><div class="xa d-3 hl"><span class="hx">!</span><div><div class="ht">Messaggi alle 2:10</div><div class="hs">B&amp;B · ospiti che non trovano la porta</div></div></div><div class="xb d-3 hl"><span class="hv">✓</span><div><div class="ht">Guida inviata in automatico</div><div class="hs">E tu dormi</div></div></div></div></div>
+</div>
+</div>
+</section>
+<div style="border-top: 1px solid #1C1C1E; border-bottom: 1px solid #1C1C1E; padding: 28px 0; overflow: hidden" aria-hidden="true">
+<div class="mq" style="display: flex; width: max-content; gap: 56px; font-size: 28px; font-weight: 500; letter-spacing: -.02em; color: #8E8E93; white-space: nowrap">
+<span>Trattorie</span><span style="color: var(--a)">●</span><span>Aziende metalmeccaniche</span><span style="color: var(--a)">●</span><span>Autofficine</span><span style="color: var(--a)">●</span><span>B&amp;B</span><span style="color: var(--a)">●</span><span>Saloni e barbieri</span><span style="color: var(--a)">●</span><span>Officine</span><span style="color: var(--a)">●</span><span>Studi tecnici</span><span style="color: var(--a)">●</span><span>Negozi</span><span style="color: var(--a)">●</span><span>Studi professionali</span><span style="color: var(--a)">●</span>
+<span>Trattorie</span><span style="color: var(--a)">●</span><span>Aziende metalmeccaniche</span><span style="color: var(--a)">●</span><span>Autofficine</span><span style="color: var(--a)">●</span><span>B&amp;B</span><span style="color: var(--a)">●</span><span>Saloni e barbieri</span><span style="color: var(--a)">●</span><span>Officine</span><span style="color: var(--a)">●</span><span>Studi tecnici</span><span style="color: var(--a)">●</span><span>Negozi</span><span style="color: var(--a)">●</span><span>Studi professionali</span><span style="color: var(--a)">●</span>
+</div>
+</div>
+
+<section id="riconosci" style="padding: 140px 0 120px">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Test di 30 secondi</p>
+<h2 class="rv" style="margin: 0 0 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px">Ti riconosci? <span class="se" style="color: #8E8E93; font-weight: 400">Sii sincero.</span></h2>
+<p class="rv" style="margin: 0 0 56px; max-width: 620px; font-size: 20px; line-height: 1.5; color: #A1A1A6">Tocca le frasi che descrivono la tua settimana. Nessuno ti vede, ma il risultato potrebbe sorprenderti.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 2 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Rispondo a mail e messaggi anche la sera o nel weekend</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Ripeto le stesse risposte ai clienti ogni giorno</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Il mio logo o il mio menu hanno più di cinque anni</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Perdo appuntamenti o clienti che non si presentano</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Faccio i preventivi copiando da vecchi documenti</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Sui social non pubblico da mesi</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Se cerco la mia attività su Google, non mi piace quello che vedo</span></button>
+<button type="button" class="pk" data-on="no" aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>Penso spesso: «dovrei sistemare, ma non ho tempo»</span></button>
+
+</div>
+<div class="rv" style="flex: 1 1 320px; min-width: 0; position: sticky; top: 96px; background: #141416; border: 1px solid #2A2A2E; border-radius: 28px; padding: 36px">
+<div style="font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93">Il tuo risultato</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin: 12px 0 8px"><span style="font-size: 96px; font-weight: 800; letter-spacing: -.06em; line-height: 1; color: var(--a)"><span id="painCount">0</span></span><span style="font-size: 24px; color: #8E8E93">su 8</span></div>
+<div style="height: 6px; border-radius: 3px; background: #2A2A2E; overflow: hidden"><div id="painBar" style="height: 100%; width: 0%; background: var(--a); transition: width .5s cubic-bezier(.2,.7,.2,1)"></div></div>
+<p style="margin: 24px 0 0; font-size: 20px; line-height: 1.45; font-weight: 600"><span id="painVerdict">Tocca le frasi in cui ti riconosci.</span></p>
+<a href="#racconta" class="btn" style="margin-top: 28px; width: 100%; box-sizing: border-box; background: #F5F5F7; color: #0A0A0A">Voglio il mio dopo <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+</section>
+<section style="padding: 100px 0 140px">
+<div class="c">
+<p style="margin: 0; font-size: clamp(36px, 5.2vw, 74px); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; max-width: 1120px"><span class="w">Non </span><span class="w">ti </span><span class="w">vendiamo </span><span class="w">un </span><span class="w">pacchetto. </span><span class="w">Ascoltiamo </span><span class="w">il </span><span class="w">tuo </span><span class="w">problema, </span><span class="w">lo </span><span class="w">smontiamo </span><span class="w">pezzo </span><span class="w">per </span><span class="w">pezzo </span><span class="w">e </span><span class="w">costruiamo </span><span class="w">la </span><span class="w">soluzione </span><span class="w">che </span><span class="w">serve </span><span class="w">a </span><span class="w">te. </span><span class="w se" style="color: var(--a)">A nessun altro.</span></p>
+</div>
+</section>
+<section id="servizi" style="padding: 140px 0 120px; border-top: 1px solid #1C1C1E">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Cosa facciamo</p>
+<h2 class="rv" style="margin: 0 0 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px">Tutto quello che non è il tuo mestiere. <span class="se" style="color: #8E8E93; font-weight: 400">Lo facciamo noi.</span></h2>
+<p class="rv" style="margin: 0 0 64px; max-width: 680px; font-size: 20px; line-height: 1.5; color: #A1A1A6">Quattro aree, infinite combinazioni. Non scegli da un listino: prendiamo solo i pezzi che servono alla tua attività e li costruiamo su di te.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle></svg></div><div class="sn">01</div><h3 class="st">Immagine</h3><p class="sp">Come ti vedono i clienti, dalla vetrina allo smartphone.</p><ul class="ls"><li>Logo, colori e identità</li><li>Menu e listini riscritti</li><li>Grafiche per social e vetrina</li><li>Volantini, insegne, biglietti</li></ul></div>
+<div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></div><div class="sn">02</div><h3 class="st">Comunicazione</h3><p class="sp">Una segreteria che risponde come risponderesti tu.</p><ul class="ls"><li>Mail e WhatsApp gestiti</li><li>Risposte pronte nel tuo tono</li><li>Messaggi in più lingue</li><li>Richiesta di recensioni</li></ul></div>
+<div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></div><div class="sn">03</div><h3 class="st">Organizzazione</h3><p class="sp">Meno caos, meno dimenticanze, meno telefonate.</p><ul class="ls"><li>Prenotazioni e promemoria</li><li>Preventivi col tuo marchio</li><li>Checklist e procedure</li><li>Automazioni per i lavori ripetitivi</li></ul></div>
+<div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path></svg></div><div class="sn">04</div><h3 class="st">Presenza online</h3><p class="sp">Farti trovare da chi ti sta già cercando.</p><ul class="ls"><li>Sito semplice e veloce</li><li>Scheda Google curata</li><li>Profili social impostati</li><li>Calendario dei contenuti</li></ul></div>
+</div>
+<div class="rv" style="margin-top: 16px; border-radius: 28px; padding: clamp(32px, 4vw, 56px); background: #141416; border: 1px solid #2A2A2E; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0"><div style="font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--a); margin-bottom: 14px">Il nostro vantaggio</div><div style="font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700">Intelligenza artificiale per lavorare veloce. <span class="se" style="font-weight: 400; color: #A1A1A6">Persone vere per lavorare bene.</span></div><p style="margin: 16px 0 0; font-size: 18px; line-height: 1.55; color: #A1A1A6">Usiamo gli strumenti più nuovi per fare in giorni quello che un'agenzia fa in settimane. Ogni cosa però la pensa, la controlla e la firma una persona che conosce la tua attività.</p></div>
+<a href="#racconta" class="btn" style="background: var(--a); color: #0A0A0A">Parliamone <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+<section id="calcola" style="background: var(--a); color: #0A0A0A; padding: 140px 0; border-radius: 48px">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase">Il conto che nessuno fa</p>
+<h2 class="rv" style="margin: 0 0 20px; font-size: clamp(44px, 6.4vw, 96px); line-height: .98; letter-spacing: -.05em; font-weight: 800; max-width: 1050px">Quanto ti costa il tuo prima? <span class="se" style="font-weight: 400">Facciamo due conti.</span></h2>
+<p class="rv" style="margin: 0 0 56px; max-width: 640px; font-size: 20px; line-height: 1.5">Le ore passate su mail, telefonate e grafiche fatte di corsa non arrivano mai in fattura. Per questo nessuno le conta. Proviamo noi.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 420px; min-width: 0; background: rgba(255,255,255,.28); border-radius: 32px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><label for="c-ore" style="font-size: 18px; font-weight: 600">Ore a settimana su cose che non sono il tuo lavoro</label><span style="font-size: 36px; font-weight: 800; letter-spacing: -.04em"><span id="oreOut">8</span></span></div><input id="c-ore" class="rg" type="range" min="1" max="30" value="8"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>1 ora</span><span>30 ore</span></div></div>
+<div><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><label for="c-val" style="font-size: 18px; font-weight: 600">Quanto vale un'ora del tuo lavoro</label><span style="font-size: 36px; font-weight: 800; letter-spacing: -.04em"><span id="valOut">25</span> €</span></div><input id="c-val" class="rg" type="range" min="10" max="100" step="5" value="25"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>10 €</span><span>100 €</span></div></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #0A0A0A; color: #F5F5F7; border-radius: 32px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+<div><div style="font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93">Il tuo prima ti costa</div><div style="font-size: clamp(56px, 7vw, 104px); font-weight: 800; letter-spacing: -.06em; line-height: 1; margin-top: 12px; color: var(--a)"><span id="annuo">10.400</span> €</div><div style="font-size: 20px; color: #A1A1A6; margin-top: 8px">all'anno, cioè <strong style="color: #F5F5F7"><span id="mensile">867</span> € al mese</strong></div></div>
+<div style="display: flex; gap: 16px; align-items: center; background: #1C1C1F; border-radius: 20px; padding: 18px 20px"><span style="font-size: 40px; font-weight: 800; letter-spacing: -.05em"><span id="giornate">52</span></span><span style="font-size: 16px; line-height: 1.4; color: #D1D1D6">giornate lavorative all'anno spese su cose che potresti non fare più.</span></div>
+<a href="#racconta" class="btn" style="background: var(--a); color: #0A0A0A">Voglio riprendermi questo tempo <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 14px">Stima calcolata sulle 52 settimane dell'anno e su giornate da 8 ore.</p>
+</div>
+</section>
+<section id="metodo" style="padding: 160px 0 120px">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Il metodo</p>
+<h2 class="rv" style="margin: 0 0 80px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 700; max-width: 900px">Dal prima al dopo. <span class="se" style="color: #8E8E93">In quattro passi.</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: #1C1C1E; border-radius: 28px; overflow: hidden">
+<div class="rv" style="background: #0F0F11; padding: 44px 36px 52px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 64px; font-weight: 700; letter-spacing: -.06em; color: var(--a); line-height: 1">01</span><h3 style="margin: 0; font-size: 28px; letter-spacing: -.03em; font-weight: 600">Ascoltiamo il tuo prima</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A1A1A6">Ci racconti la tua giornata, i tuoi problemi, quello che non sopporti più. Se serve, veniamo a vedere di persona.</p></div>
+<div class="rv" style="background: #0F0F11; padding: 44px 36px 52px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 64px; font-weight: 700; letter-spacing: -.06em; color: var(--a); line-height: 1">02</span><h3 style="margin: 0; font-size: 28px; letter-spacing: -.03em; font-weight: 600">Disegniamo il tuo dopo</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A1A1A6">Ti proponiamo il piano più adatto a te: cosa facciamo, in che tempi, a che prezzo. Scritto, chiaro, senza sorprese.</p></div>
+<div class="rv" style="background: #0F0F11; padding: 44px 36px 52px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 64px; font-weight: 700; letter-spacing: -.06em; color: var(--a); line-height: 1">03</span><h3 style="margin: 0; font-size: 28px; letter-spacing: -.03em; font-weight: 600">Lo costruiamo</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A1A1A6">Grafiche, testi, risposte, agende, documenti. Te lo mostriamo passo dopo passo, finché non è esattamente come lo volevi.</p></div>
+<div class="rv" style="background: #0F0F11; padding: 44px 36px 52px; display: flex; flex-direction: column; gap: 18px"><span style="font-size: 64px; font-weight: 700; letter-spacing: -.06em; color: var(--a); line-height: 1">04</span><h3 style="margin: 0; font-size: 28px; letter-spacing: -.03em; font-weight: 600">Restiamo con te</h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A1A1A6">Un referente fisso che conosce la tua attività. Quando cresci, il servizio cresce con te.</p></div>
+</div>
+</div>
+</section>
+
+<section id="storie" style="padding: 80px 0 60px">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Prima e dopo</p>
+<h2 class="rv" style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: .98; letter-spacing: -.05em; font-weight: 800; max-width: 1050px">Quattro attività.<br><span class="se" style="color: #8E8E93; font-weight: 400">Quattro trasformazioni.</span></h2>
+<p class="rv" style="margin: 28px 0 24px; max-width: 660px; font-size: 20px; line-height: 1.5; color: #A1A1A6">Trascina il cursore su ogni storia e guarda il <strong style="color: #F5F5F7">prima</strong> diventare il <strong style="color: var(--a)">dopo</strong>. Dalla trattoria all'azienda metalmeccanica: i problemi sono quelli che vivono ogni giorno tante piccole attività.</p>
+<p class="rv" style="margin: 0 0 40px; font-size: 14px; color: #8E8E93">Casi dimostrativi: nomi e attività sono di fantasia.</p>
+
+<article style="padding: 88px 0; border-top: 1px solid #1C1C1E">
+<div class="rv" style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93"><span style="color: var(--a); font-weight: 700">01</span><span>Ristorazione</span><span>·</span><span>Trattoria familiare, 30 coperti</span></div>
+<h3 class="rv" style="margin: 20px 0 56px; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 900px">Trattoria da Ilario: <span class="se" style="color: var(--a); font-weight: 400">da menu plastificato a locale che si ricorda.</span></h3>
+<div style="display: flex; flex-wrap: wrap; gap: clamp(32px,5vw,72px); align-items: flex-start">
+<div class="zm" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; height: 560px; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6); user-select: none">
+<div style="position: absolute; inset: 0; overflow: hidden; background: repeating-conic-gradient(#B8202E 0 25%, #F1ECE2 0 50%) 0 0 / 44px 44px">
+<div style="position: absolute; left: 50%; top: 50%; width: 300px; margin: -215px 0 0 -150px; transform: rotate(-5deg); background: #EFE7C9; border-radius: 10px; padding: 30px 26px 26px; box-shadow: 0 24px 50px rgba(0,0,0,.45); font-family: 'Comic Sans MS', 'Chalkboard SE', cursive; color: #2B2B2B">
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.55) 42%, transparent 54%); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; right: 26px; bottom: 70px; width: 84px; height: 64px; border-radius: 48% 52% 44% 56%; background: rgba(120,70,20,.22)"></div>
+<div style="text-align: center; font-size: 26px; font-weight: 700; color: #B22222">★ DA ILARIO ★</div>
+<div style="text-align: center; font-size: 12px; margin: 2px 0 18px">cucina casalinga - pizze - menù fisso</div>
+<div style="font-size: 16px; font-weight: 700; text-decoration: underline; margin-bottom: 8px">ANTIPASTI</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 7px; color: #2B2B2B"><span>Tagliere misto</span><span><s>9,00</s> <span style="color: #1D4ED8">11</span></span></div><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 7px; color: #8A8A8A"><s>Bruschette</s><span style="color: #1D4ED8">finite</span></div>
+<div style="font-size: 16px; font-weight: 700; text-decoration: underline; margin: 14px 0 8px">PRIMI PIATTI</div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 7px; color: #2B2B2B"><span>Tortellini in brodo</span><span><s>10</s> <span style="color: #1D4ED8">12,50</span></span></div><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 7px; color: #2B2B2B"><span>Tagliatelle ragu</span><span>10,00</span></div><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 7px; color: #2B2B2B"><span>Lasagna (solo dom.)</span><span>?</span></div>
+<div style="margin-top: 14px; font-size: 11px; text-align: center">*il coperto si paga* - NO CARTE SOTTO 10 EURO</div>
+<div style="position: absolute; right: -18px; top: 70px; transform: rotate(14deg); background: #FF3B30; color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 4px">NUOVO!!</div>
+</div>
+<div style="position: absolute; left: 24px; bottom: 40px; width: 130px; padding: 14px; background: #FFE066; color: #3A2E00; transform: rotate(6deg); box-shadow: 0 10px 20px rgba(0,0,0,.35); font-family: 'Comic Sans MS', cursive; font-size: 14px">oggi niente pesce!!<br>chiedere a Ilario</div>
+</div>
+<div style="position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 calc(var(--x) * 1%)); background: #2A1F17 repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 46px)">
+<div style="position: absolute; left: 50%; top: 50%; width: 300px; margin: -230px 0 0 -170px; transform: rotate(-2deg); background: #F3EEE4; color: #1F1B16; border-radius: 6px; padding: 34px 30px; box-shadow: 0 30px 60px rgba(0,0,0,.6)">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px"><div style="font-family: 'Instrument Serif', serif; font-size: 36px; line-height: .9">Ilario<div style="font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; margin-top: 8px">Trattoria · dal 1987</div></div><div style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #1F1B16; display: flex; align-items: center; justify-content: center; font-family: 'Instrument Serif', serif; font-size: 26px">I</div></div>
+<div style="font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #6B5F50; margin-bottom: 10px">Per cominciare</div>
+<div style="display: flex; gap: 8px; font-size: 15px"><span>Tagliere di casa</span><span style="flex: 1; border-bottom: 1px dotted #9C8F7E; margin-bottom: 5px"></span><span>11</span></div>
+<div style="font-size: 12px; color: #6B5F50; font-style: italic; margin: 2px 0 16px">Salumi del norcino di fiducia, crescentine calde</div>
+<div style="font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: #6B5F50; margin-bottom: 10px">I primi della nonna</div>
+<div style="display: flex; gap: 8px; font-size: 15px"><span>Tortellini in brodo</span><span style="flex: 1; border-bottom: 1px dotted #9C8F7E; margin-bottom: 5px"></span><span>12,5</span></div>
+<div style="font-size: 12px; color: #6B5F50; font-style: italic; margin: 2px 0 12px">Chiusi a mano ogni mattina, brodo di cappone</div>
+<div style="display: flex; gap: 8px; font-size: 15px"><span>Tagliatelle al ragù</span><span style="flex: 1; border-bottom: 1px dotted #9C8F7E; margin-bottom: 5px"></span><span>12</span></div>
+<div style="font-size: 12px; color: #6B5F50; font-style: italic; margin-top: 2px">Il ragù bianco di famiglia, cotto sei ore</div>
+</div>
+<div style="position: absolute; right: 28px; bottom: 44px; width: 120px; background: #F3EEE4; color: #1F1B16; border-radius: 8px; padding: 14px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.5); transform: rotate(3deg)">
+<div aria-hidden="true" style="width: 74px; height: 74px; margin: 0 auto 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px"><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span></span><span style="background: #1F1B16"></span><span></span><span style="background: #1F1B16"></span><span></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span></span><span style="background: #1F1B16"></span><span></span><span></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span><span></span><span style="background: #1F1B16"></span><span style="background: #1F1B16"></span></div>
+<div style="font-size: 10px; letter-spacing: .12em; text-transform: uppercase">Menu · IT EN DE</div></div>
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 2px; margin-left: -1px; background: #FFFFFF; pointer-events: none; z-index: 2"><div style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div></div>
+<span aria-hidden="true" style="position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; background: rgba(10,10,10,.78); color: #F5F5F7; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Prima</span>
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 16px; z-index: 2; pointer-events: none; background: var(--a); color: #0A0A0A; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Dopo</span>
+<input type="range" class="ba" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo">
+</div>
+<p style="margin: 0; text-align: center; font-size: 14px; color: #8E8E93">← Trascina per vedere la trasformazione →</p>
+</div>
+<div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 12px">Il prima</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Venerdì, 23:40.</strong> Ilario ha appena chiuso la cucina e sta ancora rispondendo alle prenotazioni su WhatsApp. Il menu è plastificato, con i prezzi corretti a penna e mezzi piatti che non esistono più. Il logo l'ha fatto il nipote nel 2009. Su Instagram, tre foto storte e nessun post da otto mesi.</p></div>
+<div style="border-left: 1px solid #2A2A2E; padding-left: 24px; display: flex; flex-direction: column; gap: 18px"><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a)">Cosa abbiamo fatto</div>
+<div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 1 — Ascolto.</strong> Una cena da clienti e una mattina in cucina con lui.</div>
+<div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 2 — Identità.</strong> Nuovo logo, colori, menu riscritto raccontando la storia di ogni piatto.</div>
+<div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 3 — Strumenti.</strong> Menu QR in tre lingue, prenotazioni con conferma automatica, calendario dei post.</div></div>
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a); margin-bottom: 12px">Il dopo</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Venerdì, 23:40.</strong> La cucina è chiusa, e anche il telefono. Le prenotazioni arrivano già confermate, i turisti leggono il menu in inglese dal tavolo e la trattoria ha finalmente una faccia che la gente si ricorda.</p></div><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 14px">Cosa include</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="ic">Logo e identità</span><span class="ic">Menu riscritto</span><span class="ic">Menu QR in 3 lingue</span><span class="ic">Prenotazioni con conferma</span><span class="ic">Calendario dei post</span></div></div>
+</div>
+</div>
+</article>
+
+<article style="padding: 88px 0; border-top: 1px solid #1C1C1E"><div class="rv" style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93"><span style="color: var(--a); font-weight: 700">02</span><span>Metalmeccanica</span><span>·</span><span>Torneria conto terzi, 14 dipendenti</span></div><h3 class="rv" style="margin: 20px 0 56px; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 900px">Officine Valsetta: <span class="se" style="color: var(--a); font-weight: 400">da sito del 2008 a richieste di preventivo con il disegno allegato.</span></h3><div style="display: flex; flex-wrap: wrap; gap: clamp(32px,5vw,72px); align-items: flex-start"><div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 36px"><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 12px">Il prima</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Martedì, 8:30.</strong> Paolo apre la posta: tre disegni in PDF, una richiesta via fax e un buyer tedesco che chiede «do you have an English website?». Il sito è fermo al 2008, con la scritta «pagina in costruzione». I preventivi nascono in un foglio Excel e i disegni si perdono tra le mail.</p></div><div style="border-left: 1px solid #2A2A2E; padding-left: 24px; display: flex; flex-direction: column; gap: 18px"><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a)">Cosa abbiamo fatto</div><div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 1 — Reparto.</strong> Una giornata in officina: foto e video delle macchine, dei pezzi e delle lavorazioni, con tolleranze e materiali.</div><div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 2 — Sito tecnico.</strong> Sito in italiano, inglese e tedesco, con pagina macchinari e modulo «carica il disegno» (STEP, DXF, PDF).</div><div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 3 — Preventivi.</strong> Ogni richiesta arriva ordinata con disegno, materiale e quantità, più un archivio dei preventivi e un company profile da allegare.</div></div><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a); margin-bottom: 12px">Il dopo</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Martedì, 8:30.</strong> Le richieste sono già in fila, ognuna con il suo disegno, il materiale e la quantità. Il buyer tedesco ha trovato il sito nella sua lingua e ha caricato il file da solo. Paolo risponde in giornata, invece che a fine settimana.</p></div><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 14px">Cosa include</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="ic">Sito in 3 lingue</span><span class="ic">Richiesta preventivo con disegni</span><span class="ic">Archivio preventivi</span><span class="ic">Company profile</span><span class="ic">Foto e video del reparto</span></div></div></div><div class="zm" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><div class="bf" style="position: relative; width: 100%; height: 560px; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6); user-select: none"><div style="position: absolute; inset: 0; overflow: hidden"><div style="position:absolute;inset:0;background:#2B2B2B repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;box-sizing:border-box">
+<div style="width:92%;height:83%;background:#C0C0C0;border:2px outset #E8E8E8;box-shadow:0 30px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;font-family:Tahoma,Verdana,sans-serif;color:#000">
+<div style="background:linear-gradient(90deg,#0A246A,#A6CAF0);color:#fff;font:bold 12px Tahoma,sans-serif;padding:4px 8px;display:flex;justify-content:space-between"><span>Officine Valsetta S.n.c. - Home Page - Microsoft Internet Explorer</span><span>_ □ ✕</span></div>
+<div style="background:#ECE9D8;border-bottom:1px solid #999;padding:4px 8px;font-size:11px">Indirizzo &nbsp;<span style="background:#fff;border:1px inset #ccc;padding:1px 6px">http://www.officinevalsetta.it/index_new2.htm</span></div>
+<div style="flex:1;background:#FFFFFF url() ;overflow:hidden;padding:14px 18px;font-family:'Times New Roman',serif">
+<div style="text-align:center;font:italic bold 34px 'Times New Roman',serif;color:#003399;text-shadow:3px 3px 0 #99CCFF;letter-spacing:1px">OFFICINE VALSETTA</div>
+<div style="background:#FFFF00;color:#CC0000;font:bold 14px 'Comic Sans MS',cursive;padding:4px 0;margin:8px 0;white-space:nowrap;overflow:hidden"><span class="mqo" style="display:inline-block">*** BENVENUTI NEL NOSTRO SITO *** LAVORAZIONI MECCANICHE DI PRECISIONE *** BENVENUTI NEL NOSTRO SITO ***</span></div>
+<div style="display:flex;gap:14px;margin-top:10px">
+<div style="width:120px;flex:none;font-size:13px;line-height:2"><div style="color:#0000EE;text-decoration:underline">» Home</div><div style="color:#551A8B;text-decoration:underline">» Chi siamo</div><div style="color:#0000EE;text-decoration:underline">» Lavorazioni</div><div style="color:#0000EE;text-decoration:underline">» Contatti</div><div style="color:#888;text-decoration:underline">» English (in costruzione)</div></div>
+<div style="flex:1;font-size:14px;line-height:1.35">
+<div style="width:100%;height:96px;background:repeating-linear-gradient(90deg,#777 0 3px,#999 3px 6px);filter:blur(1.4px);display:flex;align-items:center;justify-content:center;color:#fff;font:bold 12px Arial">foto_capannone.jpg</div>
+<p style="margin:8px 0">La nostra ditta opera dal 1979 nel settore delle lavorazioni meccaniche conto terzi. Per informazioni contattateci telefonicamente o via fax.</p>
+<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:34px;height:22px;background:repeating-linear-gradient(45deg,#000 0 6px,#FFCC00 6px 12px);display:inline-block"></span><b style="color:#CC0000">PAGINA IN COSTRUZIONE</b></div>
+</div></div>
+<div style="margin-top:14px;text-align:center;font-size:12px;color:#333">Visitatori: <span style="background:#000;color:#0F0;font-family:monospace;padding:1px 4px;letter-spacing:2px">004127</span> &nbsp;|&nbsp; Fax 051 ••• •••• &nbsp;|&nbsp; Ultimo aggiornamento: 12/03/2008</div>
+<div style="text-align:center;font-size:10px;color:#666;margin-top:4px">Sito ottimizzato per Internet Explorer 6 a 1024x768</div>
+</div></div>
+<div style="position:absolute;right:18px;bottom:22px;width:150px;padding:12px;background:#FFE066;color:#3A2E00;transform:rotate(5deg);box-shadow:0 8px 16px rgba(0,0,0,.35);font-family:'Comic Sans MS',cursive;font-size:13px;line-height:1.3">preventivo Krause?? 🇩🇪<br>disegno nella mail di lunedì…</div>
+</div></div><div style="position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 calc(var(--x) * 1%))"><div style="position:absolute;inset:0;background:#DCE3EA;display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;box-sizing:border-box">
+<div style="width:92%;height:83%;background:#0C0F14;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;font-family:'Inter Tight',sans-serif;color:#F5F5F7">
+<div style="background:#1C1F26;padding:9px 12px;display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:#FF5F57"></span><span style="width:10px;height:10px;border-radius:50%;background:#FEBC2E"></span><span style="width:10px;height:10px;border-radius:50%;background:#28C840"></span><span style="margin-left:10px;flex:1;background:#0C0F14;border-radius:7px;padding:4px 10px;font-size:11px;color:#8E8E93">🔒 officinevalsetta.it/de</span></div>
+<div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:12px"><b style="letter-spacing:.08em">VALSETTA<span style="color:#FF7A1A">.</span></b><span style="color:#8E8E93">Leistungen · Maschinen · Qualität &nbsp;<span style="border:1px solid #3A3F4A;border-radius:6px;padding:2px 6px;color:#F5F5F7">IT</span> <span style="border:1px solid #3A3F4A;border-radius:6px;padding:2px 6px;color:#F5F5F7">EN</span> <span style="background:#FF7A1A;border-radius:6px;padding:2px 6px;color:#0C0F14;font-weight:700">DE</span></span></div>
+<div style="position:relative;padding:8px 18px 0;flex:1">
+<div style="position:absolute;right:-40px;top:-10px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5B6472,#232832 60%,#0C0F14 72%);opacity:.9"></div>
+<div style="position:absolute;right:30px;top:60px;width:100px;height:100px;border-radius:50%;border:10px solid #3A404C;box-shadow:inset 0 0 0 10px #2A2F38"></div>
+<div style="position:relative;font-size:11px;letter-spacing:.18em;color:#FF7A1A;font-weight:700">CNC-LOHNFERTIGUNG · BOLOGNA</div>
+<div style="position:relative;font-size:30px;line-height:1.02;font-weight:800;letter-spacing:-.04em;margin-top:8px;max-width:270px">Präzisionsteile.<br><span style="color:#8E8E93">Angebot in 48 Std.</span></div>
+<div style="position:relative;display:flex;gap:18px;margin-top:14px;font-size:11px;color:#A1A1A6"><div><b style="display:block;font-size:17px;color:#F5F5F7">±0,01</b>mm</div><div><b style="display:block;font-size:17px;color:#F5F5F7">24</b>Maschinen</div><div><b style="display:block;font-size:17px;color:#F5F5F7">1979</b>seit</div></div>
+<div style="position:relative;margin-top:16px;background:#F5F5F7;color:#0C0F14;border-radius:14px;padding:14px">
+<div style="font-weight:700;font-size:14px;margin-bottom:10px">Angebot anfragen</div>
+<div style="border:1.5px dashed #9AA3AF;border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px;font-size:12px"><span style="width:30px;height:30px;border-radius:8px;background:#FF7A1A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10px">STEP</span><div style="flex:1"><b>flansch_rev3.step</b><div style="color:#6E6E73">2,4 MB · hochgeladen</div></div><span style="color:#1A9E4B;font-weight:800">✓</span></div>
+<div style="display:flex;gap:8px;margin-top:8px;font-size:12px"><div style="flex:1;border:1px solid #D1D1D6;border-radius:8px;padding:6px 8px"><span style="color:#6E6E73">Material</span><br><b>AISI 304</b></div><div style="flex:1;border:1px solid #D1D1D6;border-radius:8px;padding:6px 8px"><span style="color:#6E6E73">Menge</span><br><b>250 Stk.</b></div></div>
+<div style="margin-top:10px;background:#0C0F14;color:#fff;border-radius:999px;text-align:center;padding:8px;font-weight:700;font-size:13px">Anfrage senden →</div>
+</div></div></div></div></div><div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 2px; margin-left: -1px; background: #FFFFFF; pointer-events: none; z-index: 2"><div class="hd" style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div></div>
+<span aria-hidden="true" style="position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; background: rgba(10,10,10,.78); color: #F5F5F7; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Prima</span>
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 16px; z-index: 2; pointer-events: none; background: var(--a); color: #0A0A0A; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Dopo</span>
+<input type="range" class="ba" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo"></div><p style="margin: 0; text-align: center; font-size: 14px; color: #8E8E93">← Trascina per vedere la trasformazione →</p></div></div></article><article style="padding: 88px 0; border-top: 1px solid #1C1C1E"><div class="rv" style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93"><span style="color: var(--a); font-weight: 700">03</span><span>Autofficina</span><span>·</span><span>Officina di paese, due ponti</span></div><h3 class="rv" style="margin: 20px 0 56px; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 900px">Officina Ricci: <span class="se" style="color: var(--a); font-weight: 400">dal telefono che squilla sotto il ponte alle prenotazioni che arrivano da sole.</span></h3><div style="display: flex; flex-wrap: wrap; gap: clamp(32px,5vw,72px); align-items: flex-start"><div class="zm" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><div class="bf" style="position: relative; width: 100%; height: 560px; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6); user-select: none"><div style="position: absolute; inset: 0; overflow: hidden"><div style="position:absolute;inset:0;background:#2E2A26 repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 2px,transparent 2px 26px)">
+<div style="position:absolute;left:50%;top:50%;width:330px;height:440px;margin:-220px 0 0 -190px;background:#F7F1E1 repeating-linear-gradient(180deg,transparent 0 27px,#C9D6E8 27px 28px);border-radius:6px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.55);font-family:'Comic Sans MS','Segoe Print',cursive;color:#1F2A5A;padding:18px 20px 0 46px;box-sizing:border-box;overflow:hidden">
+<div style="position:absolute;left:34px;top:0;bottom:0;width:2px;background:#E8A0A0"></div>
+<div style="font-size:19px;font-weight:700;line-height:28px">SABATO 14</div>
+<div style="font-size:15px;line-height:28px"><s>8:00 Panda Bianchi</s> → 10?</div>
+<div style="font-size:15px;line-height:28px">8:30 gomme Golf (ha chiamato 2 volte)</div>
+<div style="font-size:15px;line-height:28px">9:00 ??? tagliando - num. sul foglio giallo</div>
+<div style="font-size:15px;line-height:28px;color:#B3261E">9:00 Fiesta revisione!! doppio</div>
+<div style="font-size:15px;line-height:28px"><s>10:00 Rossi</s> <s>11:00</s> non viene</div>
+<div style="font-size:15px;line-height:28px">richiamare Tonelli x preventivo frizione</div>
+<div style="font-size:15px;line-height:28px">ordinare pastiglie Clio</div>
+<div style="position:absolute;right:26px;bottom:40px;width:90px;height:70px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(60,40,20,.45),rgba(60,40,20,.15) 60%,transparent 70%)"></div>
+</div>
+<div style="position:absolute;right:16px;top:70px;width:150px;padding:12px;background:#FFE066;color:#3A2E00;transform:rotate(6deg);box-shadow:0 8px 16px rgba(0,0,0,.35);font-family:'Comic Sans MS',cursive;font-size:13px;line-height:1.35">📞 9 chiamate perse<br>mentre ero sotto il ponte</div>
+<div style="position:absolute;left:16px;bottom:28px;width:150px;padding:12px;background:#9AD7FF;color:#00243A;transform:rotate(-6deg);box-shadow:0 8px 16px rgba(0,0,0,.35);font-family:'Comic Sans MS',cursive;font-size:13px;line-height:1.35">orari su Google sbagliati… dicono che siamo chiusi il sab</div>
+</div></div><div style="position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 calc(var(--x) * 1%))"><div style="position:absolute;inset:0;background:#DCE3EA">
+<div style="position:absolute;left:50%;top:50%;width:272px;height:508px;margin:-254px 0 0 -136px;border-radius:46px;border:10px solid #111113;box-shadow:0 0 0 2px #3A3A3C,0 30px 70px rgba(0,0,0,.35);background:#FFFFFF;color:#111;overflow:hidden;box-sizing:border-box;font-family:-apple-system,'Inter Tight',sans-serif">
+<div aria-hidden="true" style="width:96px;height:26px;border-radius:999px;background:#000;margin:10px auto 0"></div>
+<div style="margin:8px 10px 0;background:rgba(30,30,32,.92);color:#fff;border-radius:16px;padding:10px 12px;font-size:12px;line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.25)"><div style="display:flex;justify-content:space-between;color:#A1A1A6;font-size:10px;margin-bottom:3px"><span>💬 WHATSAPP · OFFICINA RICCI</span><span>ora</span></div>La revisione della tua <b>Panda</b> scade il <b>28 giugno</b>. Prenoti in un tocco?</div>
+<div style="padding:12px 14px 0">
+<div style="font-size:11px;color:#6E6E73;letter-spacing:.08em">OFFICINA RICCI</div>
+<div style="font-size:21px;font-weight:800;letter-spacing:-.02em;margin:2px 0 10px">Prenota in 30 secondi</div>
+<div style="display:flex;gap:6px;font-size:11px;font-weight:600;margin-bottom:12px"><span style="background:#111;color:#fff;border-radius:999px;padding:5px 10px">Revisione</span><span style="border:1px solid #D1D1D6;border-radius:999px;padding:5px 10px">Tagliando</span><span style="border:1px solid #D1D1D6;border-radius:999px;padding:5px 10px">Gomme</span></div>
+<div style="font-size:12px;font-weight:700;margin-bottom:6px">Sabato 14 giugno</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;text-align:center">
+<span style="background:#F2F2F7;color:#B0B0B5;border-radius:8px;padding:7px 0;text-decoration:line-through">8:00</span><span style="background:#F2F2F7;color:#B0B0B5;border-radius:8px;padding:7px 0;text-decoration:line-through">8:30</span><span style="background:#F2F2F7;border-radius:8px;padding:7px 0">9:00</span>
+<span style="background:#4A86FF;color:#fff;font-weight:700;border-radius:8px;padding:7px 0">9:30</span><span style="background:#F2F2F7;border-radius:8px;padding:7px 0">10:00</span><span style="background:#F2F2F7;color:#B0B0B5;border-radius:8px;padding:7px 0;text-decoration:line-through">10:30</span></div>
+<div style="margin-top:12px;border:1px solid #E5E5EA;border-radius:12px;padding:10px;font-size:12px;line-height:1.5"><b>Panda · targa AB 123 CD</b><br><span style="color:#6E6E73">Revisione · sab 14 giugno, 9:30<br>Promemoria il giorno prima ✓</span></div>
+<div style="margin-top:12px;background:#111;color:#fff;border-radius:999px;text-align:center;padding:10px;font-weight:700;font-size:13px">Conferma prenotazione</div>
+<div style="margin-top:10px;text-align:center;font-size:11px;color:#6E6E73">★ 4,8 su Google · aperto sabato 8–12</div>
+</div></div></div></div><div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 2px; margin-left: -1px; background: #FFFFFF; pointer-events: none; z-index: 2"><div class="hd" style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div></div>
+<span aria-hidden="true" style="position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; background: rgba(10,10,10,.78); color: #F5F5F7; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Prima</span>
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 16px; z-index: 2; pointer-events: none; background: var(--a); color: #0A0A0A; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Dopo</span>
+<input type="range" class="ba" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo"></div><p style="margin: 0; text-align: center; font-size: 14px; color: #8E8E93">← Trascina per vedere la trasformazione →</p></div><div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 36px"><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 12px">Il prima</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Sabato, 9:00.</strong> Marco è sotto una Panda con le mani nere e il telefono squilla per la quarta volta. L'agenda di carta è piena di cancellature, due clienti sono prenotati alla stessa ora e su Google l'officina risulta chiusa il sabato. Chi si dimentica la revisione se ne accorge quando è già scaduta.</p></div><div style="border-left: 1px solid #2A2A2E; padding-left: 24px; display: flex; flex-direction: column; gap: 18px"><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a)">Cosa abbiamo fatto</div><div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 1 — Agenda.</strong> Prenotazione online per tagliandi, gomme e revisioni, con gli orari che decide lui.</div><div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 2 — Promemoria.</strong> Messaggio automatico su WhatsApp prima della revisione, del cambio gomme e il giorno prima dell'appuntamento.</div><div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 3 — Google.</strong> Scheda Google sistemata con orari, foto e servizi, risposte alle recensioni e richiesta di recensione dopo il ritiro dell'auto.</div></div><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a); margin-bottom: 12px">Il dopo</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Sabato, 9:00.</strong> Marco è sotto la stessa Panda, ma il telefono è tranquillo. Durante la notte sono arrivate tre prenotazioni, ognuna nel suo orario. I clienti ricevono il promemoria della revisione e scelgono l'ora con un tocco. Chi cerca un'officina su Google la trova aperta.</p></div><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 14px">Cosa include</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="ic">Prenotazioni online</span><span class="ic">Promemoria WhatsApp</span><span class="ic">Scheda Google curata</span><span class="ic">Richiesta recensioni</span></div></div></div></div></article><article style="padding: 88px 0; border-top: 1px solid #1C1C1E">
+<div class="rv" style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93"><span style="color: var(--a); font-weight: 700">04</span><span>Ospitalità</span><span>·</span><span>B&amp;B con quattro camere</span></div>
+<h3 class="rv" style="margin: 20px 0 56px; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; max-width: 900px">Casa Ginestra: <span class="se" style="color: var(--a); font-weight: 400">dal telefono alle 2 di notte a ospiti che arrivano sapendo tutto.</span></h3>
+<div style="display: flex; flex-wrap: wrap-reverse; gap: clamp(32px,5vw,72px); align-items: flex-start">
+<div class="rv" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 12px">Il prima</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Martedì, 2:10 di notte.</strong> Il telefono di Paola vibra: un ospite tedesco non trova il portone. Lei risponde col traduttore, mezza addormentata. Ogni giorno le stesse domande in quattro lingue: il parcheggio, la colazione, la password del wifi.</p></div>
+<div style="border-left: 1px solid #2A2A2E; padding-left: 24px; display: flex; flex-direction: column; gap: 18px"><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a)">Cosa abbiamo fatto</div>
+<div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 1 — Domande.</strong> Raccolte tutte quelle degli ospiti dell'ultimo anno.</div>
+<div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 2 — Guida.</strong> Una guida digitale della casa in quattro lingue, con la foto del portone.</div>
+<div style="font-size: 17px; line-height: 1.5; color: #A1A1A6"><strong style="color: #F5F5F7">Settimana 3 — Messaggi.</strong> Invio automatico due giorni prima dell'arrivo e risposte pronte per tutto il resto.</div></div>
+<div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--a); margin-bottom: 12px">Il dopo</div><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D1D1D6"><strong style="color: #F5F5F7">Martedì, 2:10 di notte.</strong> Paola dorme. L'ospite ha ricevuto la guida due giorni prima, con la foto del portone e il codice. Le domande arrivano già con una risposta pronta, nella lingua giusta.</p></div><div><div style="font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8E8E93; margin-bottom: 14px">Cosa include</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="ic">Guida digitale della casa</span><span class="ic">Messaggi in 4 lingue</span><span class="ic">Invio automatico prima dell'arrivo</span><span class="ic">Risposte pronte</span></div></div>
+</div>
+<div class="zm" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; height: 560px; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.6); user-select: none">
+<div style="position: absolute; inset: 0; overflow: hidden; background: #0B0F1A">
+<div style="position: absolute; left: 50%; top: 50%; width: 272px; height: 508px; margin: -254px 0 0 -136px; border-radius: 46px; border: 10px solid #111113; box-shadow: 0 0 0 2px #3A3A3C, 0 30px 70px rgba(0,0,0,.6); background: linear-gradient(180deg, #1B2340, #0B0F1A); color: #F5F5F7; overflow: hidden; box-sizing: border-box; font-family: -apple-system, 'Inter Tight', sans-serif"><div aria-hidden="true" style="width: 96px; height: 26px; border-radius: 999px; background: #000000; margin: 10px auto 0"></div><div style="text-align: center; margin-top: 18px"><div style="font-size: 13px; font-weight: 600; opacity: .85">Martedì 14 maggio</div><div style="font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -.03em">2:10</div><div style="font-size: 12px; margin-top: 6px; color: #FF9F0A">5 notifiche non lette</div></div><div style="padding: 18px 12px; display: flex; flex-direction: column; gap: 8px"><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>WhatsApp</span><span>ora</span></div><div style="font-weight: 700">Ospite camera 3</div><div style="color: #E5E5EA">Hallo?? Wir finden die Tür nicht!!</div></div><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>WhatsApp</span><span>2 min fa</span></div><div style="font-weight: 700">Ospite camera 3</div><div style="color: #E5E5EA">Und das WLAN Passwort?</div></div><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>Telefono</span><span>3 min fa</span></div><div style="font-weight: 700">Chiamata persa</div><div style="color: #E5E5EA">+49 151 2…</div></div><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>Booking.com</span><span>1 h fa</span></div><div style="font-weight: 700">Nuovo messaggio</div><div style="color: #E5E5EA">Is breakfast included?</div></div><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>WhatsApp</span><span>2 h fa</span></div><div style="font-weight: 700">+33 6 12…</div><div style="color: #E5E5EA">Bonjour, parking ?</div></div></div></div>
+</div>
+<div style="position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 calc(var(--x) * 1%)); background: #0B0F1A">
+<div style="position: absolute; left: 50%; top: 50%; width: 272px; height: 508px; margin: -254px 0 0 -136px; border-radius: 46px; border: 10px solid #111113; box-shadow: 0 0 0 2px #3A3A3C, 0 30px 70px rgba(0,0,0,.6); background: linear-gradient(180deg, #2B2F5A, #11132A); color: #F5F5F7; overflow: hidden; box-sizing: border-box; font-family: -apple-system, 'Inter Tight', sans-serif"><div aria-hidden="true" style="width: 96px; height: 26px; border-radius: 999px; background: #000000; margin: 10px auto 0"></div><div style="text-align: center; margin-top: 18px"><div style="font-size: 13px; font-weight: 600; opacity: .85">Martedì 14 maggio</div><div style="font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -.03em">2:10</div><div style="display: inline-flex; gap: 6px; align-items: center; font-size: 12px; margin-top: 8px; background: rgba(255,255,255,.14); border-radius: 999px; padding: 5px 12px">☾ Riposo · fino alle 7:00</div></div><div style="padding: 18px 12px; display: flex; flex-direction: column; gap: 8px"><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>Casa Ginestra</span><span>2 giorni fa</span></div><div style="font-weight: 700">Guida inviata ✓</div><div style="color: #E5E5EA">Familie Weber ha aperto la guida di arrivo: codice, foto del portone, wifi.</div></div><div style="background: rgba(60,60,70,.55); backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 12px; font-size: 12px; line-height: 1.35"><div style="display: flex; justify-content: space-between; color: #D1D1D6; font-size: 11px; margin-bottom: 3px"><span>Casa Ginestra</span><span>3 h fa</span></div><div style="font-weight: 700">Check-in completato ✓</div><div style="color: #E5E5EA">Familie Weber è entrata alle 22:40</div></div></div></div>
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 2px; margin-left: -1px; background: #FFFFFF; pointer-events: none; z-index: 2"><div style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div></div>
+<span aria-hidden="true" style="position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; background: rgba(10,10,10,.78); color: #F5F5F7; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Prima</span>
+<span aria-hidden="true" style="position: absolute; right: 16px; top: 16px; z-index: 2; pointer-events: none; background: var(--a); color: #0A0A0A; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Dopo</span>
+<input type="range" class="ba" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo">
+</div>
+<p style="margin: 0; text-align: center; font-size: 14px; color: #8E8E93">← Trascina per vedere la trasformazione →</p>
+</div>
+</div>
+</article>
+</div>
+</section>
+
+<section id="confronto" style="padding: 160px 0 120px">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Le alternative</p>
+<h2 class="rv" style="margin: 0 0 56px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px">Puoi continuare così. <span class="se" style="color: #8E8E93; font-weight: 400">Oppure.</span></h2>
+<div class="rv" style="overflow-x: auto; border-radius: 28px">
+<table class="t" style="min-width: 860px">
+<thead><tr><th scope="col" style="width: 22%"><br></th><th scope="col" style="width: 19%">Fai da te</th><th scope="col" style="width: 19%">Agenzia tradizionale</th><th scope="col" style="width: 19%">Assumere qualcuno</th><th scope="col" style="width: 21%; background: var(--a); color: #0A0A0A">Splash</th></tr></thead>
+<tbody>
+<tr><th scope="row">Conosce la tua attività</th><td>Sì, sei tu</td><td style="color: #6E6E73">Raramente</td><td>Col tempo</td><td style="background: #EEF3FF; font-weight: 600">Sì, partiamo da lì</td></tr>
+<tr><th scope="row">Fatto su misura</th><td>Se sai come farlo</td><td style="color: #6E6E73">Spesso pacchetti standard</td><td>Dipende dalla persona</td><td style="background: #EEF3FF; font-weight: 600">Sempre, uno su uno</td></tr>
+<tr><th scope="row">Quanto costa</th><td>Gratis, ma paghi in ore</td><td style="color: #6E6E73">Spesso preventivi alti</td><td>Stipendio e contributi ogni mese</td><td style="background: #EEF3FF; font-weight: 600">Solo quello che ti serve</td></tr>
+<tr><th scope="row">Ti libera tempo</th><td style="color: #6E6E73">No, te ne toglie</td><td>In parte</td><td>Sì, ma va gestito</td><td style="background: #EEF3FF; font-weight: 600">Sì, da subito</td></tr>
+<tr><th scope="row">Ti segue dopo</th><td style="color: #6E6E73">Nessuno</td><td>A pagamento</td><td>Finché resta</td><td style="background: #EEF3FF; font-weight: 600">Sempre lo stesso referente</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section style="padding: 40px 0 140px">
+<div class="c" style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="rv" style="flex: 3 1 520px; min-width: 0; border-radius: 32px; padding: clamp(32px, 4vw, 56px); background: #F5F5F7; color: #1D1D1F">
+<div style="font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #48484A">Perché pochi posti</div>
+<div style="font-size: clamp(30px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.04em; font-weight: 800; margin: 14px 0 16px">Seguiamo ogni attività una per una. <span class="se" style="font-weight: 400">Per questo ne prendiamo poche.</span></div>
+<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.55; color: #48484A">Ogni mese apriamo solo <span class="js-tot">5</span> nuovi progetti. Quando sono finiti, si passa al mese dopo.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span id="dots" style="display: contents"></span><span style="margin-left: 10px; font-size: 18px; font-weight: 700"><span class="js-liberi">5</span> posti liberi a <span class="js-mese">dicembre</span></span></div>
+</div>
+<div class="rv" style="flex: 2 1 360px; min-width: 0; border-radius: 32px; padding: clamp(32px, 4vw, 56px); background: #141416; border: 1px solid #2A2A2E">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<div style="font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; margin: 20px 0 14px">Zero rischi.</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #A1A1A6">La prima analisi è gratuita: ti diciamo cosa faremmo, quanto costa e in quanto tempo. Se non ti convince, ci salutiamo e <strong style="color: #F5F5F7">non devi nulla</strong>.</p>
+</div>
+</div>
+</section>
+<section id="racconta" style="background: #F5F5F7; color: #1D1D1F; padding: 140px 0 120px; border-radius: 48px 48px 0 0">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: #48484A">Contattaci</p>
+<h2 class="rv" style="margin: 0; font-size: clamp(48px, 7vw, 104px); line-height: .98; letter-spacing: -.05em; font-weight: 800; max-width: 1000px">Raccontaci il tuo prima. <span class="se" style="font-weight: 400; color: #48484A">Al dopo pensiamo noi.</span></h2>
+<p class="rv" style="margin: 28px 0 56px; font-size: 20px; line-height: 1.5; color: #48484A; max-width: 640px">Non serve sapere cosa chiederci. Spiegaci la tua situazione e i tuoi problemi: leggiamo tutto e ti proponiamo il piano più adatto a te.</p>
+<div style="background: #FFFFFF; border-radius: 36px; padding: clamp(28px, 5vw, 64px); box-shadow: 0 30px 80px rgba(0,0,0,.08); max-width: 920px">
+<form id="fm" novalidate>
+<div id="fmBody">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 14px"><span id="stepLabel" style="font-size: 15px; font-weight: 600; color: #48484A">Passo 1 di 3</span><span id="stepTitle" style="font-size: 15px; color: #6E6E73">La tua attività</span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 48px"><div class="bar" data-on="si" style="height: 5px; border-radius: 3px; background: #E5E5EA; transition: background .4s"></div><div class="bar" data-on="no" style="height: 5px; border-radius: 3px; background: #E5E5EA; transition: background .4s"></div><div class="bar" data-on="no" style="height: 5px; border-radius: 3px; background: #E5E5EA; transition: background .4s"></div></div>
+<div class="fs pop" data-step="1" style="display: flex; flex-direction: column; gap: 36px">
+<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Partiamo da te. <span class="se" style="font-weight: 400">Che attività hai?</span></h3>
+<div><label class="lb" for="f-biz">Nome dell'attività</label><input id="f-biz" name="attivita" class="fi" type="text" placeholder="Es. Trattoria da Ilario"></div>
+<div><span class="lb">Di cosa ti occupi?</span><div class="cg" data-name="settore" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Ristorazione</button><button type="button" class="chip" data-on="no" aria-pressed="false">Studio o professionista</button><button type="button" class="chip" data-on="no" aria-pressed="false">Bellezza e benessere</button><button type="button" class="chip" data-on="no" aria-pressed="false">Commercio</button><button type="button" class="chip" data-on="no" aria-pressed="false">Ospitalità</button><button type="button" class="chip" data-on="no" aria-pressed="false">Artigianato e officine</button><button type="button" class="chip" data-on="no" aria-pressed="false">Azienda e produzione</button><button type="button" class="chip" data-on="no" aria-pressed="false">Altro</button></div></div>
+<div><span class="lb">Quante persone ci lavorano?</span><div class="cg" data-name="persone" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Solo io</button><button type="button" class="chip" data-on="no" aria-pressed="false">2–5</button><button type="button" class="chip" data-on="no" aria-pressed="false">6–15</button><button type="button" class="chip" data-on="no" aria-pressed="false">16–50</button></div></div>
+</div>
+<div class="fs pop" data-step="2" hidden style="display: flex; flex-direction: column; gap: 36px">
+<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Il tuo prima. <span class="se" style="font-weight: 400">Cosa non funziona?</span></h3>
+<div><span class="lb">Cosa ti pesa di più? Scegli tutto quello che vale.</span><div class="cg" data-name="problemi" data-multi="1" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Mail e messaggi</button><button type="button" class="chip" data-on="no" aria-pressed="false">Appuntamenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Preventivi e documenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Logo e grafica</button><button type="button" class="chip" data-on="no" aria-pressed="false">Menu e listini</button><button type="button" class="chip" data-on="no" aria-pressed="false">Farsi trovare online</button><button type="button" class="chip" data-on="no" aria-pressed="false">Social</button><button type="button" class="chip" data-on="no" aria-pressed="false">Organizzazione interna</button></div></div>
+<div><label class="lb" for="f-story">Raccontaci una giornata tipo, o il momento in cui hai pensato: «così non va».</label><textarea id="f-story" name="situazione" class="fi" rows="6" placeholder="Es. Ogni sera chiudo il locale e passo un'ora a rispondere ai messaggi…"></textarea></div>
+</div>
+<div class="fs pop" data-step="3" hidden style="display: flex; flex-direction: column; gap: 32px">
+<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Il tuo dopo. <span class="se" style="font-weight: 400">Come lo immagini?</span></h3>
+<div><label class="lb" for="f-goal">Tra tre mesi, cosa vorresti che fosse diverso?</label><textarea id="f-goal" name="obiettivo" class="fi" rows="4" placeholder="Es. Avere le serate libere e un locale che si presenta bene online"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><div style="flex: 1 1 260px; min-width: 0"><label class="lb" for="f-name">Nome e cognome</label><input id="f-name" name="nome" class="fi" type="text" autocomplete="name"></div><div style="flex: 1 1 260px; min-width: 0"><label class="lb" for="f-contact">Email o telefono</label><input id="f-contact" name="contatto" class="fi" type="text" autocomplete="email"></div></div>
+<div><span class="lb">Come preferisci essere contattato?</span><div class="cg" data-name="preferenza" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Chiamata</button><button type="button" class="chip" data-on="no" aria-pressed="false">WhatsApp</button><button type="button" class="chip" data-on="no" aria-pressed="false">Email</button><button type="button" class="chip" data-on="no" aria-pressed="false">Di persona</button></div></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E73">Inviando accetti che Splash usi questi dati solo per ricontattarti. Leggi la <a href="#privacy" style="color: #1D1D1F; text-decoration: underline">privacy policy</a>.</p>
+<p id="fmErr" role="alert" style="margin: 0; font-size: 15px; color: #C5221F"></p>
+</div>
+<div class="fs pop" data-step="4" hidden style="display: flex; flex-direction: column; gap: 28px">
+<h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Ecco il tuo caso. <span class="se" style="font-weight: 400">Controlla e invia.</span></h3>
+<div style="background: #F5F5F7; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
+<div><div class="sl">Attività</div><div id="sBiz" style="font-size: 19px; font-weight: 600; margin-top: 6px"></div><div id="sSec" style="font-size: 15px; color: #48484A; margin-top: 4px"></div></div>
+<div><div class="sl">Cosa pesa di più</div><div id="sProbs" style="font-size: 16px; line-height: 1.5; margin-top: 6px"></div></div>
+<div><div class="sl">Contatto</div><div id="sWho" style="font-size: 16px; line-height: 1.5; margin-top: 6px"></div></div>
+</div>
+<div><div style="font-size: 16px; font-weight: 600; margin-bottom: 16px">Cosa succede ora</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="display: flex; gap: 14px"><span class="nm">1</span><span style="font-size: 16px; line-height: 1.5; color: #48484A">Leggiamo la tua storia. Una persona, non un bot.</span></div>
+<div style="display: flex; gap: 14px"><span class="nm">2</span><span style="font-size: 16px; line-height: 1.5; color: #48484A">Ti contattiamo per capire meglio la tua situazione.</span></div>
+<div style="display: flex; gap: 14px"><span class="nm">3</span><span style="font-size: 16px; line-height: 1.5; color: #48484A">Ricevi il piano più adatto a te, con tempi e costi chiari.</span></div>
+</div></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 32px; border-top: 1px solid #E5E5EA">
+<button type="button" id="bBack" class="btn" hidden style="background: transparent; color: #1D1D1F; padding: 0 8px"><span aria-hidden="true">←</span> Indietro</button>
+<span style="flex: 1"></span>
+<button type="button" id="bNext" class="btn" style="background: #1D1D1F; color: #FFFFFF">Avanti <span aria-hidden="true">→</span></button>
+<button type="submit" id="bSend" class="btn" hidden style="background: var(--a); color: #0A0A0A">Invia la mia storia <span aria-hidden="true">→</span></button>
+</div>
+</div>
+<div id="fmDone" class="pop" hidden style="text-align: center; padding: 40px 0">
+<div aria-hidden="true" style="position: relative; width: 120px; height: 120px; margin: 0 auto 36px"><div class="rp"></div><div class="rp rp3"></div><div style="position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--a)"></div></div>
+<h3 style="margin: 0; font-size: clamp(40px, 5vw, 64px); letter-spacing: -.045em; font-weight: 800">Splash. <span class="se" style="font-weight: 400">Ci siamo.</span></h3>
+<p id="doneMsg" style="margin: 20px auto 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: #48484A"></p>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background: #F5F5F7; color: #1D1D1F; padding: 40px 0 160px">
+<div class="c" style="display: flex; flex-wrap: wrap; gap: 64px">
+<h2 class="rv" style="flex: 1 1 300px; margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.045em; font-weight: 700">Domande <span class="se" style="font-weight: 400">frequenti</span></h2>
+<div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid #D1D1D6">
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Quanto costa?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Ogni piano è diverso, quindi il prezzo nasce dalla tua storia. Dopo la prima chiacchierata ricevi un preventivo scritto e chiaro. La prima analisi è gratuita e i piani partono da 190 €.</p></details>
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Perché prendete poche attività al mese?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Perché ogni servizio è costruito a mano su una sola attività, con un referente che la segue. Se ne prendessimo troppe, diventeremmo l'agenzia con i pacchetti standard che non vogliamo essere.</p></details>
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Quanto tempo ci vuole?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Le date le fissiamo insieme nel piano, settimana per settimana. Di solito il primo risultato arriva in una o due settimane.</p></details>
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Devo essere bravo con la tecnologia?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">No. La parte tecnica è nostra. Tu ricevi strumenti semplici e ti spieghiamo tutto finché non ti senti a tuo agio.</p></details>
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Con che attività lavorate?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Con realtà piccole: aziende di produzione e metalmeccaniche, officine, studi, negozi, ristoranti, strutture ricettive. Da una persona a qualche decina di dipendenti.</p></details>
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">E dopo la consegna?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Restiamo. Il tuo referente resta lo stesso: puoi chiederci modifiche, aggiornamenti o nuovi servizi quando la tua attività cresce.</p></details>
+</div>
+</div>
+</section>
+
+<section style="padding: 160px 0 40px; text-align: center; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px"><div class="rp"></div><div class="rp rp2"></div><div class="rp rp3"></div><div class="rp rp4"></div></div>
+<div class="c" style="position: relative">
+<h2 class="rv" style="margin: 0 auto; font-size: clamp(56px, 9vw, 144px); line-height: .95; letter-spacing: -.055em; font-weight: 800; max-width: 1100px">Il tuo dopo inizia <span class="se" style="color: var(--a); font-weight: 400">con un messaggio.</span></h2>
+<p class="rv" style="margin: 32px auto 0; font-size: 21px; line-height: 1.5; color: #A1A1A6; max-width: 560px">Cinque minuti per raccontarci il tuo prima. Il resto lo facciamo noi.</p>
+<div class="rv" style="margin-top: 44px"><a href="#racconta" class="btn" style="background: var(--a); color: #0A0A0A; min-height: 60px; padding: 0 36px; font-size: 19px">Racconta il tuo prima <span aria-hidden="true">→</span></a></div>
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 56px">
+<a href="mailto:assistenzasplash@gmail.com" class="cx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg>assistenzasplash@gmail.com</a>
+
+
+</div>
+</div>
+</section>
+
+<footer style="padding: 120px 0 48px">
+<div class="c">
+<div style="font-size: clamp(80px, 18vw, 260px); font-weight: 800; letter-spacing: -.07em; line-height: .8; display: flex; align-items: flex-end">splash<span style="width: .12em; height: .12em; border-radius: 50%; background: var(--a); margin: 0 0 .05em .03em"></span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 56px; padding-top: 36px; border-top: 1px solid #1C1C1E; font-size: 15px; line-height: 1.9">
+<div><div style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93; margin-bottom: 10px">Splash</div><div style="color: #D1D1D6">Servizi su misura per piccole attività.</div><div style="color: #8E8E93">Bologna · in tutta Italia da remoto</div></div>
+<div><div style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93; margin-bottom: 10px">Contatti</div><a href="mailto:assistenzasplash@gmail.com" style="display: block; color: #D1D1D6">assistenzasplash@gmail.com</a><div style="color: #8E8E93">Lun–Ven · 9:00–19:00</div></div>
+
+<div id="privacy"><div style="font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8E8E93; margin-bottom: 10px">Note legali</div><a href="#privacy" style="display: block; color: #D1D1D6">Privacy policy</a><a href="#privacy" style="display: block; color: #D1D1D6">Cookie policy</a></div>
+</div>
+<div style="margin-top: 36px; font-size: 13px; color: #8E8E93">© 2026 Splash. Tutti i diritti riservati.</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  // ===== CONFIGURA QUI =====
+  var POSTI_TOTALI = 5;          // nuovi progetti che accettate ogni mese
+  var POSTI_OCCUPATI = 0;        // quanti sono già presi questo mese
+  var FORM_ENDPOINT = '';        // es. 'https://formspree.io/f/abcdwxyz' — se vuoto apre l'email
+  var EMAIL = 'assistenzasplash@gmail.com';
+  // =========================
+  var $ = function (q, r) { return (r || document).querySelector(q); };
+  var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  var mesi = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var occ = Math.min(POSTI_TOTALI, POSTI_OCCUPATI);
+  $$('.js-mese').forEach(function (e) { e.textContent = mesi[new Date().getMonth()]; });
+  $$('.js-tot').forEach(function (e) { e.textContent = POSTI_TOTALI; });
+  $$('.js-liberi').forEach(function (e) { e.textContent = POSTI_TOTALI - occ; });
+  var dots = $('#dots');
+  if (dots) for (var i = 0; i < POSTI_TOTALI; i++) { var d = document.createElement('span'); d.className = 'dt'; d.setAttribute('data-on', i < occ ? 'si' : 'no'); dots.appendChild(d); }
+
+  // prima/dopo
+  $$('.ba').forEach(function (r) {
+    var set = function () { r.parentElement.style.setProperty('--x', r.value); };
+    r.addEventListener('input', set); set();
+  });
+
+  // test "ti riconosci"
+  var pks = $$('.pk');
+  var upd = function () {
+    var n = pks.filter(function (b) { return b.getAttribute('data-on') === 'si'; }).length;
+    $('#painCount').textContent = n;
+    $('#painBar').style.width = Math.round(n / pks.length * 100) + '%';
+    $('#painVerdict').textContent = n === 0 ? 'Tocca le frasi in cui ti riconosci.' : n <= 2 ? 'Qualche crepa. Meglio sistemarla prima che si allarghi.' : n <= 5 ? 'La tua attività ha bisogno di uno splash. E prima lo fai, meno ti costa.' : 'Stai lavorando per la tua attività, invece del contrario. Parliamone subito.';
+  };
+  pks.forEach(function (b) { b.addEventListener('click', function () { var on = b.getAttribute('data-on') !== 'si'; b.setAttribute('data-on', on ? 'si' : 'no'); b.setAttribute('aria-pressed', on); upd(); }); });
+
+  // calcolatore
+  var ore = $('#c-ore'), val = $('#c-val');
+  var fmt = function (n) { return Math.round(n).toLocaleString('it-IT'); };
+  var calc = function () {
+    var o = +ore.value, v = +val.value;
+    $('#oreOut').textContent = o; $('#valOut').textContent = v;
+    $('#annuo').textContent = fmt(o * v * 52); $('#mensile').textContent = fmt(o * v * 52 / 12); $('#giornate').textContent = fmt(o * 52 / 8);
+  };
+  if (ore) { ore.addEventListener('input', calc); val.addEventListener('input', calc); calc(); }
+
+  // modulo
+  $$('.cg').forEach(function (g) {
+    var multi = g.hasAttribute('data-multi');
+    $$('.chip', g).forEach(function (c) {
+      c.addEventListener('click', function () {
+        var on = c.getAttribute('data-on') !== 'si';
+        if (!multi) $$('.chip', g).forEach(function (o) { o.setAttribute('data-on', 'no'); o.setAttribute('aria-pressed', 'false'); });
+        c.setAttribute('data-on', on ? 'si' : 'no'); c.setAttribute('aria-pressed', on);
+      });
+    });
+  });
+  var pick = function (name) { var g = $('.cg[data-name="' + name + '"]'); return $$('.chip[data-on="si"]', g).map(function (c) { return c.textContent; }); };
+  var step = 1, titles = ['', 'La tua attività', 'Il tuo prima', 'Il tuo dopo', 'Riepilogo'];
+  var show = function () {
+    $$('.fs').forEach(function (f) { f.hidden = +f.getAttribute('data-step') !== step; });
+    $$('.bar').forEach(function (b, i) { b.setAttribute('data-on', step >= i + 1 ? 'si' : 'no'); });
+    $('#stepLabel').textContent = step < 4 ? 'Passo ' + step + ' di 3' : 'Quasi fatto';
+    $('#stepTitle').textContent = titles[step];
+    $('#bBack').hidden = step === 1; $('#bNext').hidden = step === 4; $('#bSend').hidden = step !== 4;
+    if (step === 4) {
+      var size = pick('persone')[0];
+      $('#sBiz').textContent = $('#f-biz').value || 'La tua attività';
+      $('#sSec').textContent = (pick('settore')[0] || 'Settore da definire') + ' · ' + (size ? size + (size === 'Solo io' ? '' : ' persone') : 'team da definire');
+      $('#sProbs').textContent = pick('problemi').join(', ') || 'Ne parliamo insieme';
+      $('#sWho').textContent = ($('#f-name').value || '') + ' · ' + ($('#f-contact').value || '') + ' · ' + (pick('preferenza')[0] || 'come preferisci');
+    }
+  };
+  $('#bNext').addEventListener('click', function () {
+    if (step === 3 && (!$('#f-name').value.trim() || !$('#f-contact').value.trim())) { $('#fmErr').textContent = 'Lasciaci almeno nome e un contatto, così possiamo risponderti.'; return; }
+    $('#fmErr').textContent = ''; step = Math.min(4, step + 1); show();
+    $('#racconta').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('#bBack').addEventListener('click', function () { step = Math.max(1, step - 1); show(); });
+  $('#fm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = { attivita: $('#f-biz').value, settore: pick('settore').join(''), persone: pick('persone').join(''), problemi: pick('problemi').join(', '), situazione: $('#f-story').value, obiettivo: $('#f-goal').value, nome: $('#f-name').value, contatto: $('#f-contact').value, preferenza: pick('preferenza').join('') };
+    var done = function () {
+      $('#fmBody').hidden = true; $('#fmDone').hidden = false;
+      $('#doneMsg').textContent = 'Grazie' + (data.nome ? ', ' + data.nome.split(' ')[0] : '') + '. La tua storia è arrivata. Ti contattiamo entro 24 ore lavorative per parlare del tuo dopo.';
+    };
+    if (FORM_ENDPOINT) {
+      $('#bSend').disabled = true;
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw 0; done(); })
+        .catch(function () { $('#bSend').disabled = false; alert('Invio non riuscito. Scrivici a ' + EMAIL); });
+    } else {
+      var body = Object.keys(data).map(function (k) { return k.toUpperCase() + ': ' + data[k]; }).join('\n');
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Il mio prima — ' + (data.attivita || data.nome)) + '&body=' + encodeURIComponent(body);
+      done();
+    }
+  });
+  show();
+})();
+</script>
+<script>
+(function () {
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+  // 1. divide i titoli in parole che salgono una alla volta
+  function split(el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/);
+          var frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var o = document.createElement('span'); o.className = 'wd';
+            var w = document.createElement('span'); w.className = 'wi'; w.style.setProperty('--i', i++); w.textContent = p;
+            o.appendChild(w); frag.appendChild(o);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    })(el);
+  }
+  var heads = $$('h1, section h2, article h3');
+  if (!RM) heads.forEach(function (h) { h.classList.remove('in', 'd1', 'rv'); split(h); });
+
+  // lettere giganti del footer
+  var big = document.querySelector('footer .c > div');
+  if (big && !RM) {
+    var t = big.firstChild;
+    if (t && t.nodeType === 3) {
+      var f = document.createDocumentFragment();
+      t.textContent.split('').forEach(function (ch, k) { var s = document.createElement('span'); s.className = 'lt-f'; s.style.setProperty('--i', k); s.textContent = ch; f.appendChild(s); });
+      big.replaceChild(f, t);
+      var dot = big.lastElementChild; if (dot) { dot.classList.add('lt-f'); dot.style.setProperty('--i', 7); }
+    }
+  }
+
+  // ritardi a cascata per gli elementi vicini
+  $$('.rv').forEach(function (el) {
+    var p = el.parentElement, sib = p ? Array.prototype.slice.call(p.children).filter(function (c) { return c.classList.contains('rv'); }) : [];
+    var k = sib.indexOf(el); if (k > 0) el.style.setProperty('--dl', Math.min(k, 5) * 0.09 + 's');
+  });
+
+  // 2. comparsa allo scroll (funziona su tutti i browser, anche iPhone)
+  var targets = $$('.rv, .zm').concat(heads, big ? [big] : []);
+  if ('IntersectionObserver' in window && !RM) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('on', 'sp-on'); io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    targets.forEach(function (t) { io.observe(t); });
+    heads.forEach(function (h) { if (h.tagName === 'H1') setTimeout(function () { h.classList.add('sp-on'); }, 150); });
+  } else targets.forEach(function (t) { t.classList.add('on', 'sp-on'); });
+
+  // 3. numeri giganti dietro ogni storia
+  $$('#storie article').forEach(function (a, k) {
+    var n = document.createElement('div'); n.className = 'bg-n'; n.setAttribute('aria-hidden', 'true');
+    n.textContent = ('0' + (k + 1)).slice(-2); a.insertBefore(n, a.firstChild);
+  });
+
+  // 4. barra di avanzamento, parole che si accendono, parallasse
+  var pg = document.createElement('div'); pg.id = 'pg'; document.body.appendChild(pg);
+  var ws = $$('.w'), nums = $$('.bg-n'), heroCards = $$('#top .fl');
+  var ticking = false;
+  function place(c) { c.style.translate = ((c._mx || 0)).toFixed(1) + 'px ' + ((c._my || 0) + (c._sy || 0)).toFixed(1) + 'px'; }
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    pg.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    var vh = innerHeight;
+    ws.forEach(function (w) { var r = w.getBoundingClientRect(); w.classList.toggle('lt', r.top < vh * 0.62); });
+    if (!RM) {
+      nums.forEach(function (n) { var r = n.parentElement.getBoundingClientRect(); n.style.transform = 'translateY(' + ((r.top - vh / 2) * -0.12).toFixed(1) + 'px)'; });
+      heroCards.forEach(function (c, i) { c._sy = y * (0.06 + i * 0.05); place(c); });
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); frame();
+
+  if (RM) return;
+
+  // 5. luce che segue il mouse nell'apertura + carte che si muovono
+  var top = document.getElementById('top');
+  if (top && fine) {
+    var sp = document.createElement('div'); sp.id = 'spot'; top.insertBefore(sp, top.firstChild);
+    top.addEventListener('mousemove', function (e) {
+      var r = top.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top;
+      top.style.setProperty('--mx', x + 'px'); top.style.setProperty('--my', yy + 'px');
+      var dx = (x / r.width - .5), dy = (yy / r.height - .5);
+      heroCards.forEach(function (c, i) { var k = (i % 2 ? -1 : 1) * (14 + i * 6); c._mx = dx * k; c._my = dy * k; place(c); });
+    });
+  }
+
+  // 6. pulsanti "magnetici"
+  if (fine) $$('.btn, .cx').forEach(function (b) {
+    b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px'; });
+    b.addEventListener('mouseleave', function () { b.style.translate = '0 0'; });
+  });
+
+  // 7. schede servizi con inclinazione 3D e riflesso
+  if (fine) $$('.sv').forEach(function (c) {
+    c.addEventListener('mousemove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      c.style.transform = 'perspective(900px) rotateY(' + ((x - .5) * 8).toFixed(2) + 'deg) rotateX(' + ((.5 - y) * 8).toFixed(2) + 'deg) translateY(-4px)';
+    });
+    c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+  });
+
+  // 8. prima/dopo: il cursore si muove da solo la prima volta che lo vedi
+  $$('.ba').forEach(function (r) {
+    var box = r.parentElement, touched = false;
+    box.classList.add('bf');
+    var stop = function () { touched = true; box.classList.add('us'); };
+    r.addEventListener('pointerdown', stop); r.addEventListener('input', function (e) { if (e.isTrusted) stop(); });
+    var io2 = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io2.disconnect();
+      var keys = [[0, 50], [900, 86], [2100, 14], [3000, 50]], t0 = null;
+      setTimeout(function () {
+        requestAnimationFrame(function step(ts) {
+          if (touched) return;
+          if (t0 === null) t0 = ts; var t = ts - t0, v = 50;
+          for (var k = 1; k < keys.length; k++) if (t <= keys[k][0]) { var a = keys[k - 1], b = keys[k], p = (t - a[0]) / (b[0] - a[0]); p = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; v = a[1] + (b[1] - a[1]) * p; break; }
+          r.value = v; box.style.setProperty('--x', v);
+          if (t < keys[keys.length - 1][0]) requestAnimationFrame(step);
+        });
+      }, 450);
+    }, { threshold: 0.55 });
+    io2.observe(box);
+  });
+
+  // 9. numeri che contano (calcolatore all'arrivo)
+  var an = document.getElementById('annuo');
+  if (an && 'IntersectionObserver' in window) {
+    var io3 = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io3.disconnect();
+      var fin = parseInt(an.textContent.replace(/\D/g, ''), 10) || 0, t0 = null;
+      requestAnimationFrame(function st(ts) { if (t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / 1400); p = 1 - Math.pow(1 - p, 3);
+        an.textContent = Math.round(fin * p).toLocaleString('it-IT'); if (p < 1) requestAnimationFrame(st); });
+    }, { threshold: 0.6 });
+    io3.observe(an);
+  }
+})();
+
+</script>
+</body>
+</html>
