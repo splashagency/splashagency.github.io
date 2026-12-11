@@ -513,7 +513,7 @@ function leadOv(f) {
     indirizzo: /[A-Z]{4}/.test(ad.freeform || '') ? cap(ad.freeform) : (ad.freeform || ''), comune: /^[A-Z\s']+$/.test(ad.locality || '') ? cap(ad.locality) : (ad.locality || ''),
     lat: f.lat, lon: f.lon, telefono: telIt(tel), email: String(mail).toLowerCase(), sito: web,
     facebook: (soc.find((x) => /facebook|fb\.com/i.test(x)) || ''), instagram: (soc.find((x) => /instagram/i.test(x)) || ''),
-    socials: soc, fonti, conf: +f.confidence || 0, stato: f.operating_status || 'open', brand: !!bn, brandNome: bn || '', osm: ''
+    socials: soc, fonti, conf: +f.confidence || 0, stato: f.operating_status || 'open', brand: false, brandNome: bn || '', osm: ''
   };
   if (!p) { const g = indovina(l.nome); if (g) { l.path = g[1]; l.categoria = l.settore = g[2]; } }
   l.cat = catOv(l.path); l.ricetta = ricOv(l.cat, l.path);

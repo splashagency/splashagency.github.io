@@ -17,7 +17,7 @@
   SP.isCatena = function (l) {
     if (!PB) return false;
     if (l.brand || l.catena === true) return true;
-    if (!l.fatturatoFascia && /\bs\.?\s?p\.?\s?a\.?(\s|$)/i.test(l.nome || '')) return true;
+    if (!l.fatturatoFascia && /(\bS\.\s?p\.\s?A\.?|\bSpA\b|\bS\.P\.A\.?|\bs\.p\.a\.)(\s|$|,)/.test(l.nome || '')) return true;
     const n = ' ' + norm(l.nome).replace(/[^a-z0-9&' ]+/g, ' ') + ' ';
     const nn = n.trim();
     return (PB.catene || []).some((c) => { const k = norm(c); return nn === k || (k.length > 2 && n.includes(' ' + k + ' ')); });
