@@ -567,9 +567,9 @@ async function leggiOsm(c, r) {
   const A = '(around:' + r + ',' + c[1] + ',' + c[0] + ');';
   const q = ['nwr["amenity"~"restaurant|dentist|doctors|clinic|veterinary|pharmacy|driving_school"]["name"]', 'nwr["shop"]["name"]', 'nwr["office"]["name"]', 'nwr["craft"]["name"]', 'nwr["healthcare"]["name"]', 'nwr["tourism"~"hotel|guest_house|apartment|hostel|motel|chalet"]["name"]', 'nwr["leisure"~"fitness_centre|sports_centre|dance"]["name"]', 'nwr["man_made"="works"]["name"]', 'nwr["building"="industrial"]["name"]'].map((x) => x + A).join('');
   const ql = '[out:json][timeout:25];(' + q + ');out center tags 1500;';
-  for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
+  for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']) {
     try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 22000);
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 14000);
       const rr = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(ql), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
       clearTimeout(tm); const tx = await rr.text(); if (rr.ok && tx[0] === '{') return JSON.parse(tx).elements || [];
     } catch (e) {}
@@ -625,7 +625,8 @@ function togliDoppioni(L) {
   return out;
 }
 /* Qualificatore: punteggio spiegato sui dati reali */
-const VAL = { ric: 12, bel: 12, sal: 11, off: 10, spo: 10, rist: 9, alim: 9, stud: 8, art: 9, neg: 6, alt: 3 };
+const VAL = { ric: 12, bel: 11, sal: 9, off: 10, spo: 10, rist: 10, alim: 9, stud: 8, art: 9, neg: 6, alt: 3 };
+const VALP = [[/dental|dentist/, 15], [/hotel|bed_and_breakfast|holiday_rental|service_apartment|private_lodging/, 13], [/manufacturer|machine_shop|metal_fabricat|automation|industrial_company|plastics_company/, 13], [/physical_therapy|osteopathic|podiatry|dermatology|veterinar|nutrition_service|massage|spa$|>spa/, 12], [/hair_salon|barber|beauty_salon|nail_salon|tattoo/, 11], [/automotive_repair|auto_body|tire_|motorcycle_repair|car_wash/, 11], [/real_estate_agent/, 11], [/gym|yoga|pilates|dance_studio|martial_arts|fitness|driving_school|language_school|music_school/, 11], [/italian_restaurant|pizza|seafood_restaurant|>restaurant$|bistro|casual_eatery$/, 10], [/electrician|plumbing|hvac|windows_installation|contractor|painting|locksmith/, 10], [/bakery|butcher|delicatessen|pasta_store|fishmonger|produce_store/, 9], [/auto_dealer|motorcycle_dealer/, 9], [/accountant|notary|engineering|architect|land_surveying|insurance_agency|tax_service/, 8], [/clothing|shoe_store|jewelry|eyewear|furniture|florist|gift_shop|bookstore/, 8], [/attorney|legal_service/, 6], [/psycholog|psychotherap|counseling|psychiatr|doctors_office|family_practice/, 5]];
 function qualifica(l) {
   const perche = [];
   const no = (r) => { l.escluso = true; l.punteggio = 0; l.perche = ['Esclusa: ' + r + '.']; return l; };
@@ -635,7 +636,7 @@ function qualifica(l) {
   if (/\b(comune di|parrocchia|ausl|carabinieri|polizia|questura|scuola (statale|primaria|media|dell'infanzia)|istituto comprensivo|asilo nido comunale|partito|sindacato|cgil|cisl|uil|caritas|croce rossa|pro loco)\b/i.test(l.nome)) return no('ente pubblico, sindacato o associazione');
   if (l.conf && l.conf < 0.3) return no('dati troppo vecchi, probabilmente non esiste più');
   let p = 36;
-  const v = VAL[l.cat] || 5; p += v;
+  let v = VAL[l.cat] || 5; for (const [re, x] of VALP) if (re.test(l.path)) { v = x; break; } p += v;
   if (l.ricetta === 'produzione') p += 4;
   if (l.ricetta === 'immobiliare') p += 2;
   const rn = ((SP.pb() && SP.pb().ricette[l.ricetta]) || {}).nome || '';
@@ -644,12 +645,16 @@ function qualifica(l) {
   if (!l.sito) { p += 16; perche.push('Nessun sito trovato: è l\'occasione più forte (controlla su Google).'); }
   else if (soloSoc) { p += 13; perche.push('Come «sito» usa solo una pagina social: niente sito vero.'); }
   else { p += 3; perche.push('Ha un sito: guarda se è vecchio, lento o senza prenotazioni/preventivi.'); }
-  if (!l.facebook && !l.instagram && !(l.socials || []).length) { p += 3; perche.push('Nessun social collegato.'); }
+  const haSoc = !!(l.facebook || l.instagram || (l.socials || []).length);
+  if (!haSoc) { p += 2; perche.push('Nessun social collegato.'); }
+  else if (!l.sito || soloSoc) { p += 5; perche.push('È attiva sui social ma non ha un sito: sa che online conta, le manca lo strumento.'); }
   if (l.telefono) { p += 8; perche.push('Telefono presente: si può chiamare subito.'); }
   else { p -= 12; perche.push('Nessun telefono nei dati: va cercato su Google prima di chiamare.'); }
   if (l.email) { p += 4; perche.push('Mail nei dati pubblici: da verificare sul loro sito.'); }
-  if (l.conf >= 0.85) { p += 3; perche.push('Dati affidabili (' + Math.round(l.conf * 100) + '%)' + (l.fonti.length > 1 ? ', confermata da ' + l.fonti.length + ' fonti.' : '.')); }
-  else if (l.conf < 0.5) { p -= 10; perche.push('Dati poco sicuri (' + Math.round(l.conf * 100) + '%): controlla che esista ancora.'); }
+  p += Math.round(((l.conf || 0.6) - 0.75) * 16);
+  if (l.fonti.length > 1) p += 2;
+  if (l.conf >= 0.85) perche.push('Dati affidabili (' + Math.round(l.conf * 100) + '%)' + (l.fonti.length > 1 ? ', confermata da ' + l.fonti.length + ' fonti.' : '.'));
+  else if (l.conf < 0.5) { p -= 4; perche.push('Dati poco sicuri (' + Math.round(l.conf * 100) + '%): controlla che esista ancora.'); }
   l.escluso = false; l.punteggio = Math.max(1, Math.min(98, Math.round(p))); l.perche = perche; l.tipo = /art|stud/.test(l.cat) ? 'azienda' : 'locale';
   return l;
 }
@@ -690,18 +695,19 @@ function rMappa() {
     map.on('mouseenter', 'pts', (e) => { map.getCanvas().style.cursor = 'pointer'; const f = e.features[0]; popup = popup || new maplibregl.Popup({ closeButton: false, offset: 12 }); popup.setLngLat(f.geometry.coordinates).setHTML('<b>' + esc(f.properties.nome) + '</b><br><span style="color:#9BA0AA">' + esc(f.properties.cat) + ' · ' + f.properties.p + '</span>').addTo(map); });
     map.on('mouseleave', 'pts', () => { map.getCanvas().style.cursor = ''; popup && popup.remove(); });
     map.on('click', 'pts', (e) => { e.preventDefault(); dettaglio(e.features[0].properties.id); });
-    map.on('click', (e) => { if (e.defaultPrevented) return; if (map.queryRenderedFeatures(e.point, { layers: ['pts'] }).length) return; S.center = [e.lngLat.lng, e.lngLat.lat]; S.area = ''; disegnaZona(); stat('Centro della ricerca spostato qui. Premi Cerca.'); setTimeout(() => stat(''), 2500); });
+    map.on('click', (e) => { if (e.defaultPrevented) return; if (map.queryRenderedFeatures(e.point, { layers: ['pts'] }).length) return; S.center = [e.lngLat.lng, e.lngLat.lat]; S.area = ''; S.comune = ''; S.flt.delete('comune'); chipsFlt(); disegnaZona(); stat('Centro della ricerca spostato qui. Premi Cerca.'); setTimeout(() => stat(''), 2500); });
     setTimeout(() => map.easeTo({ pitch: 52, bearing: -18, zoom: 11.6, duration: 2600 }), 400);
     if (S.res.length) punti();
   });
   map.on('error', (e) => { if (/style/i.test(String(e && e.error && e.error.message))) stat('Mappa non disponibile in questo momento.'); });
 }
-const FLT = { tel: 'Con telefono', nosito: 'Senza sito', mail: 'Con mail', nuove: 'Non salvate' };
-function contaCat() { const c = {}; S.res.forEach((l) => { if (!l.escluso) c[l.cat] = (c[l.cat] || 0) + 1; }); return c; }
+const FLT = { comune: '', tel: 'Con telefono', nosito: 'Senza sito', mail: 'Con mail', nuove: 'Non salvate' };
+function nelComune(l) { if (!S.flt.has('comune') || !S.comune) return true; return l.comune ? nrm(l.comune) === nrm(S.comune) : l.dist < +$('#rad').value * 0.5; }
+function contaCat() { const c = {}; S.res.forEach((l) => { if (!l.escluso && nelComune(l)) c[l.cat] = (c[l.cat] || 0) + 1; }); return c; }
 function chipsCat() { const c = contaCat(), has = S.res.length; $('#cats').innerHTML = Object.entries(CATS).filter(([k]) => k !== 'alt' || c.alt).map(([k, n]) => '<button class="chip' + (S.cats.has(k) ? ' on' : '') + '" data-c="' + k + '">' + n + (has ? '<b>' + (c[k] || 0) + '</b>' : '') + '</button>').join(''); }
-function chipsFlt() { $('#flt').innerHTML = Object.entries(FLT).map(([k, n]) => '<button class="chip f' + (S.flt.has(k) ? ' on' : '') + '" data-f2="' + k + '">' + n + '</button>').join(''); }
+function chipsFlt() { FLT.comune = S.comune ? 'Solo ' + S.comune : ''; $('#flt').innerHTML = Object.entries(FLT).filter(([, n]) => n).map(([k, n]) => '<button class="chip f' + (S.flt.has(k) ? ' on' : '') + '" data-f2="' + k + '">' + n + '</button>').join(''); }
 function chipsSub() {
-  const c = {}; S.res.forEach((l) => { if (!l.escluso && S.cats.has(l.cat)) c[l.categoria] = (c[l.categoria] || 0) + 1; });
+  const c = {}; S.res.forEach((l) => { if (!l.escluso && S.cats.has(l.cat) && nelComune(l)) c[l.categoria] = (c[l.categoria] || 0) + 1; });
   const E = Object.entries(c).sort((a, b) => b[1] - a[1]);
   $('#subw').classList.toggle('hide', !E.length);
   $('#subn').textContent = S.subs.size ? '· ' + S.subs.size + ' scelti' : '· ' + E.length + ' tipi';
@@ -709,7 +715,7 @@ function chipsSub() {
 }
 document.addEventListener('click', (e) => {
   const c = e.target.closest('#cats .chip'); if (c) { const k = c.dataset.c; if (e.altKey || e.metaKey) { S.cats = new Set([k]); } else S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k); chipsCat(); listaRis(); return; }
-  const f = e.target.closest('#flt .chip'); if (f) { const k = f.dataset.f2; S.flt.has(k) ? S.flt.delete(k) : S.flt.add(k); chipsFlt(); listaRis(); return; }
+  const f = e.target.closest('#flt .chip'); if (f) { const k = f.dataset.f2; S.flt.has(k) ? S.flt.delete(k) : S.flt.add(k); chipsFlt(); chipsCat(); listaRis(); return; }
   const s = e.target.closest('#subs .chip'); if (s) { const k = s.dataset.s; if (k === '*') S.subs.clear(); else S.subs.has(k) ? S.subs.delete(k) : S.subs.add(k); listaRis(); }
 });
 $('#rad').addEventListener('input', () => { $('#radv').textContent = (+$('#rad').value / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' km'; if (S.center) disegnaZona(); });
@@ -734,7 +740,8 @@ async function geocode(q) {
     const hx = ((e - w) / 2) * 111320 * Math.cos((c[1] * Math.PI) / 180), hy = ((n - s) / 2) * 110540;
     rad = Math.round(Math.min(6000, Math.max(700, Math.max(hx, hy) * 0.85)) / 100) * 100;
   }
-  return { c, rad, nome: (g.display_name || q).split(',').slice(0, 2).join(',') };
+  const ad = g.address || {}; const com = rad ? (ad.city || ad.town || ad.village || ad.municipality || '') : '';
+  return { c, rad, com, nome: (g.display_name || q).split(',').slice(0, 2).join(',') };
 }
 async function cerca() {
   const q = $('#q').value.trim();
@@ -742,7 +749,7 @@ async function cerca() {
     if (q) {
       stat('Cerco «' + q + '»…', true);
       const g = await geocode(/bologna|ferrara|modena|italia|\(|,/i.test(q) ? q : q + ', Emilia-Romagna');
-      S.center = g.c; S.area = g.nome;
+      S.center = g.c; S.area = g.nome; S.comune = g.com; if (g.com) S.flt.add('comune'); else S.flt.delete('comune'); chipsFlt();
       if (g.rad) { $('#rad').value = g.rad; $('#rad').dispatchEvent(new Event('input')); }
     }
     if (!S.center) { toast('Scrivi una zona o fai clic sulla mappa'); stat(''); return; }
@@ -755,23 +762,29 @@ async function cerca() {
     try { ov = await leggiOverture(S.center, r, (a, b) => stat('Carico la zona… ' + Math.round((a / b) * 100) + '%', true)); }
     catch (e) { toast('Overture non risponde: uso solo OpenStreetMap'); }
     stat('Unisco le fonti e tolgo i doppioni…', true);
-    let L = togliDoppioni(ov.map(leadOv).filter(Boolean));
-    const osm = await pOsm;
-    if (osm) L = unisci(L, osm.map(leadOsm).filter(Boolean));
-    S.res = L.map(qualifica);
-    S.res.forEach((l) => (l.dist = Math.round(distanza(l, S.center))));
+    const giro = (S.giro = (S.giro || 0) + 1), c0 = S.center.slice();
+    let base = togliDoppioni(ov.map(leadOv).filter(Boolean));
+    const mostra = (L, nota) => {
+      S.res = L.map(qualifica); S.res.forEach((l) => (l.dist = Math.round(distanza(l, c0))));
+      const ok = S.res.filter((l) => !l.escluso && nelComune(l)).length;
+      $('#c-res').textContent = ok || ''; chipsCat(); listaRis();
+      stat(ok + ' attività in target' + (S.flt.has('comune') && S.comune ? ' a ' + S.comune : '') + ' · ' + S.res.filter((l) => l.escluso).length + ' escluse' + (nota || ''));
+      clearTimeout(S._st); S._st = setTimeout(() => stat(''), 4500);
+    };
     S.subs.clear();
-    const ok = S.res.filter((l) => !l.escluso).length;
-    $('#c-res').textContent = ok || '';
-    chipsCat(); listaRis();
-    stat(ok + ' attività in target · ' + (S.res.length - ok) + ' escluse' + (osm ? '' : ' · OpenStreetMap non ha risposto'));
-    setTimeout(() => stat(''), 4500);
+    if (base.length) mostra(base, ' · aggiungo OpenStreetMap…');
+    const osm = await pOsm;
+    if (giro !== S.giro) return;
+    if (osm) mostra(unisci(base, osm.map(leadOsm).filter(Boolean)), '');
+    else if (base.length) mostra(base, ' · OpenStreetMap non ha risposto');
+    else { stat(''); toast('Nessuna fonte ha risposto: riprova tra un minuto'); }
   } catch (e) { stat(''); toast(e.message || 'Ricerca non riuscita'); }
 }
 function filtrati() {
   const show = $('#showx').checked, salvate = new Set(S.att.map((a) => a.id)), fq = nrm($('#fq').value);
   let L = S.res.filter((l) => (show || !l.escluso) && (l.escluso || S.cats.has(l.cat)));
   if (S.subs.size) L = L.filter((l) => S.subs.has(l.categoria));
+  if (S.flt.has('comune') && S.comune) { const cn = nrm(S.comune), rr = +$('#rad').value; L = L.filter((l) => (l.comune ? nrm(l.comune) === cn : l.dist < rr * 0.5)); }
   if (S.flt.has('tel')) L = L.filter((l) => l.telefono);
   if (S.flt.has('nosito')) L = L.filter((l) => !l.sito || SOLO_SOCIAL.test(l.sito));
   if (S.flt.has('mail')) L = L.filter((l) => l.email);
@@ -824,6 +837,7 @@ function dettaglio(id) {
   };
 }
 
+window.__hq = S;
 /* ================= SELEZIONE ================= */
 function rSel() {
   const F = ['Tutte', 'Selezionata', 'Da verificare', 'Da chiamare', 'Da scrivere', 'Mail mandata', 'Interessata', 'Cliente', 'Non contattare'];
