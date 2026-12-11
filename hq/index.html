@@ -284,7 +284,7 @@ const STATI = ['Selezionata', 'Da verificare', 'Da chiamare', 'Da scrivere', 'Ma
 const $ = (q, r) => (r || document).querySelector(q);
 const $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { codice: '', att: [], reg: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
+const S = { codice: '', att: [], reg: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', brandCnt: {}, center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -434,8 +434,8 @@ const ESCLUDI = [
   [/^community_and_government|^cultural_and_historic|political|religious|place_of_worship/, 'ente pubblico, associazione o luogo di culto'],
   [/^education>(library|educational_facility|research_institute|place_of_learning>(school|college_university|preschool))/, 'scuola pubblica, università o biblioteca'],
   [/^travel_and_transportation>(parking|fueling_station|ground_transport|air_transport|rail)|^travel_and_transportation$|luggage_storage/, 'trasporti, parcheggi o distributori'],
-  [/^sports_and_recreation>(park|sport_league|sport_team)|stadium_arena|movie_theater|museum|social_club|nightlife_venue/, 'parco, squadra, museo o locale notturno'],
-  [/hospital|public_health_clinic|senior_living|assisted_living|retirement_home|housing_or_property_service>apartment/, 'ospedale o struttura pubblica'],
+  [/^sports_and_recreation>(park|sport_team)|stadium_arena|movie_theater|museum|social_club|nightlife_venue|event_venue|^arts_and_entertainment$|^geographic_entities|nature_reserve|hiking_trail/, 'parco, squadra, museo, luogo pubblico o locale notturno'],
+  [/public_health_clinic|senior_living|assisted_living|retirement_home|housing_or_property_service>apartment/, 'struttura pubblica o residenza'],
   [/bank_or_credit_union|money_transfer|post_office|package_locker|public_utility|telecommunications_company/, 'banca, posta o grande gruppo'],
   [/supermarket|convenience_store|shopping_mall|warehouse_club|department_store|tobacco_shop|newspaper_and_magazines/, 'supermercato, tabacchi o edicola'],
   [/alcoholic_beverage_venue>(bar|lounge)|alcoholic_beverage_venue$|non_alcoholic_beverage_venue|casual_eatery>(cafe|dessert_shop)|ice_cream|gelato|fast_food/, 'bar, caffè, gelateria o fast food']
@@ -463,6 +463,25 @@ function ricOv(c, p) {
     /home_service|building|contractor|electrician|plumbing|hvac|painting|windows|locksmith/.test(p) ? 'impianti_edilizia' :
     /b2b_service|cleaning|environmental/.test(p) ? 'servizi_imprese' : 'artigiani');
 }
+const DAL_NOME = [
+  [/ristor|trattor|osteri|pizzer|locanda|sushi/i, 'food_and_drink>restaurant', 'Ristorante'],
+  [/studio legale|\bavv\.?\b|avvocat/i, 'services_and_business>legal_service>attorney_or_law_firm', 'Studio legale'],
+  [/commercialist|studio commerciale|elaborazione dati|paghe/i, 'services_and_business>financial_service>accountant', 'Commercialista'],
+  [/notai/i, 'services_and_business>legal_service>notary_public', 'Notaio'],
+  [/architett|ingegner|geometr|studio tecnico/i, 'services_and_business>building_or_construction_service>engineering_service', 'Studio tecnico'],
+  [/assicuraz/i, 'services_and_business>financial_service>insurance_agency', 'Agenzia assicurativa'],
+  [/immobiliar/i, 'services_and_business>real_estate_service>real_estate_agent', 'Agenzia immobiliare'],
+  [/impresa edile|\bedil|costruzion|idraul|elettric|impiant|termoidraul|serrament|infissi|falegnam/i, 'services_and_business>home_service>contractor', 'Impresa / impianti'],
+  [/carpenteria|meccanica|lavorazion|stampagg|tornerie|\bsrl\b|s\.r\.l/i, 'services_and_business>b2b_service>manufacturer', 'Azienda'],
+  [/parrucch|acconciat|estetic|beauty|barbier|nail|unghie/i, 'lifestyle_services>personal_or_beauty_service>beauty_salon', 'Bellezza'],
+  [/dentist|odontoiatr|fisioterap|osteopat|psicolog|medic|veterinar|ambulatori/i, 'health_care>outpatient_care_facility', 'Studio medico'],
+  [/officina|carrozzer|gommist|elettrauto|autolavag/i, 'travel_and_transportation>vehicle_service>automotive_service>automotive_repair', 'Officina auto'],
+  [/hotel|albergo|b&b|bed and|affittacamer|agriturism/i, 'lodging>hotel', 'Ricettivo'],
+  [/palestr|fitness|danza|yoga|pilates|autoscuol/i, 'sports_and_recreation>sport_or_fitness_facility', 'Sport'],
+  [/forno|panific|pasticc|macelleri|gastronom|alimentar|pasta fresca/i, 'shopping>food_and_beverage_store', 'Alimentari'],
+  [/abbigliam|calzatur|boutique|gioiell|ottica|fiori|ferrament|arred/i, 'shopping>specialty_store', 'Negozio']
+];
+function indovina(n) { for (const r of DAL_NOME) if (r[0].test(n)) return r; return null; }
 function nomeCat(h, basic) {
   for (let i = h.length - 1; i >= 0; i--) if (NOMI[h[i]]) return NOMI[h[i]];
   if (NOMI[basic]) return NOMI[basic];
@@ -496,7 +515,8 @@ function leadOv(f) {
     facebook: (soc.find((x) => /facebook|fb\.com/i.test(x)) || ''), instagram: (soc.find((x) => /instagram/i.test(x)) || ''),
     socials: soc, fonti, conf: +f.confidence || 0, stato: f.operating_status || 'open', brand: !!bn, brandNome: bn || '', osm: ''
   };
-  l.cat = catOv(p); l.ricetta = ricOv(l.cat, p);
+  if (!p) { const g = indovina(l.nome); if (g) { l.path = g[1]; l.categoria = l.settore = g[2]; } }
+  l.cat = catOv(l.path); l.ricetta = ricOv(l.cat, l.path);
   return l;
 }
 /* Lettura dei riquadri Overture (PMTiles) nel browser */
@@ -626,13 +646,17 @@ function togliDoppioni(L) {
 }
 /* Qualificatore: punteggio spiegato sui dati reali */
 const VAL = { ric: 12, bel: 11, sal: 9, off: 10, spo: 10, rist: 10, alim: 9, stud: 8, art: 9, neg: 6, alt: 3 };
-const VALP = [[/dental|dentist/, 15], [/hotel|bed_and_breakfast|holiday_rental|service_apartment|private_lodging/, 13], [/manufacturer|machine_shop|metal_fabricat|automation|industrial_company|plastics_company/, 13], [/physical_therapy|osteopathic|podiatry|dermatology|veterinar|nutrition_service|massage|spa$|>spa/, 12], [/hair_salon|barber|beauty_salon|nail_salon|tattoo/, 11], [/automotive_repair|auto_body|tire_|motorcycle_repair|car_wash/, 11], [/real_estate_agent/, 11], [/gym|yoga|pilates|dance_studio|martial_arts|fitness|driving_school|language_school|music_school/, 11], [/italian_restaurant|pizza|seafood_restaurant|>restaurant$|bistro|casual_eatery$/, 10], [/electrician|plumbing|hvac|windows_installation|contractor|painting|locksmith/, 10], [/bakery|butcher|delicatessen|pasta_store|fishmonger|produce_store/, 9], [/auto_dealer|motorcycle_dealer/, 9], [/accountant|notary|engineering|architect|land_surveying|insurance_agency|tax_service/, 8], [/clothing|shoe_store|jewelry|eyewear|furniture|florist|gift_shop|bookstore/, 8], [/attorney|legal_service/, 6], [/psycholog|psychotherap|counseling|psychiatr|doctors_office|family_practice/, 5]];
+const VALP = [[/dental|dentist/, 15], [/>hospital|outpatient_care_facility$|physical_medicine/, 13], [/sport_league/, 6], [/hotel|bed_and_breakfast|holiday_rental|service_apartment|private_lodging/, 13], [/manufacturer|machine_shop|metal_fabricat|automation|industrial_company|plastics_company/, 13], [/physical_therapy|osteopathic|podiatry|dermatology|veterinar|nutrition_service|massage|spa$|>spa/, 12], [/hair_salon|barber|beauty_salon|nail_salon|tattoo/, 11], [/automotive_repair|auto_body|tire_|motorcycle_repair|car_wash/, 11], [/real_estate_agent/, 11], [/gym|yoga|pilates|dance_studio|martial_arts|fitness|driving_school|language_school|music_school/, 11], [/italian_restaurant|pizza|seafood_restaurant|>restaurant$|bistro|casual_eatery$/, 10], [/electrician|plumbing|hvac|windows_installation|contractor|painting|locksmith/, 10], [/bakery|butcher|delicatessen|pasta_store|fishmonger|produce_store/, 9], [/auto_dealer|motorcycle_dealer/, 9], [/accountant|notary|engineering|architect|land_surveying|insurance_agency|tax_service/, 8], [/clothing|shoe_store|jewelry|eyewear|furniture|florist|gift_shop|bookstore/, 8], [/attorney|legal_service/, 6], [/psycholog|psychotherap|counseling|psychiatr|doctors_office|family_practice/, 5]];
 function qualifica(l) {
   const perche = [];
   const no = (r) => { l.escluso = true; l.punteggio = 0; l.perche = ['Esclusa: ' + r + '.']; return l; };
   if (l.stato && l.stato !== 'open') return no(l.stato === 'permanently_closed' ? 'risulta chiusa definitivamente' : 'risulta chiusa');
   for (const [re, r] of ESCLUDI) if (re.test(l.path)) return no(r);
-  if (l.brand || SP.isCatena(l)) return no('catena o franchising' + (l.brandNome ? ' (' + l.brandNome + ')' : ''));
+  const bk = nrm(l.brandNome), simile = bk && (nrm(l.nome).includes(bk) || bk.includes(nrm(l.nome)));
+  if (SP.isCatena(l) || (simile && (S.brandCnt[bk] || 0) >= 2)) return no('catena o franchising' + (l.brandNome ? ' (' + l.brandNome + ')' : ''));
+  if (/hospital/.test(l.path) && /ospedal|\bausl\b|\basl\b|policlinic|azienda ospedalier|presidio|ircss|irccs/i.test(l.nome)) return no('ospedale pubblico');
+  if (/\b(stadio|campo sportivo|campo da calcio|palazzetto|piscina comunale|parco|giardini pubblici|cimitero|municipio|biblioteca)\b/i.test(l.nome) && !/s\.?r\.?l|centro sportivo|palestra/i.test(l.nome)) return no('luogo pubblico');
+  if (/^ic\b|^i\.?c\.?\s|istituto comprensivo|scuola (statale|primaria|secondaria)|liceo|\bi\.?i\.?s\.?\b/i.test(l.nome)) return no('scuola pubblica');
   if (/\b(comune di|parrocchia|ausl|carabinieri|polizia|questura|scuola (statale|primaria|media|dell'infanzia)|istituto comprensivo|asilo nido comunale|partito|sindacato|cgil|cisl|uil|caritas|croce rossa|pro loco)\b/i.test(l.nome)) return no('ente pubblico, sindacato o associazione');
   if (l.conf && l.conf < 0.3) return no('dati troppo vecchi, probabilmente non esiste più');
   let p = 36;
@@ -764,6 +788,7 @@ async function cerca() {
     stat('Unisco le fonti e tolgo i doppioni…', true);
     const giro = (S.giro = (S.giro || 0) + 1), c0 = S.center.slice();
     let base = togliDoppioni(ov.map(leadOv).filter(Boolean));
+    S.brandCnt = {}; base.forEach((l) => { const k = nrm(l.brandNome); if (k) S.brandCnt[k] = (S.brandCnt[k] || 0) + 1; });
     const mostra = (L, nota) => {
       S.res = L.map(qualifica); S.res.forEach((l) => (l.dist = Math.round(distanza(l, c0))));
       const ok = S.res.filter((l) => !l.escluso && nelComune(l)).length;
