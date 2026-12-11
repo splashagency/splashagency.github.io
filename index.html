@@ -221,6 +221,18 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 .mx .ft{position:relative;z-index:1;margin-top:8px;font-size:11.5px;color:#6E6E73}
 .mx .ft b{color:#A1A1A6;font-weight:600}
 @media (max-width:560px){.mx{grid-template-columns:1fr 1fr 1fr;gap:6px}.mx>div{padding:10px 10px 12px;border-radius:14px}.mx .l{font-size:11px;min-height:43px}.mx .v{font-size:22px}.mx .v small{font-size:11px}.mx .ft{display:none}}
+.vbtn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 8px;border-radius:999px;border:1px solid #3A3A3C;background:transparent;color:#F5F5F7;font:600 17px 'Inter Tight',sans-serif;cursor:pointer;transition:transform .3s,border-color .3s}
+.vbtn:hover{transform:scale(1.04);border-color:#5A5A5E}
+.vbtn i{width:38px;height:38px;border-radius:50%;background:var(--a);display:grid;place-items:center;flex:none;box-shadow:0 0 0 0 rgba(74,134,255,.5);animation:vp 2.4s ease-in-out infinite}
+.vbtn i::after{content:'';margin-left:3px;border-left:11px solid #0A0A0A;border-top:7px solid transparent;border-bottom:7px solid transparent}
+@keyframes vp{0%,100%{box-shadow:0 0 0 0 rgba(74,134,255,.45)}50%{box-shadow:0 0 0 10px rgba(74,134,255,0)}}
+#vmod{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+#vmod.on{opacity:1;pointer-events:auto}
+#vmod .vw{position:relative;width:min(1100px,92vw);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 60px 160px rgba(0,0,0,.7),0 0 0 1px #2A2A2E;transform:scale(.94);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#vmod.on .vw{transform:none}
+#vmod video{width:100%;height:100%;display:block}
+#vmod .vx{position:absolute;top:-52px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid #3A3A3C;background:rgba(20,20,22,.8);color:#F5F5F7;font-size:20px;cursor:pointer}
+@media (max-width:600px){#vmod .vx{top:auto;bottom:-56px;right:50%;transform:translateX(50%)}}
 </style>
 </head>
 <body>
@@ -248,7 +260,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <p class="in d2" style="margin: 36px 0 0; max-width: 560px; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: #A1A1A6">Mail, messaggi, menu, grafiche, appuntamenti, preventivi. Tutto quello che ti ruba tempo e clienti, lo trasformiamo in un servizio <strong style="color: #F5F5F7">fatto solo per la tua attività</strong>. Tu torni a fare il tuo mestiere.</p>
 <div class="in d3" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px">
 <a href="#racconta" class="btn" style="background: var(--a); color: #0A0A0A">Racconta il tuo prima <span aria-hidden="true">→</span></a>
-<a href="#calcola" class="btn" style="border: 1px solid #3A3A3C; color: #F5F5F7">Quanto ti costa oggi?</a>
+<button type="button" id="vbtn" class="vbtn"><i aria-hidden="true"></i>Guarda in 20 secondi</button>
 </div>
 <div class="in d3" style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; font-size: 15px; color: #A1A1A6">
 <span style="display: inline-flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prima analisi gratuita</span>
@@ -1223,6 +1235,23 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) disegna(); }, { rootMargin: '100px' }).observe(z);
     disegna();
   });
+})();
+</script>
+<script>
+/* Video di 20 secondi in una finestra */
+(function () {
+  var URL_VIDEO = 'https://gen.krea.ai/videos/ae5e9765-64fd-4b47-82fc-9e15006ab029-8d757a87-73dc-431e-bef8-8b0496b0618b.mp4';
+  var b = document.getElementById('vbtn'); if (!b) return;
+  var m = document.createElement('div'); m.id = 'vmod'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Video Splash');
+  m.innerHTML = '<div class="vw"><button class="vx" aria-label="Chiudi">×</button><video playsinline controls preload="none"></video></div>';
+  document.body.appendChild(m);
+  var v = m.querySelector('video');
+  function apri() { if (!v.src) v.src = URL_VIDEO; m.classList.add('on'); try { v.currentTime = 0; v.play(); } catch (e) {} }
+  function chiudi() { m.classList.remove('on'); v.pause(); }
+  b.addEventListener('click', apri);
+  m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('vx')) chiudi(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
+  v.addEventListener('ended', function () { setTimeout(chiudi, 600); });
 })();
 </script>
 </body>
