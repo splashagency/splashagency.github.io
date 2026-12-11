@@ -1127,9 +1127,6 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
     sal: { k: '#2BA8BE', ey: 'Studio medico', h: function (n) { return '<em>' + n + '</em>. La cura, senza attese.'; }, p: 'Prenoti visita o controllo online{c}, ricevi il promemoria e ti richiamiamo noi quando è ora.', b1: 'Prenota una visita', b2: 'I servizi', lk: ['Servizi', 'Lo staff', 'Orari'], tg: 'Primo posto libero: domani', tg2: 'Promemoria attivo', c: [['Prenotazione online', 'Visite e controlli, scegli tu l\'orario.'], ['Richiami automatici', 'Il controllo annuale non si dimentica.'], ['Lista d\'attesa', 'Se qualcuno disdice, il posto è tuo.']], dk: 'Prenota' }
   };
   var S = { s: 'rist', t: 'notte' };
-  var K = 'https://gen.krea.ai/images/provenance/';
-  var FOTO = { rist: K + 'c40f5849-7bf2-46b0-a751-54c76b9e88f2/0-8c2c2c012abb.png', bel: K + 'e995fce6-0f39-47eb-9aac-95cc2617d2fc/0-0fa4a87ef109.png', stud: K + '2470c5a0-6ef0-428b-a444-f9206834f22f/0-9727a741c436.png', off: K + 'dbbf7d28-ed78-49cf-b51d-15ec3df02b8a/0-fb4433152be8.png', neg: K + 'db8ddce1-6c4f-4fe4-8156-7d6bac3c805f/0-17d4369349c0.png', sal: K + '4ac46403-5a98-4860-9fa9-4225911c7f0a/0-d6f03925360d.png' };
-  Object.keys(FOTO).forEach(function (k) { var i = new Image(); i.src = FOTO[k]; });
 
   function pulisci(x) { return String(x || '').replace(/[<>&"]/g, '').trim(); }
   function iniziali(n) { var p = n.split(/\s+/).filter(function (w) { return w && !/^(trattoria|ristorante|pizzeria|bar|studio|officina|centro|salone|negozio|farmacia|osteria|da|di|del|della|dei|il|la|lo|le|e|&)$/i.test(w); }); if (!p.length) p = n.split(/\s+/); return ((p[0] || 'S')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); }
@@ -1139,7 +1136,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
     var h = '<div class="mk ' + S.t + (ph ? ' ph' : '') + '" style="--k:' + d.k + '">';
     h += '<div class="mk-b mk-nav"><span class="mk-lo">' + iniziali(n) + '</span><span class="mk-nm">' + n + '</span><span class="mk-lk">' + d.lk.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</span><span class="mk-cta">' + d.b1 + '</span></div>';
     h += '<div class="mk-b mk-hero"><div><span class="mk-ey"><i></i>' + d.ey + (c ? ' · ' + c : '') + '</span><h3 class="mk-h">' + d.h(n) + '</h3><p class="mk-p">' + d.p.replace('{c}', cc) + '</p><div class="mk-bt"><span class="mk-b1">' + d.b1 + ' →</span><span class="mk-b2">' + d.b2 + '</span></div></div>';
-    h += '<div class="mk-art"><img src="' + FOTO[S.s] + '" alt="" loading="lazy" onerror="this.remove()">' + ICO[S.s] + '<span class="mk-tag"><b></b>' + d.tg + '</span><span class="mk-tag mk-tg2">' + d.tg2 + '</span></div></div>';
+    h += '<div class="mk-art">' + ICO[S.s] + '<span class="mk-tag"><b></b>' + d.tg + '</span><span class="mk-tag mk-tg2">' + d.tg2 + '</span></div></div>';
     h += '<div class="mk-b mk-cards">' + d.c.map(function (x, i) { return '<div class="mk-c"><i>' + (i + 1) + '</i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>';
     h += '</div>';
     if (ph) h += '<div class="mk-dock"><span>' + d.dk + '</span><em>✆</em></div>';
