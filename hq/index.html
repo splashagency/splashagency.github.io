@@ -149,6 +149,8 @@ main{overflow:auto;position:relative}
 .pc li{display:flex;gap:8px}.pc li:before{content:"✓";color:var(--ok);font-weight:800}
 .sem{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
 .sem i{width:10px;height:10px;border-radius:50%}
+.fr2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.mod{align-items:flex-start}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .mod{display:flex;gap:10px;padding:12px;border-radius:12px;background:var(--p2);border:1px solid var(--ln);cursor:pointer;font-size:13.5px}
 .mod.on{border-color:var(--a);background:#121a2b}
@@ -247,7 +249,7 @@ main{overflow:auto;position:relative}
 
     <!-- ECONOMIA -->
     <section class="pg hide" id="pg-eco">
-      <div class="hd"><div><h2>Economia</h2><p>Stima del prezzo 1 of 1 per ogni attività, con costi e sostenibilità.</p></div>
+      <div class="hd"><div><h2>Economia</h2><p>Scegli un'attività: la proposta e il prezzo si preparano da soli.</p></div>
       <select class="in" id="ecol" style="max-width:360px" aria-label="Attività"></select></div>
       <div id="eco"></div>
     </section>
@@ -987,35 +989,133 @@ $('#kb').addEventListener('drop', async (e) => { const c = e.target.closest('.co
 $('#kb').addEventListener('click', (e) => { const k = e.target.closest('[data-k]'); if (k) apri(k.dataset.k); });
 
 /* ================= ECONOMIA ================= */
+/* Listino Splash: prezzi una tantum (€) e ore di lavoro stimate. I canoni mensili sono sempre facoltativi. */
+const LISTINO = {
+  sito:      { n: 'Sito su misura', g: 'Farsi trovare', p: 490, h: 14, d: 'Fino a 5 pagine, fatto su misura, veloce da telefono. Dominio e primo anno di hosting inclusi.' },
+  restyling: { n: 'Rifacimento del sito', g: 'Farsi trovare', p: 390, h: 11, d: 'Il sito che hanno già, rifatto moderno e chiaro, con i loro testi e le loro foto.' },
+  google:    { n: 'Scheda Google sistemata', g: 'Farsi trovare', p: 79, h: 2, d: 'Orari, foto, categorie, servizi e link giusti: chi cerca in zona li trova.' },
+  mail:      { n: 'Mail professionale col proprio nome', g: 'Farsi trovare', p: 49, h: 1, d: 'info@nomeattività.it al posto di Gmail, Libero o Virgilio.' },
+  menu:      { n: 'Menu digitale con QR', g: 'Vendere di più', p: 149, h: 4, d: 'Menu sempre aggiornato sul telefono, allergeni chiari, QR sui tavoli.' },
+  prenota:   { n: 'Prenotazioni online', g: 'Vendere di più', p: 190, h: 5, d: 'Il cliente prenota da solo, giorno e ora, e arriva la conferma. Meno telefonate.' },
+  preventivo:{ n: 'Richiesta di preventivo guidata', g: 'Vendere di più', p: 149, h: 4, d: 'Modulo con le domande giuste, foto o disegni allegati: arrivano richieste complete.' },
+  ordini:    { n: 'Ordini con ritiro in negozio', g: 'Vendere di più', p: 190, h: 5, d: 'Ordini per feste e prenotazioni prodotti, ritiro all\'orario scelto.' },
+  area:      { n: 'Area clienti e documenti online', g: 'Organizzare', p: 290, h: 8, d: 'Il cliente carica documenti e vede lo stato della pratica senza passare in studio.' },
+  whatsapp:  { n: 'WhatsApp Business organizzato', g: 'Organizzare', p: 59, h: 1.5, d: 'Catalogo, risposte rapide, messaggio di benvenuto e di assenza.' },
+  recensioni:{ n: 'Sistema per avere recensioni', g: 'Convincere', p: 69, h: 2, d: 'QR in cassa e messaggio dopo il servizio: più recensioni a 5 stelle su Google.' },
+  social:    { n: 'Social avviati', g: 'Convincere', p: 149, h: 4, d: 'Instagram e Facebook sistemati: foto profilo, bio, primi 6 post, link.' },
+  grafica:   { n: 'Logo e grafica coordinata', g: 'Convincere', p: 190, h: 5, d: 'Logo pulito, colori e caratteri da usare ovunque: insegna, social, biglietti.' },
+  materiali: { n: 'Materiali per il locale', g: 'Convincere', p: 99, h: 3, d: 'Locandine, biglietti da visita, cartelli con QR, pronti da stampare.' },
+  foto:      { n: 'Foto del locale e dei prodotti', g: 'Convincere', p: 99, h: 3, d: 'Un\'ora di scatti fatti bene: ambienti, prodotti, persone al lavoro.' },
+  lavora:    { n: 'Pagina «Lavora con noi»', g: 'Convincere', p: 99, h: 2.5, d: 'Candidature con modulo e curriculum allegato: utile a chi cerca personale.' },
+  privacy:   { n: 'Privacy e cookie in regola', g: 'In regola', p: 49, h: 1, d: 'Informativa, banner cookie e moduli con consenso, come chiede la legge.' }
+};
+const CANONI = {
+  assist: { n: 'Assistenza e aggiornamenti', p: 19, d: 'Modifiche a orari, testi e foto, hosting e sicurezza.' },
+  googlem:{ n: 'Google e recensioni seguiti', p: 29, d: 'Un post al mese su Google e risposte alle recensioni.' },
+  socialm:{ n: 'Gestione social', p: 99, d: 'Due o tre post a settimana, con foto e testi.' }
+};
+/* cosa serve, per settore (in ordine di importanza) */
+const SETTORE = {
+  ristorazione: ['menu', 'prenota', 'recensioni'], ricettivo: ['prenota', 'recensioni', 'foto'], bellezza: ['prenota', 'recensioni', 'whatsapp'],
+  officine: ['prenota', 'whatsapp', 'recensioni'], librerie_negozi: ['ordini', 'social', 'materiali'], gastronomia: ['ordini', 'materiali', 'social'],
+  professionisti: ['prenota', 'area'], immobiliare: ['preventivo', 'foto'], autoscuole: ['prenota', 'whatsapp'], sport: ['prenota', 'social', 'recensioni'],
+  artigiani: ['preventivo', 'foto', 'recensioni'], impianti_edilizia: ['preventivo', 'lavora', 'foto'], produzione: ['preventivo', 'lavora', 'foto'],
+  ingrosso: ['preventivo'], logistica: ['preventivo', 'lavora'], it_media: ['preventivo'], servizi_imprese: ['preventivo', 'lavora']
+};
+const PERCHE_SETT = {
+  menu: 'Locale di ristorazione: il menu digitale evita ristampe e domande sugli allergeni.', prenota: 'Nel suo settore le prenotazioni passano quasi tutte dal telefono: online si libera tempo.',
+  recensioni: 'Nel suo settore chi sceglie guarda le stelle su Google.', whatsapp: 'I clienti scrivono già su WhatsApp: organizzarlo fa rispondere meglio e prima.',
+  ordini: 'Attività con prodotti: gli ordini con ritiro portano vendite nei periodi di festa.', materiali: 'Locale con clienti di passaggio: cartelli e QR in negozio lavorano da soli.',
+  social: 'Settore dove contano le immagini: i social portano gente nuova.', area: 'Studio con molti documenti: l\'area clienti fa risparmiare ore di telefono e mail.',
+  preventivo: 'Lavora a preventivo: una richiesta completa fa risparmiare sopralluoghi a vuoto.', lavora: 'Azienda che di solito cerca personale: le candidature arrivano dal sito.',
+  foto: 'Settore dove si sceglie dalle foto: quelle buone fanno la differenza.'
+};
+const MAIL_GENERICA = /@(gmail|libero|virgilio|alice|hotmail|outlook|yahoo|tiscali|tin|live|icloud)\./i;
+const SOLO_SOC = /facebook\.com|instagram\.com|fb\.com|linktr\.ee|business\.site/i;
 const eur = (n) => (n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('it-IT') + ' €');
+const tondo = (n) => (n < 100 ? Math.round(n / 5) * 5 : Math.round(n / 10) * 10);
+
+/* proposta automatica: per ogni voce dice se è consigliata e perché */
+function proposta(a) {
+  const ric = a.ricetta || SP.ricettaKey(a), V = [];
+  const add = (k, livello, perche) => { if (!V.find((x) => x.k === k)) V.push({ k, livello, perche }); };
+  const sito = a.sito && !SOLO_SOC.test(a.sito);
+  if (!sito) add('sito', 1, a.sito ? 'Come sito usa solo una pagina social: un sito vero lo rende più serio.' : 'Non ha un sito: chi lo cerca su Google non trova niente di suo.');
+  else add('restyling', 2, 'Ha già un sito: proponilo solo se è vecchio, lento o senza contatti chiari (controllalo prima).');
+  add('google', 1, 'Quasi tutti i clienti locali arrivano da Google Maps: è la cosa che rende di più per quanto costa.');
+  if (!a.email) add('mail', 1, 'Non si trova una mail pubblica: una mail col proprio nome dà fiducia.');
+  else if (MAIL_GENERICA.test(a.email)) add('mail', 1, 'Usa una mail generica (' + a.email.split('@')[1] + '): con il proprio nome fa più professionale.');
+  (SETTORE[ric] || ['recensioni']).forEach((k, i) => add(k, i === 0 ? 1 : 2, PERCHE_SETT[k] || ''));
+  if (!a.facebook && !a.instagram && !/social/.test(JSON.stringify(V))) add('social', 3, 'Non risultano social collegati.');
+  if (!V.find((x) => x.k === 'recensioni')) add('recensioni', 3, 'Le recensioni aiutano sempre a farsi scegliere.');
+  add('grafica', 3, 'Solo se il logo è vecchio o manca: da valutare guardando insegna e social.');
+  if (!V.find((x) => x.k === 'foto')) add('foto', 3, 'Utile se sul web ha poche foto o fatte male.');
+  if (!sito || V.find((x) => x.k === 'restyling')) add('privacy', 2, 'Con un sito e un modulo contatti servono informativa e cookie in regola.');
+  return V;
+}
+const PACC = [
+  { id: 'base', n: 'Partenza', s: 0, per: 'Le cose che costano poco e rendono subito', liv: 1 },
+  { id: 'cons', n: 'Consigliato', s: 0.1, per: 'Quello che gli serve davvero, con il 10% di sconto', liv: 2 },
+  { id: 'comp', n: 'Completo', s: 0.15, per: 'Tutto il pacchetto, con il 15% di sconto', liv: 3 }
+];
 function rEco() {
   const L = S.att.filter((a) => a.stato !== 'Non contattare').sort((a, b) => a.nome.localeCompare(b.nome));
   $('#ecol').innerHTML = L.length ? L.map((a) => '<option value="' + esc(a.id) + '"' + (a.id === S.ecoId ? ' selected' : '') + '>' + esc(a.nome) + ' · ' + esc(a.categoria) + '</option>').join('') : '<option>Nessuna attività salvata</option>';
   if (!S.ecoId && L[0]) S.ecoId = L[0].id;
   const a = S.att.find((x) => x.id === S.ecoId);
-  if (!a) { $('#eco').innerHTML = '<div class="empty">Salva prima un\'attività da <b>Esplora</b>.</div>'; return; }
-  const pb = SP.pb(), ric = pb.ricette[a.ricetta] || {};
-  a.economia = a.economia || {};
-  const off = SP.pacchetti(a); if (!off) { $('#eco').innerHTML = '<div class="empty">Settore senza ricetta.</div>'; return; }
-  const custom = a.offerta && a.offerta.moduliScelti ? a.offerta.moduliScelti : null;
-  const tg = a.economia.taglia || 'piccola', f = { micro: 0.6, piccola: 0.8, media: 1 }[tg];
-  const semC = { verde: '#2BD47D', giallo: '#FFB547', rosso: '#FF5A5A', grigio: '#5A5F6A' };
-  const sel = custom || off.pacchetti[1].moduli;
-  let su = 0, sm = 0; sel.forEach((id) => { const m = pb.moduli[id]; if (!m) return; su += ((m.splash.min + m.splash.max) / 2) * f; if (m.ricorrente) sm += m.ricorrente.min * f; });
-  const arr = (n) => (n <= 0 ? 0 : n < 200 ? Math.round(n / 10) * 10 : Math.round(n / 50) * 50 - 10);
-  const fatt = off.fatturato, pa = arr(su) + 12 * arr(sm), quota = fatt ? pa / fatt : null;
-  $('#eco').innerHTML = '<div class="card fade" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><div><div style="font-weight:800;font-size:20px">' + esc(a.nome) + '</div><div class="mu sm">' + esc(ric.nome || '') + '</div></div><div class="row" style="gap:8px;flex-wrap:wrap"><label class="sm mu">Dimensione<select class="in" id="etg" style="height:40px;margin-left:6px;width:auto">' + ['micro', 'piccola', 'media'].map((t) => '<option' + (t === tg ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label><label class="sm mu">Fatturato stimato €<input class="in" id="efa" type="number" min="0" step="10000" value="' + (a.economia.fatturatoStimato || '') + '" placeholder="es. 300000" style="height:40px;width:150px;margin-left:6px"></label><label class="sm mu">Valore di un cliente €<input class="in" id="eun" type="number" min="0" step="5" value="' + (a.economia.valoreUnita || '') + '" placeholder="es. 35" style="height:40px;width:110px;margin-left:6px"></label></div></div><p class="sm mu" style="margin:12px 0 0"><b style="color:var(--tx)">Obiettivo:</b> ' + esc(ric.obiettivo || '') + '</p></div>' +
-    '<div class="pk">' + off.pacchetti.map((p, i) => '<div class="pc fade' + (i === 1 ? ' rec' : '') + '">' + (i === 1 ? '<span class="tag b" style="position:absolute;right:16px;top:16px">consigliato</span>' : '') + '<div class="n">' + p.nome + '</div><div class="mu sm">' + esc(p.perChi) + '</div><div class="pr">' + eur(p.avvio) + '</div><div class="mu sm">avvio' + (p.mese ? ' + ' + eur(p.mese) + ' al mese' : '') + '</div><div class="sm" style="margin-top:10px">Primo anno: <b>' + eur(p.primoAnno) + '</b></div><div class="sem" style="margin-top:6px"><i style="background:' + semC[p.semaforo] + '"></i>' + (p.quota != null ? (p.quota * 100).toFixed(1) + '% del fatturato' : 'inserisci il fatturato') + (p.rientro ? ' · rientra con ' + p.rientro + ' clienti' : '') + '</div><ul>' + p.moduli.map((id) => '<li>' + esc((pb.moduli[id] || {}).nome || id) + '</li>').join('') + '</ul><button class="btn sm" style="margin-top:14px" data-pk="' + i + '">Parti da questo</button></div>').join('') + '</div>' +
-    '<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><b style="font-size:18px">Il tuo 1 of 1</b><div class="mu sm">Scegli i moduli che servono davvero a questa attività.</div></div><div style="text-align:right"><div style="font-size:30px;font-weight:800;letter-spacing:-.03em">' + eur(arr(su)) + ' <span class="mu sm">avvio</span></div><div class="sm">' + eur(arr(sm)) + ' al mese · primo anno <b>' + eur(pa) + '</b>' + (quota != null ? ' · ' + (quota * 100).toFixed(1) + '% del fatturato' : '') + '</div></div></div>' +
-    '<div class="mods" style="margin-top:14px">' + Object.entries(pb.moduli).map(([id, m]) => '<label class="mod' + (sel.includes(id) ? ' on' : '') + '"><input type="checkbox" data-m="' + id + '"' + (sel.includes(id) ? ' checked' : '') + '><div><b>' + esc(m.nome) + '</b><div class="mu" style="font-size:12.5px">' + esc(m.fase) + ' · ' + eur(m.splash.min * f) + '–' + eur(m.splash.max * f) + (m.ricorrente && m.ricorrente.min ? ' · da ' + eur(m.ricorrente.min * f) + '/mese' : '') + ' · ' + esc(m.tempo || '') + '</div></div></label>').join('') + '</div>' +
-    '<div class="row" style="margin-top:14px;justify-content:flex-end;gap:8px"><button class="btn" id="ecp">Copia riepilogo</button><button class="btn pr" id="esv">Salva la stima</button></div></div>' +
-    '<p class="sm mu" style="margin-top:12px">Semaforo: verde fino al 5% del fatturato annuo, giallo fino al 9%, rosso oltre. I prezzi sono stime da confermare dopo l\'incontro.</p>';
-  const ricalcola = () => { a.economia = { taglia: $('#etg').value, fatturatoStimato: +$('#efa').value || '', valoreUnita: +$('#eun').value || '' }; a.offerta = Object.assign({}, a.offerta || {}, { moduliScelti: $$('[data-m]').filter((c) => c.checked).map((c) => c.dataset.m) }); rEco(); };
-  ['#etg', '#efa', '#eun'].forEach((s) => $(s).addEventListener('change', ricalcola));
-  $$('[data-m]').forEach((c) => c.addEventListener('change', ricalcola));
-  $$('[data-pk]').forEach((b) => (b.onclick = () => { a.offerta = Object.assign({}, a.offerta || {}, { moduliScelti: off.pacchetti[+b.dataset.pk].moduli.slice() }); rEco(); }));
-  $('#esv').onclick = async () => { a.offerta = Object.assign({}, a.offerta || {}, { moduliScelti: sel, avvio: arr(su), mese: arr(sm), primoAnno: pa }); await salva(a); toast('Stima salvata'); };
-  $('#ecp').onclick = async () => { const t = a.nome + ' — stima Splash 1 of 1\n' + sel.map((id) => '• ' + (pb.moduli[id] || {}).nome).join('\n') + '\nAvvio: ' + eur(arr(su)) + '\nMensile: ' + eur(arr(sm)) + '\nPrimo anno: ' + eur(pa); try { await navigator.clipboard.writeText(t); toast('Copiato'); } catch (e) { toast('Copia non riuscita'); } };
+  if (!a) { $('#eco').innerHTML = '<div class="empty">Salva prima un\'attività da <b>Esplora</b>: la proposta si prepara da sola.</div>'; return; }
+  const V = proposta(a);
+  const of = (a.offerta && a.offerta.v2) ? a.offerta : null;
+  const taglia = of ? of.taglia : 'piccola', mol = { piccola: 1, media: 1.3 }[taglia] || 1;
+  let scelti = of ? of.scelti.slice() : V.filter((x) => x.livello <= 2).map((x) => x.k);
+  let canoni = of ? of.canoni.slice() : ['assist'];
+  let pacc = of ? of.pacc : 'cons';
+  let sconto = of ? of.sconto : 0.1;
+  const prezzo = (k) => (mol === 1 || !(k === 'sito' || k === 'restyling') ? LISTINO[k].p : tondo(LISTINO[k].p * mol) - 1);
+  const calc = () => {
+    const lordo = scelti.reduce((s, k) => s + prezzo(k), 0), netto = tondo(lordo * (1 - sconto)), mese = canoni.reduce((s, k) => s + CANONI[k].p, 0);
+    const ore = scelti.reduce((s, k) => s + LISTINO[k].h * (k === 'sito' || k === 'restyling' ? mol : 1), 0);
+    return { lordo, netto, mese, anno: netto + mese * 12, ore, h: ore ? netto / ore : 0 };
+  };
+  const totPacc = (pc) => { const ks = V.filter((x) => x.livello <= pc.liv).map((x) => x.k); const l = ks.reduce((s, k) => s + prezzo(k), 0); return { ks, l, n: tondo(l * (1 - pc.s)) }; };
+  const ric = (SP.pb().ricette[a.ricetta] || {}).nome || a.categoria;
+  const draw = () => {
+    const c = calc();
+    const liv = { 1: ['g', 'Da fare subito'], 2: ['b', 'Consigliato'], 3: ['', 'Se serve'] };
+    $('#eco').innerHTML =
+      '<div class="card fade" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:12px"><div><div style="font-weight:800;font-size:20px">' + esc(a.nome) + '</div><div class="mu sm">' + esc(a.categoria) + ' · ' + esc(ric) + '</div></div>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><span class="tag ' + (a.sito && !SOLO_SOC.test(a.sito) ? '' : 'g') + '">' + (a.sito && !SOLO_SOC.test(a.sito) ? 'ha un sito' : 'senza sito') + '</span><span class="tag ' + (!a.email || MAIL_GENERICA.test(a.email) ? 'y' : '') + '">' + (!a.email ? 'nessuna mail' : MAIL_GENERICA.test(a.email) ? 'mail generica' : 'mail ok') + '</span><span class="tag">' + (a.facebook || a.instagram ? 'ha social' : 'social non trovati') + '</span>' +
+      '<label class="sm mu row" style="gap:6px">Dimensione <select class="in" id="etg" style="height:36px;width:auto;padding:0 30px 0 10px"><option value="piccola"' + (taglia === 'piccola' ? ' selected' : '') + '>piccola</option><option value="media"' + (taglia === 'media' ? ' selected' : '') + '>media (più pagine)</option></select></label></div></div>' +
+      '<p class="sm mu" style="margin:12px 0 0">La proposta è già pronta in base a cosa manca a questa attività. Togli o aggiungi le spunte: i totali si aggiornano.</p></div>' +
+      '<div class="pk">' + PACC.map((pc) => { const t = totPacc(pc); return '<div class="pc' + (pc.id === pacc ? ' rec' : '') + '" data-pk="' + pc.id + '" style="cursor:pointer">' + (pc.id === 'cons' ? '<span class="tag b" style="position:absolute;right:16px;top:16px">consigliato</span>' : '') + '<div class="n">' + pc.n + '</div><div class="mu sm">' + pc.per + '</div><div class="pr">' + eur(t.n) + '</div><div class="mu sm">' + (pc.s ? '<s>' + eur(t.l) + '</s> · ' : '') + t.ks.length + ' servizi, una volta sola</div><ul>' + t.ks.map((k) => '<li>' + esc(LISTINO[k].n) + '</li>').join('') + '</ul></div>'; }).join('') + '</div>' +
+      '<div class="grid" style="grid-template-columns:1.5fr 1fr;margin-top:14px;align-items:start" id="ecog">' +
+      '<div class="card"><b style="font-size:17px">Le voci della proposta</b><div class="mu sm" style="margin-bottom:10px">Spunta quello che proponi. Il motivo ti aiuta a spiegarlo al cliente.</div>' +
+      V.map((x) => { const m = LISTINO[x.k], on = scelti.includes(x.k); return '<label class="mod' + (on ? ' on' : '') + '" style="margin-bottom:8px"><input type="checkbox" data-m="' + x.k + '"' + (on ? ' checked' : '') + '><div style="flex:1"><div class="row" style="justify-content:space-between;gap:10px"><b>' + esc(m.n) + '</b><b style="white-space:nowrap">' + eur(prezzo(x.k)) + '</b></div><div class="row" style="gap:6px;margin:4px 0"><span class="tag ' + liv[x.livello][0] + '" style="height:20px;font-size:11px">' + liv[x.livello][1] + '</span><span class="mu" style="font-size:12px">' + esc(m.g) + ' · circa ' + String(m.h).replace('.', ',') + ' ore</span></div><div style="font-size:13px;color:#D5D8DE">' + esc(m.d) + '</div><div style="font-size:12.5px;color:var(--a2);margin-top:4px">→ ' + esc(x.perche) + '</div></div></label>'; }).join('') +
+      '<details style="margin-top:6px"><summary class="sm mu" style="cursor:pointer">Altri servizi del listino</summary><div style="margin-top:8px">' + Object.keys(LISTINO).filter((k) => !V.find((x) => x.k === k)).map((k) => { const on = scelti.includes(k); return '<label class="mod' + (on ? ' on' : '') + '" style="margin-bottom:6px"><input type="checkbox" data-m="' + k + '"' + (on ? ' checked' : '') + '><div style="flex:1"><div class="row" style="justify-content:space-between"><b>' + esc(LISTINO[k].n) + '</b><b>' + eur(prezzo(k)) + '</b></div><div style="font-size:12.5px" class="mu">' + esc(LISTINO[k].d) + '</div></div></label>'; }).join('') + '</div></details>' +
+      '<div style="margin-top:14px"><b style="font-size:15px">Canoni mensili (facoltativi)</b>' + Object.entries(CANONI).map(([k, m]) => '<label class="mod' + (canoni.includes(k) ? ' on' : '') + '" style="margin-top:8px"><input type="checkbox" data-c="' + k + '"' + (canoni.includes(k) ? ' checked' : '') + '><div style="flex:1"><div class="row" style="justify-content:space-between"><b>' + m.n + '</b><b>' + eur(m.p) + '/mese</b></div><div class="mu" style="font-size:12.5px">' + m.d + '</div></div></label>').join('') + '</div></div>' +
+      '<div class="card" style="position:sticky;top:20px"><b style="font-size:17px">Il conto</b>' +
+      '<div class="fr2"><span>Servizi scelti</span><b>' + scelti.length + '</b></div>' +
+      '<div class="fr2"><span>Prezzo di listino</span><b>' + eur(c.lordo) + '</b></div>' +
+      '<div class="fr2"><span>Sconto</span><b><select class="in" id="esc" style="height:32px;width:auto;padding:0 28px 0 10px;font-size:13px">' + [0, 0.05, 0.1, 0.15, 0.2].map((v) => '<option value="' + v + '"' + (Math.abs(v - sconto) < 1e-6 ? ' selected' : '') + '>' + (v * 100) + '%</option>').join('') + '</select></b></div>' +
+      '<div style="margin:14px 0 4px" class="mu sm">Prezzo da proporre</div><div style="font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1">' + eur(c.netto) + '</div><div class="mu sm">una volta sola' + (c.mese ? ' + ' + eur(c.mese) + ' al mese' : '') + '</div>' +
+      '<div class="fr2" style="margin-top:12px"><span>Primo anno per il cliente</span><b>' + eur(c.anno) + '</b></div>' +
+      '<div style="margin-top:16px;padding:14px;border-radius:12px;background:var(--p2)"><div class="mu sm">Per voi due</div><div class="fr2" style="border:0;padding:4px 0"><span>Ore di lavoro stimate</span><b>' + Math.round(c.ore) + ' h</b></div><div class="fr2" style="border:0;padding:4px 0"><span>Guadagno all\'ora</span><b style="color:' + (c.h >= 30 ? 'var(--ok)' : c.h >= 20 ? 'var(--wa)' : 'var(--ko)') + '">' + eur(c.h) + '/h</b></div><div class="mu" style="font-size:12px;margin-top:4px">' + (c.h >= 30 ? 'Buono: il lavoro vale il tempo.' : c.h >= 20 ? 'Accettabile per i primi clienti.' : 'Basso: togli lo sconto o qualche voce lunga.') + '</div></div>' +
+      '<div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn sm pr" id="esv">Salva la proposta</button><button class="btn sm" id="ecp">Copia per il cliente</button><button class="btn sm" id="ers">Rifai da capo</button></div>' +
+      '<p class="mu" style="font-size:12px;margin:12px 0 0">Listino Splash di partenza: prezzi pensati per i primi clienti, da alzare quando avete esempi veri da mostrare. Eventuali strumenti esterni (es. agenda online a canone) li paga il cliente a parte.</p></div></div>';
+    $$('[data-pk]').forEach((el) => (el.onclick = () => { const pc = PACC.find((x) => x.id === el.dataset.pk); pacc = pc.id; sconto = pc.s; scelti = totPacc(pc).ks; draw(); }));
+    $$('[data-m]').forEach((cb) => (cb.onchange = () => { scelti = cb.checked ? [...new Set([...scelti, cb.dataset.m])] : scelti.filter((k) => k !== cb.dataset.m); pacc = ''; draw(); }));
+    $$('[data-c]').forEach((cb) => (cb.onchange = () => { canoni = cb.checked ? [...new Set([...canoni, cb.dataset.c])] : canoni.filter((k) => k !== cb.dataset.c); draw(); }));
+    $('#esc').onchange = () => { sconto = +$('#esc').value; draw(); };
+    $('#etg').onchange = () => { a.offerta = Object.assign({}, a.offerta || {}, { v2: 1, scelti, canoni, pacc, sconto, taglia: $('#etg').value }); rEco(); };
+    $('#ers').onclick = () => { a.offerta = {}; rEco(); };
+    $('#esv').onclick = async () => { const c2 = calc(); a.offerta = { v2: 1, scelti, canoni, pacc, sconto, taglia, avvio: c2.netto, mese: c2.mese, primoAnno: c2.anno }; a.economia = { taglia }; await salva(a); toast('Proposta salvata'); };
+    $('#ecp').onclick = async () => {
+      const c2 = calc();
+      const t = 'Proposta Splash per ' + a.nome + '\n\n' + scelti.map((k) => '• ' + LISTINO[k].n + ' — ' + LISTINO[k].d).join('\n') + '\n\nTotale: ' + eur(c2.netto) + ' una volta sola' + (sconto ? ' (sconto ' + sconto * 100 + '% incluso)' : '') + (c2.mese ? '\nFacoltativo: ' + canoni.map((k) => CANONI[k].n + ' ' + eur(CANONI[k].p) + '/mese').join(', ') : '') + '\n\nIl sito e il dominio restano vostri. Nessun rinnovo automatico.';
+      try { await navigator.clipboard.writeText(t); toast('Proposta copiata'); } catch (e) { toast('Copia non riuscita'); }
+    };
+  };
+  draw();
 }
 $('#ecol').addEventListener('change', () => { S.ecoId = $('#ecol').value; rEco(); });
 
