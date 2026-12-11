@@ -302,6 +302,16 @@ main{overflow:auto;position:relative}
 .ec-fin .fr2{border-color:rgba(255,255,255,.05);padding:6px 0;font-size:13px}
 @media (max-width:1200px){.pf-band{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-band .gl{grid-column:1/-1}}
 @media (max-width:760px){.roi-g{grid-template-columns:1fr 1fr}.roi-r{grid-template-columns:1fr}}
+.ec-mk .r3,.ec-mk .hd2{display:grid;grid-template-columns:1fr 78px 70px;gap:8px;align-items:center;font-size:13px}
+.ec-mk .hd2 em{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);text-align:right}
+.ec-mk .r3 em{text-align:right}
+.ec-mk{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);display:flex;flex-direction:column;gap:6px}
+.ec-mk b{font-size:13.5px}
+.ec-mk>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.ec-mk span i{display:block;font-style:normal;font-size:11.5px;color:var(--mu)}
+.ec-mk em{font-style:normal;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ec-mk .us{padding:8px 10px;margin:2px -6px 0;border-radius:10px;background:rgba(43,212,125,.08);border:1px solid rgba(43,212,125,.25)}
+.ec-mk .us em{color:var(--ok);font-size:16px}
 .ec-why{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:#D5D8DE}
 .ec-vs{margin-top:14px;padding:14px;border-radius:12px;border:1px solid rgba(74,134,255,.3);background:rgba(74,134,255,.06);display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.5;color:#D5D8DE}
 .ec-vs b{color:var(--tx);font-size:13.5px}
@@ -1485,48 +1495,48 @@ $('#kb').addEventListener('click', (e) => {
    + un CANONE MENSILE fisso (gestione, assistenza e servizi che continuano).
    I due prezzi nascono dai servizi scelti e dal tipo di cliente. */
 const SERVIZI = {
-  sito:       { g: 'Base', n: 'Sito su misura', a: 490, m: 49, hs: 10, hm: 0.6, c: 4, d: 'Fino a 6 sezioni, fatto da zero, veloce da telefono. Dominio, hosting, sicurezza e backup compresi.' },
-  restyling:  { g: 'Base', n: 'Sito rifatto da zero', a: 390, m: 49, hs: 8, hm: 0.6, c: 4, d: 'Il sito che ha già, rifatto moderno, chiaro e veloce. Dominio, hosting e sicurezza compresi.' },
-  google:     { g: 'Base', n: 'Google seguito', a: 90, m: 29, hs: 2, hm: 0.5, c: 0, d: 'Scheda sistemata, un post al mese, risposta a ogni recensione.' },
-  mail:       { g: 'Base', n: 'Mail col nome dell\'attività', a: 40, m: 9, hs: 0.5, hm: 0, c: 2, d: 'info@nomeattività.it al posto di Gmail o Libero.' },
-  recensioni: { g: 'Clienti', n: 'Sistema per avere recensioni', a: 60, m: 29, hs: 1.5, hm: 0.3, c: 0, d: 'QR in cassa e messaggio dopo il servizio: più stelle su Google.' },
-  whatsapp:   { g: 'Clienti', n: 'WhatsApp Business organizzato', a: 120, m: 19, hs: 2, hm: 0.2, c: 0, d: 'Catalogo, risposte rapide, messaggio di benvenuto e di assenza.' },
-  prenota:    { g: 'Funzioni', n: 'Prenotazioni online', a: 190, m: 49, hs: 3, hm: 0.4, c: 6, d: 'Il cliente prenota da solo, riceve conferma e promemoria.' },
-  menu:       { g: 'Funzioni', n: 'Menu digitale con QR', a: 150, m: 29, hs: 2.5, hm: 0.4, c: 0, d: 'Sempre aggiornato dal telefono, allergeni chiari, in più lingue.' },
-  preventivo: { g: 'Funzioni', n: 'Richiesta di preventivo guidata', a: 150, m: 29, hs: 2.5, hm: 0.2, c: 0, d: 'Le domande giuste, con foto o disegni allegati.' },
-  ordini:     { g: 'Funzioni', n: 'Ordini con ritiro', a: 190, m: 49, hs: 3.5, hm: 0.4, c: 3, d: 'Ordini per le feste e prenotazioni prodotti, ritiro all\'orario scelto.' },
-  area:       { g: 'Funzioni', n: 'Area clienti e documenti', a: 390, m: 89, hs: 7, hm: 0.8, c: 8, d: 'Il cliente carica documenti e segue la pratica, senza passare.' },
-  auto:       { g: 'Funzioni', n: 'Messaggi automatici', a: 190, m: 59, hs: 3, hm: 0.4, c: 5, d: 'Promemoria, conferme e risposte pronte che partono da sole.' },
-  lavora:     { g: 'Funzioni', n: 'Lavora con noi', a: 90, m: 9, hs: 1, hm: 0, c: 0, d: 'Candidature con modulo e curriculum allegato.' },
-  lingua:     { g: 'Crescita', n: 'Sito in un\'altra lingua', a: 190, m: 19, hs: 2.5, hm: 0.2, c: 0, d: 'Traduzione curata e tenuta aggiornata.' },
-  social4:    { g: 'Crescita', n: 'Social seguiti (4 post al mese)', a: 190, m: 149, hs: 3, hm: 2.5, c: 0, d: 'Foto e testi pensati per loro, pubblicati da noi.' },
-  social12:   { g: 'Crescita', n: 'Social completi (12 post al mese)', a: 290, m: 349, hs: 4, hm: 6, c: 0, d: 'Tre post a settimana, storie e risposte ai commenti.' },
-  newsletter: { g: 'Crescita', n: 'Newsletter ai clienti', a: 120, m: 49, hs: 2, hm: 0.8, c: 3, d: 'Una mail al mese a chi è già cliente: novità, offerte, eventi.' },
-  seo:        { g: 'Crescita', n: 'Farsi trovare su Google', a: 290, m: 190, hs: 4, hm: 3, c: 0, d: 'Pagine e articoli sulle ricerche che fanno i clienti della zona.' },
-  ads:        { g: 'Crescita', n: 'Pubblicità gestita', a: 290, m: 249, hs: 4, hm: 3.5, c: 0, d: 'Campagne Google e Instagram seguite da noi. Il budget lo paga il cliente.' },
-  shop:       { g: 'Crescita', n: 'Negozio online', a: 790, m: 99, hs: 10, hm: 1, c: 10, d: 'Vendita e pagamento online, fino a 100 prodotti.' },
-  modifiche:  { g: 'Crescita', n: 'Modifiche senza limiti', a: 0, m: 79, hs: 0, hm: 2, c: 0, d: 'Ogni modifica che chiede, entro 2 giorni lavorativi.' }
+  sito:       { g: 'Base', n: 'Sito su misura', a: 190, m: 29, hs: 8, hm: 0.3, c: 3, d: 'Fino a 6 sezioni, fatto da zero, veloce da telefono. Dominio, hosting, sicurezza e backup compresi.' },
+  restyling:  { g: 'Base', n: 'Sito rifatto da zero', a: 150, m: 29, hs: 6, hm: 0.3, c: 3, d: 'Il sito che ha già, rifatto moderno, chiaro e veloce. Dominio, hosting e sicurezza compresi.' },
+  google:     { g: 'Base', n: 'Google seguito', a: 40, m: 9, hs: 1.5, hm: 0.3, c: 0, d: 'Scheda sistemata, un post al mese, risposta a ogni recensione.' },
+  mail:       { g: 'Base', n: 'Mail col nome dell\'attività', a: 0, m: 4, hs: 0.5, hm: 0, c: 1, d: 'info@nomeattività.it al posto di Gmail o Libero.' },
+  recensioni: { g: 'Clienti', n: 'Sistema per avere recensioni', a: 30, m: 9, hs: 1, hm: 0.1, c: 0, d: 'QR in cassa e messaggio dopo il servizio: più stelle su Google.' },
+  whatsapp:   { g: 'Clienti', n: 'WhatsApp Business organizzato', a: 40, m: 5, hs: 1.5, hm: 0.1, c: 0, d: 'Catalogo, risposte rapide, messaggio di benvenuto e di assenza.' },
+  prenota:    { g: 'Funzioni', n: 'Prenotazioni online', a: 60, m: 15, hs: 2, hm: 0.1, c: 3, d: 'Il cliente prenota da solo, riceve conferma e promemoria.' },
+  menu:       { g: 'Funzioni', n: 'Menu digitale con QR', a: 50, m: 9, hs: 2, hm: 0.2, c: 0, d: 'Sempre aggiornato dal telefono, allergeni chiari, in più lingue.' },
+  preventivo: { g: 'Funzioni', n: 'Richiesta di preventivo guidata', a: 50, m: 9, hs: 2, hm: 0.05, c: 0, d: 'Le domande giuste, con foto o disegni allegati.' },
+  ordini:     { g: 'Funzioni', n: 'Ordini con ritiro', a: 60, m: 15, hs: 2.5, hm: 0.15, c: 2, d: 'Ordini per le feste e prenotazioni prodotti, ritiro all\'orario scelto.' },
+  area:       { g: 'Funzioni', n: 'Area clienti e documenti', a: 150, m: 29, hs: 5, hm: 0.3, c: 4, d: 'Il cliente carica documenti e segue la pratica, senza passare.' },
+  auto:       { g: 'Funzioni', n: 'Messaggi automatici', a: 60, m: 19, hs: 2, hm: 0.1, c: 3, d: 'Promemoria, conferme e risposte pronte che partono da sole.' },
+  lavora:     { g: 'Funzioni', n: 'Lavora con noi', a: 20, m: 3, hs: 0.7, hm: 0, c: 0, d: 'Candidature con modulo e curriculum allegato.' },
+  lingua:     { g: 'Crescita', n: 'Sito in un\'altra lingua', a: 60, m: 9, hs: 2, hm: 0.1, c: 0, d: 'Traduzione curata e tenuta aggiornata.' },
+  social4:    { g: 'Crescita', n: 'Social seguiti (4 post al mese)', a: 50, m: 79, hs: 2, hm: 1.5, c: 0, d: 'Foto e testi pensati per loro, pubblicati da noi.' },
+  social12:   { g: 'Crescita', n: 'Social completi (12 post al mese)', a: 90, m: 179, hs: 3, hm: 4, c: 0, d: 'Tre post a settimana, storie e risposte ai commenti.' },
+  newsletter: { g: 'Crescita', n: 'Newsletter ai clienti', a: 40, m: 19, hs: 1.5, hm: 0.5, c: 2, d: 'Una mail al mese a chi è già cliente: novità, offerte, eventi.' },
+  seo:        { g: 'Crescita', n: 'Farsi trovare su Google', a: 90, m: 79, hs: 3, hm: 1.5, c: 0, d: 'Pagine e articoli sulle ricerche che fanno i clienti della zona.' },
+  ads:        { g: 'Crescita', n: 'Pubblicità gestita', a: 90, m: 99, hs: 3, hm: 2, c: 0, d: 'Campagne Google e Instagram seguite da noi. Il budget lo paga il cliente.' },
+  shop:       { g: 'Crescita', n: 'Negozio online', a: 290, m: 39, hs: 8, hm: 0.4, c: 5, d: 'Vendita e pagamento online, fino a 100 prodotti.' },
+  modifiche:  { g: 'Crescita', n: 'Modifiche senza limiti', a: 0, m: 29, hs: 0, hm: 1, c: 0, d: 'Ogni modifica che chiede, entro 2 giorni lavorativi.' }
 };
 const UNA_TANTUM = {
-  grafica:  { n: 'Logo e immagine coordinata', p: 590, h: 7, d: 'Logo, colori e caratteri da usare ovunque.' },
-  foto:     { n: 'Servizio fotografico', p: 290, h: 4, d: 'Ambienti, prodotti e persone al lavoro.' },
-  materiali:{ n: 'Materiali da stampare', p: 190, h: 2.5, d: 'Locandine, biglietti, cartelli con QR.' },
-  video:    { n: 'Video di presentazione', p: 390, h: 4, d: 'Animato, 20 secondi, per sito e social.' }
+  grafica:  { n: 'Logo e immagine coordinata', p: 290, h: 7, d: 'Logo, colori e caratteri da usare ovunque.' },
+  foto:     { n: 'Servizio fotografico', p: 190, h: 4, d: 'Ambienti, prodotti e persone al lavoro.' },
+  materiali:{ n: 'Materiali da stampare', p: 90, h: 2.5, d: 'Locandine, biglietti, cartelli con QR.' },
+  video:    { n: 'Video di presentazione', p: 190, h: 4, d: 'Animato, 20 secondi, per sito e social.' }
 };
 /* tipo di cliente: moltiplica attivazione e canone; minimi di attivazione */
 const PROFILI = {
-  micro:   { n: 'Piccola attività', m: 0.85, min: 390, d: 'Bottega, artigiano o negozio che lavora da solo: budget stretto, si punta su poche cose fatte benissimo.' },
-  locale:  { n: 'Attività locale', m: 1, min: 590, d: 'Ristorante, centro estetico, palestra, officina: vive di clienti della zona.' },
-  studio:  { n: 'Studio professionale', m: 1.3, min: 890, d: 'Avvocati, commercialisti, medici, architetti, agenzie: clienti di valore alto, testi delicati, più cura.' },
-  azienda: { n: 'Azienda', m: 1.7, min: 1190, d: 'Produzione, edilizia, ingrosso, servizi alle imprese: più reparti, più pagine, contratti grandi.' }
+  micro:   { n: 'Piccola attività', m: 0.85, min: 190, d: 'Bottega, artigiano o negozio che lavora da solo: budget stretto, si punta su poche cose fatte benissimo.' },
+  locale:  { n: 'Attività locale', m: 1, min: 290, d: 'Ristorante, centro estetico, palestra, officina: vive di clienti della zona.' },
+  studio:  { n: 'Studio professionale', m: 1.25, min: 390, d: 'Avvocati, commercialisti, medici, architetti, agenzie: clienti di valore alto, testi delicati, più cura.' },
+  azienda: { n: 'Azienda', m: 1.5, min: 490, d: 'Produzione, edilizia, ingrosso, servizi alle imprese: più reparti, più pagine, contratti grandi.' }
 };
-const DIM = { piccola: { n: 'Piccola', m: 1, d: '1-3 persone, una sede' }, media: { n: 'Media', m: 1.15, d: '4-15 persone o più servizi' }, grande: { n: 'Grande', m: 1.35, d: 'oltre 15 persone o più sedi' } };
+const DIM = { piccola: { n: 'Piccola', m: 1, d: '1-3 persone, una sede' }, media: { n: 'Media', m: 1.1, d: '4-15 persone o più servizi' }, grande: { n: 'Grande', m: 1.25, d: 'oltre 15 persone o più sedi' } };
 /* forme di contratto: come si paga cambia quanto incassate e quando */
 const CONTRATTI = {
   c12:  { n: '12 mesi', a: 1, mm: 1, mesi: 12, ant: false, d: 'La formula standard: attivazione intera, canone di listino.' },
   c24:  { n: '24 mesi', a: 0.5, mm: 1, mesi: 24, ant: false, d: 'Attivazione a metà e canone bloccato per due anni: il cliente resta più a lungo.' },
   ant:  { n: 'Anno pagato subito', a: 1, mm: 10 / 12, mesi: 12, ant: true, d: 'Paga 12 mesi in anticipo e ne paga 10: per voi incasso immediato.' },
-  mese: { n: 'Mese per mese', a: 1, mm: 1.2, mesi: 12, ant: false, d: 'Nessun vincolo, canone +20%: la libertà si paga.' }
+  mese: { n: 'Mese per mese', a: 1, mm: 1.15, mesi: 12, ant: false, d: 'Nessun vincolo, canone +15%: la libertà si paga.' }
 };
 /* valore per il cliente: stime prudenti di partenza per settore (modificabili) */
 const VALORE_SETT = {
@@ -1538,7 +1548,7 @@ const VALORE_SETT = {
 const COSTO_ORA = 25;      /* quanto vale un'ora vostra */
 const ORE_VENDITA = 5;     /* ore per trovare e chiudere un cliente */
 const DURATA_MEDIA = 30;   /* mesi medi di permanenza di un cliente */
-const TARIFFA_PROGETTO = 60;
+const TARIFFA_PROGETTO = 40;
 const SETTORE = {
   ristorazione: ['menu', 'prenota', 'recensioni', 'social4'], ricettivo: ['prenota', 'lingua', 'recensioni', 'social4'], bellezza: ['prenota', 'auto', 'recensioni', 'social4'],
   officine: ['prenota', 'auto', 'recensioni', 'whatsapp'], librerie_negozi: ['ordini', 'social4', 'shop', 'whatsapp'], gastronomia: ['ordini', 'social4', 'recensioni'],
@@ -1612,8 +1622,8 @@ function rEco() {
   const calc = () => {
     const K = CONTRATTI[con], p = prezzi(sel, con), unaT = ut.reduce((s, k) => s + UNA_TANTUM[k].p, 0);
     const hs = sel.reduce((s, k) => s + SERVIZI[k].hs, 0) * DIM[dim].m * (prof === 'azienda' ? 1.25 : prof === 'studio' ? 1.1 : 1) + ut.reduce((s, k) => s + UNA_TANTUM[k].h, 0);
-    const hm = 0.5 + sel.reduce((s, k) => s + SERVIZI[k].hm, 0);
-    const costoVivo = 6 + sel.reduce((s, k) => s + SERVIZI[k].c, 0);       /* hosting, dominio, strumenti al mese */
+    const hm = 0.3 + sel.reduce((s, k) => s + SERVIZI[k].hm, 0);
+    const costoVivo = 4 + sel.reduce((s, k) => s + SERVIZI[k].c, 0);       /* hosting, dominio, strumenti al mese */
     const anno1 = p.att + unaT + p.mese * 12, tcv = p.att + unaT + p.mese * K.mesi;
     const firma = K.ant ? Math.round(p.att / 2) + p.mese * 12 : Math.round(p.att / 2);
     const margM = p.mese - costoVivo - hm * COSTO_ORA, margPct = p.mese ? margM / p.mese : 0;
@@ -1664,6 +1674,7 @@ function rEco() {
       '<div class="fr2"><span>Ore per partire · al mese</span><b>' + Math.round(c.hs) + ' h · ' + String(Math.round(c.hm * 10) / 10).replace('.', ',') + ' h</b></div>' +
       '<div class="fr2"><span>Guadagno all\'ora, 1° anno · poi</span><b><span style="color:' + col(c.h1, 40, 28) + '">' + eur(c.h1) + '</span> · <span style="color:' + col(c.h2, 40, 28) + '">' + eur(c.h2) + '</span></b></div>' +
       '<div class="mu" style="font-size:11.5px;margin-top:6px">Ipotesi: ora vostra ' + COSTO_ORA + ' €, ' + ORE_VENDITA + ' ore per chiudere un cliente, permanenza media ' + DURATA_MEDIA + ' mesi, costi vivi ' + eur(c.costoVivo) + '/mese.</div></div>' +
+      '<div class="ec-mk"><b>Contro il mercato</b><div class="hd2"><span></span><em>subito</em><em>al mese</em></div>' + [['Sito da agenzia tradizionale', 'pagato tutto all\'inizio, modifiche a parte', 'circa 1.000 €', 'a parte'], ['Agenzie a canone', 'prezzi e condizioni da chiedere', 'varia', '90-300 €'], ['Sito fai-da-te', 'lo costruisci e lo segui tu', '0 €', '20-30 €']].map((r) => '<div class="r3"><span>' + r[0] + '<i>' + r[1] + '</i></span><em>' + r[2] + '</em><em>' + r[3] + '</em></div>').join('') + '<div class="r3 us"><span>Splash<i>fatto e seguito da noi, ' + sel.length + ' servizi inclusi</i></span><em>' + eur(c.p.att) + '</em><em>' + eur(c.p.mese) + '</em></div><div class="mu" style="font-size:11.5px;margin-top:6px">Cifre degli altri indicative di mercato: il vostro punto forte è entrare con poco e avere tutto dentro al canone.</div></div>' +
       '<div class="ec-vs"><b>Come presentarla</b><span>1. Parti da quanto gli rende: «Con questo le arrivano circa ' + eur(c.benef) + ' in più al mese».</span><span>2. Mostra le tre proposte: la Completa fa da paragone, consiglia la Consigliata.</span><span>3. Il canone detto al giorno: «Meno di ' + eur(Math.ceil(c.giorno)) + ' al giorno, tutto incluso».</span><span>4. Attivazione: metà alla firma e metà alla consegna. La proposta vale 15 giorni.</span></div>' +
       '<div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn sm pr" id="esv">Salva la proposta</button><button class="btn sm" id="ecp">Copia per il cliente</button><button class="btn sm" id="ers">Rifai da capo</button></div></div></div>' +
       suMisuraHtml();
@@ -1710,7 +1721,7 @@ function suMisuraHtml() {
   return '<div class="card" style="margin-top:14px" id="smc"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div><b style="font-size:17px">Progetto su misura</b><div class="mu sm">Per chi vuole un sistema tutto suo: ricerca clienti come la vostra, gestionale, area riservata, automazioni, dashboard.</div></div><span class="tag b">servizio premium</span></div>' +
     '<div class="sm-g"><div><label class="mu sm" for="smt">Cosa vuole il cliente</label><select class="in" id="smt" style="margin-top:6px">' + [['ricerca', 'Sistema per trovare clienti (come Splash HQ)', 60], ['gestionale', 'Gestionale su misura (clienti, ordini, magazzino)', 80], ['area', 'Area riservata o portale per i suoi clienti', 50], ['auto', 'Automazioni di mail, messaggi e documenti', 30], ['dash', 'Dashboard con i suoi numeri', 35], ['altro', 'Altro (stima libera)', 40]].map((o) => '<option value="' + o[0] + '" data-h="' + o[2] + '">' + o[1] + '</option>').join('') + '</select></div>' +
     '<div><label class="mu sm" for="smh">Ore di lavoro stimate: <b id="smhv"></b></label><input type="range" id="smh" min="10" max="300" step="5" style="width:100%;margin-top:14px;accent-color:var(--a)"></div>' +
-    '<div><label class="mu sm" for="smm">Canone di gestione</label><select class="in" id="smm" style="margin-top:6px"><option value="149">149 €/mese · server e piccole modifiche</option><option value="290" selected>290 €/mese · modifiche e supporto</option><option value="490">490 €/mese · sviluppo continuo</option></select></div></div>' +
+    '<div><label class="mu sm" for="smm">Canone di gestione</label><select class="in" id="smm" style="margin-top:6px"><option value="79">79 €/mese · server e piccole modifiche</option><option value="149" selected>149 €/mese · modifiche e supporto</option><option value="290">290 €/mese · sviluppo continuo</option></select></div></div>' +
     '<div class="sm-r" id="smr"></div></div>';
 }
 function bindSuMisura(a) {
