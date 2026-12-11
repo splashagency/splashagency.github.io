@@ -1,0 +1,1178 @@
+{
+ "versione": "2026-12-10",
+ "nota": "Catalogo dei sistemi Splash. I costi a carico del cliente sono verificati alla data indicata nelle fonti; i prezzi Splash sono fasce di listino interne, da adattare con l'Agente Economista. Riverificare i costi degli strumenti ogni 3 mesi.",
+ "principi": [
+  "Ogni proposta parte dal problema più costoso per l'attività, non dal prodotto che sappiamo fare.",
+  "Si vende un SISTEMA che lavora da solo (farsi trovare, convincere, prenotare, ricordare, far tornare), non un sito.",
+  "Prima mossa sempre piccola, economica e con risultato visibile in 7 giorni: è quella che crea fiducia.",
+  "Il cliente deve sapere sempre quanto spenderà DOPO: costi ricorrenti degli strumenti dichiarati prima di firmare.",
+  "Mai strumenti che il cliente non saprà usare: ogni modulo si chiude con 30 minuti di formazione e un manuale di una pagina.",
+  "La spesa totale del primo anno deve stare sotto il 5% del fatturato stimato dell'attività, salvo richiesta esplicita.",
+  "Gli account (dominio, Google, WhatsApp, strumenti) restano SEMPRE intestati al cliente: noi abbiamo un accesso da collaboratori."
+ ],
+ "moduli": {
+  "M01": {
+   "nome": "Sito su misura",
+   "fase": "Farsi trovare",
+   "cosa": "Sito veloce, mobile, costruito sui contenuti reali dell'attività, con testi scritti per convertire.",
+   "strumenti": [
+    {
+     "nome": "Hosting statico Cloudflare Pages",
+     "costoCliente": "0 €",
+     "fonte": "cloudflare-pages"
+    },
+    {
+     "nome": "Dominio .it intestato al cliente",
+     "costoCliente": "circa 6-20 € l'anno, secondo il registrar",
+     "fonte": "dominio-it"
+    }
+   ],
+   "dalCliente": [
+    "foto o accesso per scattarle",
+    "testi e prezzi confermati",
+    "accesso al dominio se esiste"
+   ],
+   "tempo": "7-10 giorni",
+   "splash": {
+    "min": 590,
+    "max": 1490
+   },
+   "ricorrente": {
+    "min": 0,
+    "max": 49,
+    "nota": "aggiornamenti mensili facoltativi"
+   }
+  },
+  "M02": {
+   "nome": "Mail professionale e dominio",
+   "fase": "Farsi trovare",
+   "cosa": "Indirizzo info@nome.it e verifica che le mail arrivino (SPF/DKIM).",
+   "strumenti": [
+    {
+     "nome": "Provider mail scelto col cliente",
+     "costoCliente": "da confermare in preventivo"
+    }
+   ],
+   "dalCliente": [
+    "accesso al dominio"
+   ],
+   "tempo": "1 giorno",
+   "splash": {
+    "min": 90,
+    "max": 190
+   }
+  },
+  "M03": {
+   "nome": "Scheda Google ottimizzata",
+   "fase": "Farsi trovare",
+   "cosa": "Categorie, servizi, orari, foto, link prenotazione, post, domande frequenti.",
+   "strumenti": [
+    {
+     "nome": "Google Business Profile",
+     "costoCliente": "0 €"
+    }
+   ],
+   "dalCliente": [
+    "accesso alla scheda o verifica"
+   ],
+   "tempo": "2-3 giorni",
+   "splash": {
+    "min": 120,
+    "max": 250
+   }
+  },
+  "M04": {
+   "nome": "Dati coerenti ovunque",
+   "fase": "Farsi trovare",
+   "cosa": "Stesso nome, indirizzo, telefono, orari su Google, mappe, portali, social e sito. Correzione dei dati vecchi.",
+   "strumenti": [
+    {
+     "nome": "Google, OpenStreetMap, portali di settore",
+     "costoCliente": "0 €"
+    }
+   ],
+   "dalCliente": [
+    "conferma dei dati giusti"
+   ],
+   "tempo": "2-5 giorni",
+   "splash": {
+    "min": 90,
+    "max": 190
+   }
+  },
+  "M05": {
+   "nome": "Motore recensioni",
+   "fase": "Convincere",
+   "cosa": "Richiesta automatica di recensione dopo il servizio e risposta curata a ogni recensione.",
+   "strumenti": [
+    {
+     "nome": "Link recensione Google + messaggio automatico",
+     "costoCliente": "0 € (o compreso in M07)"
+    }
+   ],
+   "dalCliente": [
+    "ok al tono delle risposte"
+   ],
+   "tempo": "2 giorni",
+   "splash": {
+    "min": 150,
+    "max": 250
+   },
+   "ricorrente": {
+    "min": 39,
+    "max": 79,
+    "nota": "risposte curate"
+   }
+  },
+  "M06": {
+   "nome": "WhatsApp Business organizzato",
+   "fase": "Convincere",
+   "cosa": "Profilo aziendale, catalogo, risposte rapide, messaggi di benvenuto e assenza, etichette per gestire i clienti.",
+   "strumenti": [
+    {
+     "nome": "App WhatsApp Business",
+     "costoCliente": "0 €",
+     "fonte": "whatsapp-app"
+    }
+   ],
+   "dalCliente": [
+    "telefono aziendale"
+   ],
+   "tempo": "1 giorno",
+   "splash": {
+    "min": 120,
+    "max": 220
+   }
+  },
+  "M07": {
+   "nome": "Messaggi automatici",
+   "fase": "Organizzare",
+   "cosa": "Conferme, promemoria, avvisi 'è pronto', richiesta recensione, via WhatsApp ufficiale o via lo strumento di prenotazione.",
+   "strumenti": [
+    {
+     "nome": "WhatsApp Business Platform (Meta)",
+     "costoCliente": "a messaggio: utility circa 0,025 €, marketing circa 0,06 €; risposte entro 24 ore gratis",
+     "fonte": "whatsapp-api"
+    },
+    {
+     "nome": "Piattaforma di invio",
+     "costoCliente": "da confermare in preventivo"
+    }
+   ],
+   "dalCliente": [
+    "numero dedicato o migrazione del numero"
+   ],
+   "tempo": "5-7 giorni",
+   "splash": {
+    "min": 290,
+    "max": 490
+   },
+   "ricorrente": {
+    "min": 29,
+    "max": 59
+   }
+  },
+  "M08": {
+   "nome": "Prenotazioni online",
+   "fase": "Convertire",
+   "cosa": "Calendario reale, prenotazione in un minuto, conferma e promemoria. Strumento scelto per settore.",
+   "strumenti": [
+    {
+     "nome": "Strumento di settore (vedi ricetta)",
+     "costoCliente": "vedi ricetta"
+    }
+   ],
+   "dalCliente": [
+    "servizi, durate, prezzi, regole di cancellazione"
+   ],
+   "tempo": "3-7 giorni",
+   "splash": {
+    "min": 190,
+    "max": 490
+   }
+  },
+  "M09": {
+   "nome": "Ordini e ritiro",
+   "fase": "Convertire",
+   "cosa": "Preordini online (torte, feste, libri, pezzi di ricambio) con ritiro a orario e pagamento al ritiro o anticipato.",
+   "strumenti": [
+    {
+     "nome": "Modulo d'ordine sul sito + WhatsApp",
+     "costoCliente": "0 €"
+    }
+   ],
+   "dalCliente": [
+    "elenco prodotti ordinabili e tempi"
+   ],
+   "tempo": "5 giorni",
+   "splash": {
+    "min": 290,
+    "max": 590
+   }
+  },
+  "M10": {
+   "nome": "Archivio clienti e richiami",
+   "fase": "Far tornare",
+   "cosa": "Elenco clienti con consenso, promemoria di ritorno (revisione, colore, tagliando, compleanno), newsletter sobria.",
+   "strumenti": [
+    {
+     "nome": "Foglio clienti + strumento mail scelto",
+     "costoCliente": "da confermare in preventivo"
+    }
+   ],
+   "dalCliente": [
+    "consensi raccolti"
+   ],
+   "tempo": "3 giorni",
+   "splash": {
+    "min": 190,
+    "max": 390
+   },
+   "ricorrente": {
+    "min": 29,
+    "max": 69
+   }
+  },
+  "M11": {
+   "nome": "Fidelizzazione",
+   "fase": "Far tornare",
+   "cosa": "Tessera digitale o premio dopo N visite, promozioni per chi torna, regalo per chi porta un amico.",
+   "strumenti": [
+    {
+     "nome": "Soluzione semplice su WhatsApp o tessera fisica",
+     "costoCliente": "0 € - da confermare"
+    }
+   ],
+   "dalCliente": [
+    "regola del premio"
+   ],
+   "tempo": "2 giorni",
+   "splash": {
+    "min": 120,
+    "max": 290
+   }
+  },
+  "M12": {
+   "nome": "Social avviati",
+   "fase": "Convincere",
+   "cosa": "Profilo, bio, 9 contenuti pronti, calendario di 3 mesi, guida per farli da soli.",
+   "strumenti": [
+    {
+     "nome": "Instagram / Facebook",
+     "costoCliente": "0 €"
+    }
+   ],
+   "dalCliente": [
+    "10 minuti a settimana per foto"
+   ],
+   "tempo": "7 giorni",
+   "splash": {
+    "min": 290,
+    "max": 490
+   },
+   "ricorrente": {
+    "min": 199,
+    "max": 490,
+    "nota": "gestione completa, facoltativa"
+   }
+  },
+  "M13": {
+   "nome": "Identità visiva",
+   "fase": "Convincere",
+   "cosa": "Logo, colori, caratteri, tono di voce, file per insegna, stampa e social.",
+   "dalCliente": [
+    "storia e gusti"
+   ],
+   "tempo": "10 giorni",
+   "splash": {
+    "min": 390,
+    "max": 990
+   }
+  },
+  "M14": {
+   "nome": "Materiali in negozio",
+   "fase": "Convertire",
+   "cosa": "Menu, listini, cartelli, biglietti, QR per recensioni e prenotazioni.",
+   "strumenti": [
+    {
+     "nome": "Tipografia locale",
+     "costoCliente": "stampa a parte"
+    }
+   ],
+   "dalCliente": [
+    "prezzi aggiornati"
+   ],
+   "tempo": "5 giorni",
+   "splash": {
+    "min": 120,
+    "max": 390
+   }
+  },
+  "M15": {
+   "nome": "Foto professionali",
+   "fase": "Convincere",
+   "cosa": "Mezza giornata di scatti: luogo, persone, prodotti, lavori.",
+   "strumenti": [
+    {
+     "nome": "Fotografo partner",
+     "costoCliente": "compreso"
+    }
+   ],
+   "dalCliente": [
+    "2-3 ore di disponibilità"
+   ],
+   "tempo": "1 giorno",
+   "splash": {
+    "min": 190,
+    "max": 450
+   }
+  },
+  "M16": {
+   "nome": "In regola online",
+   "fase": "Proteggere",
+   "cosa": "Privacy e cookie corretti, dati obbligatori del settore (es. CIN per le strutture ricettive), consensi per le mail.",
+   "strumenti": [
+    {
+     "nome": "iubenda",
+     "costoCliente": "piano Free sotto 5.000 visite/mese, altrimenti a pagamento",
+     "fonte": "iubenda"
+    }
+   ],
+   "dalCliente": [
+    "dati fiscali e codici di settore"
+   ],
+   "tempo": "1-2 giorni",
+   "splash": {
+    "min": 90,
+    "max": 190
+   },
+   "nota": "Non è consulenza legale: per casi complessi indirizziamo a un professionista."
+  },
+  "M17": {
+   "nome": "Cruscotto risultati",
+   "fase": "Misurare",
+   "cosa": "Visite al sito, chiamate, richieste, prenotazioni dirette, recensioni: un riepilogo mensile di una pagina.",
+   "strumenti": [
+    {
+     "nome": "Cloudflare Web Analytics",
+     "costoCliente": "0 €",
+     "fonte": "cloudflare-pages"
+    }
+   ],
+   "tempo": "1 giorno",
+   "splash": {
+    "min": 0,
+    "max": 0
+   },
+   "ricorrente": {
+    "min": 0,
+    "max": 49
+   }
+  },
+  "M18": {
+   "nome": "Formazione e manuale",
+   "fase": "Consegna",
+   "cosa": "30-60 minuti con il titolare e un manuale di una pagina per ogni strumento consegnato.",
+   "tempo": "1 giorno",
+   "splash": {
+    "min": 0,
+    "max": 0,
+    "nota": "sempre incluso"
+   }
+  },
+  "M19": {
+   "nome": "Pagina per aziende, scuole o convenzioni",
+   "fase": "Convertire",
+   "cosa": "Un ingresso dedicato ai clienti con valore alto (flotte, scuole, uffici, eventi) con materiale da lasciare in mano.",
+   "tempo": "5 giorni",
+   "splash": {
+    "min": 290,
+    "max": 590
+   }
+  },
+  "M20": {
+   "nome": "Contenuti locali",
+   "fase": "Farsi trovare",
+   "cosa": "Pagine e post utili per chi cerca in zona (guide, domande frequenti, stagionalità).",
+   "tempo": "continuo",
+   "splash": {
+    "min": 0,
+    "max": 0
+   },
+   "ricorrente": {
+    "min": 149,
+    "max": 390
+   }
+  },
+  "M21": {
+   "nome": "Sito tecnico aziendale",
+   "fase": "Farsi trovare",
+   "cosa": "Sito che parla ai buyer: lavorazioni, macchinari, materiali, tolleranze, certificazioni, settori serviti, foto vere del reparto.",
+   "dalCliente": [
+    "elenco macchinari e lavorazioni",
+    "certificazioni",
+    "foto del reparto o mezza giornata per farle"
+   ],
+   "tempo": "3-4 settimane",
+   "splash": {
+    "min": 1490,
+    "max": 3900
+   },
+   "ricorrente": {
+    "min": 49,
+    "max": 149,
+    "nota": "aggiornamenti e sicurezza"
+   }
+  },
+  "M22": {
+   "nome": "Richiesta di preventivo con disegni",
+   "fase": "Convertire",
+   "cosa": "Modulo che raccoglie quantità, materiali, tempi e file (PDF, DXF, STEP): arrivano richieste complete invece di telefonate.",
+   "dalCliente": [
+    "campi che servono all'ufficio tecnico"
+   ],
+   "tempo": "1 settimana",
+   "splash": {
+    "min": 390,
+    "max": 890
+   }
+  },
+  "M23": {
+   "nome": "Lavora con noi",
+   "fase": "Convincere",
+   "cosa": "Pagina per trovare personale: com'è lavorare da voi, ruoli aperti, candidatura in 2 minuti dal telefono, annunci coordinati.",
+   "dalCliente": [
+    "ruoli cercati",
+    "2-3 foto e una frase di chi ci lavora"
+   ],
+   "tempo": "1 settimana",
+   "splash": {
+    "min": 390,
+    "max": 890
+   }
+  },
+  "M24": {
+   "nome": "Company profile",
+   "fase": "Convincere",
+   "cosa": "Presentazione aziendale in PDF (italiano e inglese) da mandare ai clienti e portare alle fiere.",
+   "dalCliente": [
+    "storia, numeri, clienti tipo"
+   ],
+   "tempo": "2 settimane",
+   "splash": {
+    "min": 490,
+    "max": 1200
+   }
+  },
+  "M25": {
+   "nome": "LinkedIn aziendale",
+   "fase": "Farsi trovare",
+   "cosa": "Pagina aziendale completa, profili dei titolari sistemati, 6 post pronti e calendario.",
+   "dalCliente": [
+    "accesso alla pagina o al profilo del titolare"
+   ],
+   "tempo": "1 settimana",
+   "splash": {
+    "min": 290,
+    "max": 690
+   },
+   "ricorrente": {
+    "min": 149,
+    "max": 390,
+    "nota": "gestione facoltativa"
+   }
+  },
+  "M26": {
+   "nome": "Portali e directory B2B",
+   "fase": "Farsi trovare",
+   "cosa": "Schede complete e uguali su Google, portali di settore e directory B2B, con le stesse parole chiave del sito.",
+   "strumenti": [
+    {
+     "nome": "Portali B2B",
+     "costoCliente": "versioni base spesso gratuite, piani a pagamento da confermare in preventivo"
+    }
+   ],
+   "tempo": "1 settimana",
+   "splash": {
+    "min": 190,
+    "max": 490
+   }
+  },
+  "M27": {
+   "nome": "Lingue per l'export",
+   "fase": "Convertire",
+   "cosa": "Sito e company profile in inglese (e tedesco o francese se servono), scritti per chi compra, non tradotti parola per parola.",
+   "tempo": "1-2 settimane",
+   "splash": {
+    "min": 390,
+    "max": 990,
+    "nota": "per lingua"
+   }
+  },
+  "M28": {
+   "nome": "Archivio richieste e preventivi",
+   "fase": "Organizzare",
+   "cosa": "Ogni richiesta finisce in un elenco con stato e richiamo automatico: nessun preventivo dimenticato.",
+   "strumenti": [
+    {
+     "nome": "Foglio condiviso o CRM leggero",
+     "costoCliente": "da confermare in preventivo"
+    }
+   ],
+   "tempo": "1 settimana",
+   "splash": {
+    "min": 490,
+    "max": 990
+   },
+   "ricorrente": {
+    "min": 29,
+    "max": 79
+   }
+  },
+  "M29": {
+   "nome": "Video e foto del reparto",
+   "fase": "Convincere",
+   "cosa": "Mezza giornata in azienda: macchine al lavoro, persone, prodotti. Materiale per sito, LinkedIn e annunci di lavoro.",
+   "tempo": "1 giorno",
+   "splash": {
+    "min": 490,
+    "max": 1200
+   }
+  },
+  "M30": {
+   "nome": "Immagine coordinata aziendale",
+   "fase": "Convincere",
+   "cosa": "Logo ripulito, firma mail, carta intestata, modelli di offerta e presentazione uguali per tutti.",
+   "tempo": "2 settimane",
+   "splash": {
+    "min": 390,
+    "max": 990
+   }
+  }
+ },
+ "ricette": {
+  "ricettivo": {
+   "nome": "B&B, affittacamere, case vacanza, piccoli hotel",
+   "riconosci": "tourism=guest_house|hotel|apartment|hostel|motel|chalet; parole B&B, affittacamere, casa vacanza",
+   "problemaTipico": "Dipendenza dai portali: Booking.com trattiene in media circa il 15% e Airbnb dal 13 ottobre 2026 applica agli host una commissione unica del 15,5%. Informazioni incoerenti tra portali e mappe. Obblighi CIN.",
+   "obiettivo": "Più prenotazioni dirette dagli ospiti che tornano e da chi trova la struttura su Google, senza abbandonare i portali.",
+   "base": [
+    "M04",
+    "M03",
+    "M16",
+    "M06"
+   ],
+   "cuore": [
+    "M01",
+    "M08",
+    "M07",
+    "M05"
+   ],
+   "extra": [
+    "M15",
+    "M17",
+    "M20"
+   ],
+   "strumentoPrenotazioni": {
+    "nome": "Smoobu (booking engine + messaggi automatici + calendario sincronizzato con i portali)",
+    "costoCliente": "Professional Pre-paid da 28 €/mese con 0% di commissione, o Flex da 23,20 €/mese con 0,9% a prenotazione",
+    "fonte": "smoobu"
+   },
+   "obblighi": [
+    "CIN da esporre all'esterno e in ogni annuncio, anche sul sito: sanzione da 500 a 5.000 € per mancata esposizione, da 800 a 8.000 € se manca il codice"
+   ],
+   "kpi": [
+    "prenotazioni dirette al mese",
+    "quota prenotazioni dai portali",
+    "recensioni nuove al mese",
+    "tasso di occupazione"
+   ],
+   "attenzione": [
+    "Per strutture con 1-3 camere il booking engine a canone può non ripagarsi: valutare sito + WhatsApp diretto.",
+    "Mai prezzi più bassi sul sito senza controllare il contratto con i portali."
+   ]
+  },
+  "ristorazione": {
+   "nome": "Ristoranti, trattorie, pizzerie, bar",
+   "riconosci": "amenity=restaurant|cafe|bar|pub|fast_food|ice_cream",
+   "problemaTipico": "Prenotazioni al telefono nelle ore di servizio, orari diversi tra portali, menu non aggiornato online, costo dei portali di prenotazione.",
+   "obiettivo": "Tavoli pieni nei giorni deboli, zero telefonate durante il servizio, menu sempre aggiornato.",
+   "base": [
+    "M04",
+    "M03",
+    "M06",
+    "M14"
+   ],
+   "cuore": [
+    "M01",
+    "M08",
+    "M05",
+    "M09"
+   ],
+   "extra": [
+    "M12",
+    "M15",
+    "M10",
+    "M11"
+   ],
+   "strumentoPrenotazioni": {
+    "nome": "Modulo di prenotazione proprio o strumento senza commissione per coperto",
+    "costoCliente": "da confermare; TheFork Manager ha un piano da 39 €/mese più commissioni sui coperti portati dalla piattaforma",
+    "fonte": "thefork"
+   },
+   "obblighi": [
+    "Allergeni indicati nel menu",
+    "Prezzi esposti"
+   ],
+   "kpi": [
+    "coperti prenotati online",
+    "telefonate in servizio",
+    "recensioni",
+    "scontrino medio"
+   ]
+  },
+  "bellezza": {
+   "nome": "Parrucchieri, barbieri, centri estetici",
+   "riconosci": "shop=hairdresser|beauty|cosmetics|massage|tattoo",
+   "problemaTipico": "Agenda solo al telefono, buchi in agenda, clienti che non tornano al momento giusto, portali che trattengono una percentuale sui nuovi clienti.",
+   "obiettivo": "Agenda piena, richiamo automatico al momento giusto (colore, ritocco), prenotazioni anche a salone chiuso.",
+   "base": [
+    "M04",
+    "M03",
+    "M06"
+   ],
+   "cuore": [
+    "M08",
+    "M07",
+    "M10",
+    "M05",
+    "M01"
+   ],
+   "extra": [
+    "M12",
+    "M11",
+    "M15",
+    "M13"
+   ],
+   "strumentoPrenotazioni": {
+    "nome": "Agenda online di settore",
+    "costoCliente": "Fresha: abbonamento da 19,95 $/mese per chi lavora da solo, più il 20% sul primo appuntamento dei nuovi clienti arrivati dal suo marketplace",
+    "fonte": "fresha"
+   },
+   "kpi": [
+    "appuntamenti online",
+    "buchi in agenda",
+    "clienti che tornano entro 8 settimane",
+    "recensioni"
+   ]
+  },
+  "officine": {
+   "nome": "Officine, carrozzerie, gommisti, elettrauto",
+   "riconosci": "shop=car_repair|tyres; craft=car_repair",
+   "problemaTipico": "Telefono che squilla mentre si lavora, clienti che chiedono 'è pronta?', scadenze (revisione, gomme) non ricordate, servizi di valore nascosti.",
+   "obiettivo": "Meno telefonate, più lavori ricorrenti programmati, clienti aziendali.",
+   "base": [
+    "M04",
+    "M03",
+    "M06"
+   ],
+   "cuore": [
+    "M08",
+    "M07",
+    "M10",
+    "M01"
+   ],
+   "extra": [
+    "M19",
+    "M05",
+    "M15"
+   ],
+   "strumentoPrenotazioni": {
+    "nome": "Calendario online semplice collegato a WhatsApp",
+    "costoCliente": "da confermare in preventivo"
+   },
+   "kpi": [
+    "telefonate al giorno",
+    "appuntamenti online",
+    "richiami di revisione andati a buon fine",
+    "clienti aziendali"
+   ]
+  },
+  "librerie_negozi": {
+   "nome": "Librerie, negozi indipendenti",
+   "riconosci": "shop=books|gift|clothes|shoes|toys|...",
+   "problemaTipico": "Nessun canale proprio per ordinare, dipendenza da piattaforme terze, eventi e servizi non raccontati.",
+   "obiettivo": "Ordini e prenotazioni con ritiro in negozio, comunità di clienti, eventi pieni.",
+   "base": [
+    "M04",
+    "M03",
+    "M06"
+   ],
+   "cuore": [
+    "M01",
+    "M09",
+    "M10",
+    "M19"
+   ],
+   "extra": [
+    "M12",
+    "M11",
+    "M14"
+   ],
+   "attenzione": [
+    "Bookdealer, la piattaforma gratuita delle librerie indipendenti, da inizio 2024 ritarda i pagamenti alle librerie: non costruire il canale online solo su di lei."
+   ],
+   "fontiExtra": [
+    "bookdealer"
+   ],
+   "kpi": [
+    "ordini con ritiro",
+    "iscritti agli eventi",
+    "contatti con consenso"
+   ]
+  },
+  "professionisti": {
+   "nome": "Studi professionali e uffici",
+   "riconosci": "office=accountant|lawyer|tax_advisor|notary|consulting|architect|engineer|insurance",
+   "problemaTipico": "Sito vecchio o assente, nessuna prenotazione di appuntamento, comunicazione poco chiara dei servizi.",
+   "obiettivo": "Fiducia immediata, richieste qualificate, appuntamenti prenotati.",
+   "base": [
+    "M04",
+    "M03",
+    "M02",
+    "M16"
+   ],
+   "cuore": [
+    "M21",
+    "M08",
+    "M20",
+    "M24"
+   ],
+   "extra": [
+    "M13",
+    "M15",
+    "M10"
+   ],
+   "kpi": [
+    "richieste qualificate al mese",
+    "appuntamenti prenotati"
+   ]
+  },
+  "sport": {
+   "nome": "Palestre, centri sportivi, studi di yoga e pilates",
+   "riconosci": "leisure=fitness_centre|sports_centre|dance",
+   "problemaTipico": "Iscrizioni e prove gratuite gestite a voce, corsi non prenotabili, abbandoni non intercettati.",
+   "obiettivo": "Prove gratuite prenotate online, abbonati che restano.",
+   "base": [
+    "M04",
+    "M03",
+    "M06"
+   ],
+   "cuore": [
+    "M01",
+    "M08",
+    "M07",
+    "M10"
+   ],
+   "extra": [
+    "M12",
+    "M11",
+    "M15"
+   ],
+   "kpi": [
+    "prove prenotate",
+    "conversione prova→abbonamento",
+    "rinnovi"
+   ]
+  },
+  "gastronomia": {
+   "nome": "Forni, pasticcerie, gastronomie, alimentari",
+   "riconosci": "shop=bakery|pastry|confectionery|deli|butcher|greengrocer",
+   "problemaTipico": "Ordini per feste e torte al telefono, code nei giorni di punta, prodotti del giorno non comunicati.",
+   "obiettivo": "Ordini delle feste raccolti online con ritiro a orario, clienti avvisati delle novità.",
+   "base": [
+    "M04",
+    "M03",
+    "M06",
+    "M14"
+   ],
+   "cuore": [
+    "M09",
+    "M01",
+    "M07"
+   ],
+   "extra": [
+    "M12",
+    "M15",
+    "M11"
+   ],
+   "kpi": [
+    "ordini online per le feste",
+    "code nei giorni di punta",
+    "iscritti agli avvisi"
+   ]
+  },
+  "immobiliare": {
+   "nome": "Agenzie immobiliari",
+   "riconosci": "office=estate_agent",
+   "problemaTipico": "Chi vuole vendere non trova una valutazione online, agenti poco raccontati, contenuti generici.",
+   "obiettivo": "Più mandati di vendita grazie a una valutazione online che porta contatti qualificati.",
+   "base": [
+    "M04",
+    "M03",
+    "M16"
+   ],
+   "cuore": [
+    "M01",
+    "M09",
+    "M07",
+    "M20"
+   ],
+   "extra": [
+    "M15",
+    "M13",
+    "M12"
+   ],
+   "kpi": [
+    "richieste di valutazione",
+    "mandati acquisiti"
+   ]
+  },
+  "autoscuole": {
+   "nome": "Autoscuole",
+   "riconosci": "amenity=driving_school",
+   "problemaTipico": "Iscrizioni solo in sede, guide ed esami gestiti a telefono, ex allievi persi al momento del rinnovo.",
+   "obiettivo": "Iscrizioni online, promemoria automatici, rinnovi che tornano in sede.",
+   "base": [
+    "M04",
+    "M03",
+    "M06"
+   ],
+   "cuore": [
+    "M01",
+    "M08",
+    "M07",
+    "M10"
+   ],
+   "extra": [
+    "M12",
+    "M19"
+   ],
+   "kpi": [
+    "iscrizioni online",
+    "guide confermate",
+    "rinnovi"
+   ]
+  },
+  "artigiani": {
+   "nome": "Artigiani e imprese di servizi",
+   "riconosci": "craft=*",
+   "problemaTipico": "Lavoro solo col passaparola, preventivi chiesti al telefono, lavori fatti non mostrati.",
+   "obiettivo": "Richieste di preventivo complete e qualificate, portfolio dei lavori.",
+   "base": [
+    "M04",
+    "M03",
+    "M06"
+   ],
+   "cuore": [
+    "M01",
+    "M15",
+    "M05"
+   ],
+   "extra": [
+    "M13",
+    "M12",
+    "M19"
+   ],
+   "kpi": [
+    "richieste di preventivo",
+    "tasso di accettazione"
+   ]
+  },
+  "produzione": {
+   "nome": "Produzione e lavorazioni (metalmeccanica, macchinari, elettronica, plastica…)",
+   "riconosci": "ATECO 10-33",
+   "problemaTipico": "Lavoro che arriva solo dal passaparola e da pochi clienti grandi; sito vecchio che non mostra cosa sapete fare; fatica a trovare personale; richieste di preventivo incomplete al telefono.",
+   "obiettivo": "Nuovi clienti qualificati che trovano le vostre lavorazioni, richieste di preventivo complete, candidati per i reparti.",
+   "base": [
+    "M26",
+    "M03",
+    "M02",
+    "M30"
+   ],
+   "cuore": [
+    "M21",
+    "M22",
+    "M23",
+    "M24"
+   ],
+   "extra": [
+    "M27",
+    "M25",
+    "M29",
+    "M28"
+   ],
+   "kpi": [
+    "richieste di preventivo al mese",
+    "clienti nuovi",
+    "candidature ricevute",
+    "visite da fuori regione/estero"
+   ],
+   "attenzione": [
+    "Il titolare non compra 'un sito': compra clienti nuovi e persone per il reparto. Parlare di quello.",
+    "Mai foto di repertorio: le macchine vere vendono."
+   ]
+  },
+  "impianti_edilizia": {
+   "nome": "Impianti, costruzioni e lavori edili",
+   "riconosci": "ATECO 35-43",
+   "problemaTipico": "Lavori mostrati solo a voce, preventivi chiesti al telefono senza dati, squadre difficili da completare.",
+   "obiettivo": "Richieste di sopralluogo complete, portfolio dei lavori, personale per le squadre.",
+   "base": [
+    "M26",
+    "M03",
+    "M02",
+    "M30"
+   ],
+   "cuore": [
+    "M21",
+    "M22",
+    "M23",
+    "M29"
+   ],
+   "extra": [
+    "M24",
+    "M25",
+    "M28"
+   ],
+   "kpi": [
+    "richieste di sopralluogo",
+    "lavori acquisiti",
+    "candidature"
+   ]
+  },
+  "ingrosso": {
+   "nome": "Commercio all'ingrosso e rappresentanze",
+   "riconosci": "ATECO 46",
+   "problemaTipico": "Catalogo in PDF o solo in testa ai venditori, clienti che riordinano al telefono, poca presenza verso nuovi rivenditori.",
+   "obiettivo": "Catalogo consultabile, richieste di listino da nuovi rivenditori, riordini più semplici.",
+   "base": [
+    "M26",
+    "M03",
+    "M02",
+    "M30"
+   ],
+   "cuore": [
+    "M21",
+    "M22",
+    "M24",
+    "M28"
+   ],
+   "extra": [
+    "M27",
+    "M25"
+   ],
+   "kpi": [
+    "richieste di listino",
+    "nuovi rivenditori",
+    "riordini"
+   ]
+  },
+  "logistica": {
+   "nome": "Trasporti, magazzini e logistica",
+   "riconosci": "ATECO 49-53",
+   "problemaTipico": "Servizi e mezzi non raccontati, richieste di quotazione incomplete, ricerca continua di autisti e magazzinieri.",
+   "obiettivo": "Quotazioni richieste con tutti i dati, autisti e magazzinieri che si candidano.",
+   "base": [
+    "M26",
+    "M03",
+    "M02",
+    "M30"
+   ],
+   "cuore": [
+    "M21",
+    "M22",
+    "M23"
+   ],
+   "extra": [
+    "M24",
+    "M25",
+    "M29",
+    "M28"
+   ],
+   "kpi": [
+    "richieste di quotazione",
+    "candidature autisti",
+    "clienti nuovi"
+   ]
+  },
+  "it_media": {
+   "nome": "Informatica, software e media",
+   "riconosci": "ATECO 58-63",
+   "problemaTipico": "Spesso sanno fare il sito da soli: il bisogno vero è posizionamento, casi studio e materiali commerciali.",
+   "obiettivo": "Casi studio e materiali che chiudono contratti.",
+   "base": [
+    "M26",
+    "M30"
+   ],
+   "cuore": [
+    "M24",
+    "M25"
+   ],
+   "extra": [
+    "M29",
+    "M27"
+   ],
+   "kpi": [
+    "contatti qualificati"
+   ],
+   "attenzione": [
+    "Priorità bassa: molti lo fanno in casa."
+   ]
+  },
+  "servizi_imprese": {
+   "nome": "Servizi alle imprese (pulizie, vigilanza, noleggio, manutenzioni…)",
+   "riconosci": "ATECO 77-82, 95",
+   "problemaTipico": "Clienti aziendali conquistati solo a voce, servizi poco chiari online, personale difficile da trovare.",
+   "obiettivo": "Richieste di sopralluogo e offerta da aziende della zona, candidati.",
+   "base": [
+    "M26",
+    "M03",
+    "M02",
+    "M30"
+   ],
+   "cuore": [
+    "M21",
+    "M22",
+    "M23"
+   ],
+   "extra": [
+    "M24",
+    "M25",
+    "M28"
+   ],
+   "kpi": [
+    "richieste di offerta",
+    "contratti",
+    "candidature"
+   ]
+  }
+ },
+ "catene": [
+  "arcaplanet",
+  "deichmann",
+  "gattinoni",
+  "b&b hotels",
+  "b&b hotel",
+  "la piadineria",
+  "fintyre",
+  "takko",
+  "mcdonald",
+  "burger king",
+  "kfc",
+  "coop",
+  "conad",
+  "esselunga",
+  "lidl",
+  "eurospin",
+  "carrefour",
+  "despar",
+  "pam",
+  "tigotà",
+  "tigota",
+  "dm",
+  "acqua & sapone",
+  "kiko",
+  "benetton",
+  "united colors of benetton",
+  "tally weijl",
+  "calzedonia",
+  "intimissimi",
+  "tezenis",
+  "zara",
+  "h&m",
+  "ovs",
+  "unieuro",
+  "mediaworld",
+  "euronics",
+  "trony",
+  "unipol",
+  "unipolsai",
+  "allianz",
+  "generali",
+  "intesa",
+  "unicredit",
+  "bper",
+  "poste italiane",
+  "lloyds farmacia",
+  "stroili",
+  "pandora",
+  "foot locker",
+  "decathlon",
+  "leroy merlin",
+  "brico",
+  "obi",
+  "ikea",
+  "metro",
+  "gi group",
+  "adecco",
+  "randstad",
+  "manpower",
+  "obiettivo lavoro",
+  "palestre italiane",
+  "mcfit",
+  "virgin active",
+  "anytime fitness",
+  "l'erbolario",
+  "yves rocher",
+  "sephora",
+  "douglas",
+  "marionnaud",
+  "amplifon",
+  "salmoiraghi",
+  "grandvision",
+  "vision ottica",
+  "arcaplanet",
+  "maxi zoo",
+  "old wild west",
+  "roadhouse",
+  "rossopomodoro",
+  "spizzico",
+  "autogrill",
+  "q8",
+  "eni",
+  "ip",
+  "tamoil",
+  "esso",
+  "agip"
+ ],
+ "fonti": {
+  "whatsapp-api": "https://whautomate.com/whatsapp-business-api-pricing-italy",
+  "whatsapp-app": "https://www.money.it/rincaro-whatsapp-business-dal-1-ottobre-le-nuove-tariffe-per-messaggi-e-assistenza-clienti",
+  "smoobu": "https://www.smoobu.com/it/gestione-bed-breakfast",
+  "booking": "https://www.guesty.com/it/blog/costo-booking-proprietari/",
+  "airbnb": "https://tg24.sky.it/economia/2026/10/13/airbnb-commissioni-europa-novita",
+  "cin": "https://www.pmi.it/impresa/normativa/articolo/7947/come-aprire-un-bed-breakfast.html",
+  "iubenda": "https://www.iubenda.com/it/help/7636-pricing-faqs/",
+  "fresha": "https://glossgenius.com/blog/fresha-pricing",
+  "thefork": "https://www.capterra.com/p/10036136/TheFork-Manager/pricing/",
+  "cloudflare-pages": "https://www.cloudflare.com/en-au/developer-platform/pages",
+  "bookdealer": "https://www.ilpost.it/2025/10/03/difficolta-economiche-bookdealer/",
+  "dominio-it": "https://www.dynadot.com/it/domain/it",
+  "dominio-medie": "https://www.hostinger.com/it/tutorial/quanto-costa-un-dominio/"
+ },
+ "target": {
+  "escludiATECO": [
+   "01-03 agricoltura",
+   "47 commercio al dettaglio",
+   "55-56 alberghi e ristorazione",
+   "64-68 finanza e immobiliare (tranne 68.31 agenzie)",
+   "84 pubblica amministrazione",
+   "85-88 scuole, sanità, assistenza",
+   "90-94 cultura, sport, associazioni",
+   "96 servizi alla persona"
+  ],
+  "fatturatoMax": "25 milioni",
+  "nota": "Bersaglio: imprese che lavorano con altre imprese, da 1 a 50 persone circa. Bar, negozi, catene e grandi gruppi esclusi."
+ }
+}
