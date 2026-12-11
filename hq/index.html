@@ -190,6 +190,8 @@ main{overflow:auto;position:relative}
 .seg2 button i{font-style:normal;font-size:10.5px;opacity:.7;margin-left:3px}
 .pf{display:grid;gap:2px;font-size:13px}.pf b{font-size:14px}.pf span{color:var(--mu)}
 @media (max-width:1100px){.prof{grid-template-columns:1fr}}
+.bzc{display:flex;gap:10px;align-items:center;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.bzi{font-size:22px}
 .fr2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
 .mod{align-items:flex-start}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
@@ -325,7 +327,7 @@ main{overflow:auto;position:relative}
 /* ================= CONFIG ================= */
 const API = 'https://script.google.com/macros/s/AKfycbxxXdgio2DhCf-SbkZxYsRO8Uf2G7glTtM0xhjm-V0tgiPI310VUtfxhzNn4tVq2HTL/exec';   // URL dell'app web Google (finisce con /exec). Vuoto = modalità prova sul browser.
 const CHAT = 'https://claude.ai/code/session_01U8FZ28VTYThA9aB2p51rTZ';
-const STATI = ['Selezionata', 'Da verificare', 'Da chiamare', 'Da scrivere', 'Mail mandata', 'Da richiamare', 'Interessata', 'Appuntamento', 'Bozza mandata', 'Proposta', 'Cliente', 'Non contattare'];
+const STATI = ['Selezionata', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'Da scrivere', 'Mail mandata', 'Da richiamare', 'Interessata', 'Appuntamento', 'Bozza mandata', 'Proposta', 'Cliente', 'Non contattare'];
 const $ = (q, r) => (r || document).querySelector(q);
 const $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -932,7 +934,7 @@ function dettaglio(id) {
 window.__hq = S;
 /* ================= SELEZIONE ================= */
 function rSel() {
-  const F = ['Tutte', 'Selezionata', 'Da verificare', 'Da chiamare', 'Da scrivere', 'Mail mandata', 'Interessata', 'Cliente', 'Non contattare'];
+  const F = ['Tutte', 'Selezionata', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'Da scrivere', 'Mail mandata', 'Interessata', 'Cliente', 'Non contattare'];
   $('#sf').innerHTML = F.map((f) => { const n = f === 'Tutte' ? S.att.filter((a) => a.stato !== 'Non contattare').length : S.att.filter((a) => a.stato === f).length; return '<button class="chip' + (S.filt === f ? ' on' : '') + '" data-f="' + f + '">' + f + ' · ' + n + '</button>'; }).join('');
   const q = $('#sq').value.toLowerCase().trim();
   let L = S.att.filter((a) => (S.filt === 'Tutte' ? a.stato !== 'Non contattare' : a.stato === S.filt));
@@ -951,13 +953,24 @@ function apri(id) {
     '<div class="sec"><h4>Stato</h4><select class="in" id="dst">' + STATI.map((s) => '<option' + (s === a.stato ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div>' +
     '<div class="sec"><h4>Prima di contattare, controlla</h4>' + [['google', 'Ho controllato la scheda Google (nome, orari, recensioni)'], ['sito', 'Ho aperto il sito (o verificato che non c\'è)'], ['telefono', 'Il numero è quello giusto']].map(([k, t]) => '<label class="chk"><input type="checkbox" data-v="' + k + '"' + (v[k] ? ' checked' : '') + '> ' + t + '</label>').join('') + '<a class="btn sm" style="margin-top:6px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent(a.nome + ' ' + (a.comune || a.indirizzo || 'Bologna')) + '">Apri su Google Maps ↗</a></div>' +
     '<div class="sec"><h4>Contatti</h4><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><input class="in" id="dtel" placeholder="Telefono" value="' + esc(a.telefono || '') + '"><input class="in" id="dmail" placeholder="Mail pubblica" value="' + esc(a.email || '') + '"></div><input class="in" id="dfon" style="margin-top:8px" placeholder="Dove hai trovato la mail (es. sito dell\'attività)" value="' + esc(a.fonteContatto || '') + '"></div>' +
+    '<div class="sec"><h4>Bozza del sito</h4><div id="dbz"></div></div>' +
     '<div class="sec"><h4>Perché è interessante</h4><ul class="why">' + (a.perche || []).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul><p class="sm mu" style="margin:12px 0 0"><b style="color:var(--tx)">Problema tipico:</b> ' + esc(ric.problemaTipico || '') + '</p></div>' +
     '<div class="sec"><h4>Note</h4><textarea class="in" id="dnote" rows="4">' + esc(a.note || '') + '</textarea></div>' +
-    '<div class="sec"><h4>Prossimo passo</h4><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn pr" data-to="Da chiamare">☎ Da chiamare</button><button class="btn" data-to="Da scrivere">✉ Da scrivere</button><button class="btn" id="deco">€ Stima prezzi</button><button class="btn ko sm" data-to="Non contattare">Non contattare</button></div></div>' +
+    '<div class="sec"><h4>Prossimo passo</h4><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn wa" data-to="Pre-contatto">📎 Pre-contatto</button><button class="btn pr" data-to="Da chiamare">☎ Da chiamare</button><button class="btn" data-to="Da scrivere">✉ Da scrivere</button><button class="btn" id="deco">€ Stima prezzi</button><button class="btn ko sm" data-to="Non contattare">Non contattare</button></div></div>' +
     '<div class="row" style="margin-top:22px;justify-content:flex-end"><button class="btn pr" id="dsv">Salva</button></div>';
   d.classList.add('on');
   const raccogli = () => { a.stato = $('#dst').value; a.telefono = $('#dtel').value.trim(); a.email = $('#dmail').value.trim(); a.fonteContatto = $('#dfon').value.trim(); a.note = $('#dnote').value; a.verifiche = Object.assign({}, a.verifiche); $$('[data-v]', d).forEach((c) => (a.verifiche[c.dataset.v] = c.checked)); };
   $('#dx').onclick = () => d.classList.remove('on');
+  const bz = () => {
+    const b = bozzaDi(a);
+    $('#dbz').innerHTML = (b ? '<div class="bzc"><span class="bzi">' + (b.link ? '🔗' : '📄') + '</span><div style="min-width:0;flex:1"><b>' + esc(b.nome || b.link) + '</b><div class="mu sm">' + (b.link ? 'link' : (b.kb || '?') + ' KB' + (b.locale ? ' · solo su questo browser' : ' · nel tuo Google Drive')) + ' · ' + new Date(b.data).toLocaleDateString('it-IT') + '</div></div><button class="btn sm" id="bzo">Apri</button><button class="btn sm ko" id="bzx" title="Togli la bozza">✕</button></div>' : '<p class="sm mu" style="margin:0 0 10px">Allega la bozza che hai preparato per questa attività: la apri durante la chiamata e la alleghi alla mail.</p>') +
+      '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><label class="btn sm" style="cursor:pointer">📄 Carica file<input type="file" id="bzf" accept=".html,.htm,.pdf,.png,.jpg,.jpeg,.zip" hidden></label><input class="in" id="bzl" placeholder="oppure incolla un link" style="flex:1;min-width:180px;height:34px;font-size:14px"><button class="btn sm" id="bzls">Salva link</button></div><div class="sm mu" id="bzs" style="margin-top:6px"></div>';
+    const o = $('#bzo'); if (o) o.onclick = () => apriBozza(Object.assign({ id: a.id }, b));
+    const x = $('#bzx'); if (x) x.onclick = async () => { raccogli(); delete a.verifiche.bozza; await salva(a); bz(); toast('Bozza tolta'); };
+    $('#bzf').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; $('#bzs').innerHTML = '<span class="spin" style="display:inline-block;vertical-align:middle"></span> Carico «' + esc(f.name) + '»…'; try { const nb = await caricaBozza(a, f); raccogli(); a.verifiche.bozza = nb; if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Bozza allegata'); } catch (err) { $('#bzs').textContent = 'Non caricata: ' + err.message; } };
+    $('#bzls').onclick = async () => { const l = $('#bzl').value.trim(); if (!/^https?:\/\/\S+\.\S+/.test(l)) { $('#bzs').textContent = 'Incolla un link completo (https://…)'; return; } raccogli(); a.verifiche.bozza = { link: l, nome: l.replace(/^https?:\/\//, '').slice(0, 60), data: new Date().toISOString() }; if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Link della bozza salvato'); };
+  };
+  bz();
   $('#dsv').onclick = async () => { raccogli(); await salva(a); toast('Salvato'); d.classList.remove('on'); rif(); };
   $$('[data-to]', d).forEach((b) => (b.onclick = async () => {
     raccogli(); const to = b.dataset.to;
@@ -968,14 +981,39 @@ function apri(id) {
   }));
   $('#deco').onclick = () => { raccogli(); salva(a); d.classList.remove('on'); S.ecoId = a.id; vai('eco'); };
 }
+/* ---- bozza del sito allegata all'attività ---- */
+const bozzaDi = (a) => (a.verifiche && a.verifiche.bozza) || null;
+function leggiFile(f) { return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => ko(new Error('lettura file')); r.readAsDataURL(f); }); }
+async function caricaBozza(a, f) {
+  if (f.size > 15 * 1024 * 1024) throw new Error('File troppo grande (max 15 MB)');
+  const dati = await leggiFile(f);
+  if (!API) { try { localStorage.setItem('hq.bozza.' + a.id, JSON.stringify({ nome: f.name, tipo: f.type, dati })); } catch (e) { throw new Error('In modalità prova il file è troppo grande'); } return { locale: 1, nome: f.name, tipo: f.type, kb: Math.round(f.size / 1024), data: new Date().toISOString() }; }
+  const j = await api('bozza_carica', { id: a.id, attivita: a.nome, nome: f.name, tipo: f.type || 'text/html', dati });
+  if (!j.ok) throw new Error(j.errore || 'caricamento non riuscito');
+  return { fileId: j.fileId, url: j.url, nome: j.nome, tipo: f.type, kb: j.kb, data: new Date().toISOString() };
+}
+async function apriBozza(b) {
+  if (!b) return;
+  if (b.link) { window.open(b.link, '_blank', 'noopener'); return; }
+  const w = window.open('', '_blank'); if (w) w.document.write('<p style="font:16px sans-serif;padding:30px">Apro la bozza…</p>');
+  try {
+    let j;
+    if (b.locale) { const x = ls.get('hq.bozza.' + (b.id || ''), null) || {}; j = { ok: !!x.dati, ...x }; }
+    else j = await api('bozza_leggi', { fileId: b.fileId });
+    if (!j.ok) throw new Error(j.errore || 'non trovata');
+    const bin = atob(j.dati), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([u], { type: j.tipo || b.tipo || 'text/html' }));
+    if (w) w.location.href = url; else window.open(url, '_blank');
+  } catch (e) { if (w) w.close(); toast('Bozza non aperta: ' + e.message); }
+}
 function rif() { const p = location.hash.slice(1) || 'oggi'; vai(p); }
 
 /* ================= CONTATTI ================= */
 const GANCIO = { ristorazione: 'il menu digitale e le prenotazioni senza telefonate durante il servizio', ricettivo: 'più prenotazioni dirette, senza le commissioni dei portali', bellezza: 'le prenotazioni online e i richiami automatici dei clienti', officine: 'le prenotazioni dei tagliandi e i promemoria della revisione', librerie_negozi: 'la vetrina online e gli ordini con ritiro in negozio', professionisti: 'un\'area clienti per documenti e appuntamenti', sport: 'le prove gratuite prenotate online', gastronomia: 'gli ordini delle feste raccolti online con ritiro a orario', immobiliare: 'una valutazione online che porta richieste di vendita', autoscuole: 'iscrizioni online e promemoria agli allievi', artigiani: 'richieste di preventivo complete e un portfolio dei lavori', produzione: 'richieste di preventivo con il disegno allegato, anche in inglese', impianti_edilizia: 'richieste di sopralluogo complete e il portfolio dei lavori', ingrosso: 'un catalogo online per i rivenditori', logistica: 'richieste di quotazione complete', it_media: 'casi studio che chiudono contratti', servizi_imprese: 'richieste di sopralluogo dalle aziende della zona' };
 const gancio = (a) => GANCIO[a.ricetta] || 'una presenza online che vi porti clienti';
 function rCont() {
-  const call = S.att.filter((a) => a.stato === 'Da chiamare' || a.stato === 'Da richiamare').sort((a, b) => b.punteggio - a.punteggio);
-  const mail = S.att.filter((a) => a.stato === 'Da scrivere' || a.stato === 'Interessata').sort((a, b) => (a.stato === 'Interessata' ? -1 : 1) - (b.stato === 'Interessata' ? -1 : 1) || b.punteggio - a.punteggio);
+  const call = S.att.filter((a) => a.stato === 'Da chiamare' || a.stato === 'Da richiamare' || (a.stato === 'Pre-contatto' && a.telefono)).sort((a, b) => b.punteggio - a.punteggio);
+  const mail = S.att.filter((a) => a.stato === 'Da scrivere' || a.stato === 'Interessata' || (a.stato === 'Pre-contatto' && a.email && !a.telefono)).sort((a, b) => (a.stato === 'Interessata' ? -1 : 1) - (b.stato === 'Interessata' ? -1 : 1) || b.punteggio - a.punteggio);
   $('#tc1').textContent = S.oggi.chiamate + '/' + S.limiti.chiamate; $('#tc2').textContent = S.oggi.mailFreddo + '/' + S.limiti.mail;
   $$('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === S.tab));
   const L = S.tab === 'call' ? call : mail;
@@ -1029,6 +1067,7 @@ function mailView(a) {
     '<div class="sec" style="margin-top:12px"><label class="sm mu">Oggetto</label><input class="in" id="mo" value="' + esc(t.ogg) + '" style="margin-top:6px"></div>' +
     '<div class="sec" style="margin-top:12px"><label class="sm mu">Testo</label><textarea class="in" id="mt" rows="12" style="margin-top:6px">' + esc(t.corpo) + '</textarea>' +
     (caldo ? '' : '<div class="foot">In fondo viene aggiunto da solo:\n— Radu · Splash · assistenzasplash@gmail.com\nTi scriviamo perché abbiamo trovato questo indirizzo pubblicato come contatto della tua attività' + (a.fonteContatto ? ' (' + esc(a.fonteContatto) + ')' : '') + '. È l\'unica mail che ti mandiamo: se non ti interessa rispondi «no»… Informativa privacy: splashagency.github.io/privacy</div>') + '</div>' +
+    (bozzaDi(a) ? '<label class="chk" style="margin-top:12px"><input type="checkbox" id="mbz"' + (caldo ? ' checked' : '') + '> ' + (bozzaDi(a).link ? '🔗 Metti nel testo il link della bozza' : '📎 Allega la bozza «' + esc(bozzaDi(a).nome) + '»') + (caldo ? '' : ' <span class="mu sm">(nelle mail a freddo gli allegati finiscono più spesso nello spam)</span>') + '</label>' : '') +
     '<div class="row" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="btn ko sm" id="mno">Ha detto no: non contattare</button><button class="btn pr" id="ms"' + (pieno ? ' disabled' : '') + '>Approva e invia →</button></div></div>';
 }
 function mailBind(a) {
@@ -1036,7 +1075,12 @@ function mailBind(a) {
   $('#ms').onclick = async () => {
     const b = $('#ms'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Invio…';
     try {
-      const j = await api('mail', { id: a.id, a: $('#ma').value.trim(), oggetto: $('#mo').value.trim(), testo: $('#mt').value });
+      const b0 = bozzaDi(a), usa = b0 && $('#mbz') && $('#mbz').checked;
+      if (usa && b0.locale) { toast('La bozza è salvata solo su questo browser: collega il motore Google per allegarla'); b.disabled = false; b.textContent = 'Approva e invia →'; return; }
+      let testo = $('#mt').value;
+      if (usa && b0.link) testo = /\[Qui la bozza[^\]]*\]/.test(testo) ? testo.replace(/\[Qui la bozza[^\]]*\]/, 'Ecco la bozza: ' + b0.link) : testo.replace(/\n\nUn saluto,/, '\n\nEcco la bozza: ' + b0.link + '\n\nUn saluto,');
+      else if (usa) testo = testo.replace(/\[Qui la bozza[^\]]*\]/, 'Vi allego la bozza che abbiamo preparato.');
+      const j = await api('mail', { id: a.id, a: $('#ma').value.trim(), oggetto: $('#mo').value.trim(), testo, bozzaId: usa && !b0.link ? b0.fileId : '' });
       if (!j.ok) { toast(j.errore); b.disabled = false; b.textContent = 'Approva e invia →'; return; }
       await carica(); toast('Mail inviata dal tuo Gmail'); rCont();
     } catch (e) { toast('Errore: ' + e.message); b.disabled = false; b.textContent = 'Approva e invia →'; }
@@ -1045,13 +1089,13 @@ function mailBind(a) {
 
 /* ================= PIPELINE ================= */
 const FASI = [
-  { id: 'nuove', n: 'Da contattare', c: '#9BA0AA', st: ['Selezionata', 'Da verificare', 'Da chiamare', 'Da scrivere'] },
+  { id: 'nuove', n: 'Da contattare', c: '#9BA0AA', st: ['Selezionata', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'Da scrivere'] },
   { id: 'contatto', n: 'In contatto', c: '#4A86FF', st: ['Mail mandata', 'Da richiamare'] },
   { id: 'caldi', n: 'Interessati', c: '#FFB547', st: ['Interessata', 'Appuntamento', 'Bozza mandata'] },
   { id: 'tratt', n: 'Trattativa', c: '#B07CFF', st: ['Proposta'] },
   { id: 'clienti', n: 'Clienti', c: '#2BD47D', st: ['Cliente'] }
 ];
-const AZIONE = { 'Selezionata': 'Controlla i dati e scegli il canale', 'Da verificare': 'Verifica il numero', 'Da chiamare': 'Chiama', 'Da scrivere': 'Scrivi la mail', 'Mail mandata': 'Aspetta la risposta', 'Da richiamare': 'Richiama', 'Interessata': 'Manda la bozza', 'Appuntamento': 'Prepara l\'incontro', 'Bozza mandata': 'Chiedi un riscontro', 'Proposta': 'Chiudi la trattativa', 'Cliente': 'Inizia il lavoro' };
+const AZIONE = { 'Selezionata': 'Controlla i dati e scegli il canale', 'Da verificare': 'Verifica il numero', 'Pre-contatto': 'Bozza pronta: chiama o scrivi', 'Da chiamare': 'Chiama', 'Da scrivere': 'Scrivi la mail', 'Mail mandata': 'Aspetta la risposta', 'Da richiamare': 'Richiama', 'Interessata': 'Manda la bozza', 'Appuntamento': 'Prepara l\'incontro', 'Bozza mandata': 'Chiedi un riscontro', 'Proposta': 'Chiudi la trattativa', 'Cliente': 'Inizia il lavoro' };
 S.pq = ''; S.pv = ls.get('hq.pipe.vuote', false);
 const valore = (a) => (a.offerta && a.offerta.avvio) || 0;
 function quando(a) {
@@ -1080,12 +1124,12 @@ function rPipe() {
       (c.A.length ? c.A.map((a) => '<div class="kc" draggable="true" data-k="' + esc(a.id) + '"><div class="kt"><span class="t">' + esc(a.nome) + '</span><span class="kp ' + cls(a.punteggio) + '">' + a.punteggio + '</span></div><div class="km">' + esc(a.categoria) + (a.comune ? ' · ' + esc(a.comune) : '') + '</div>' +
         '<div class="kn">→ ' + esc(AZIONE[a.stato] || '') + ' ' + quando(a) + '</div>' +
         '<div class="kf"><span class="kl">' + (valore(a) ? '<b>' + eur(valore(a)) + '</b>' : '<span class="mu">— €</span>') + '</span><span class="mu">' + ultimo(a) + '</span>' +
-        '<span class="ka">' + (a.telefono ? '<a href="tel:' + esc(a.telefono.replace(/\s/g, '')) + '" title="Chiama" data-stop>☎</a>' : '') + (AVANTI[a.stato] ? '<button title="Avanti: ' + AVANTI[a.stato] + '" data-av="' + esc(a.id) + '">›</button>' : '') + '</span></div></div>').join('') : '<div class="kz">Trascina qui</div>') + '</div>').join('') + '</div></div>';
+        '<span class="ka">' + (bozzaDi(a) ? '<button title="Apri la bozza" data-bz="' + esc(a.id) + '">📎</button>' : '') + (a.telefono ? '<a href="tel:' + esc(a.telefono.replace(/\s/g, '')) + '" title="Chiama" data-stop>☎</a>' : '') + (AVANTI[a.stato] ? '<button title="Avanti: ' + AVANTI[a.stato] + '" data-av="' + esc(a.id) + '">›</button>' : '') + '</span></div></div>').join('') : '<div class="kz">Trascina qui</div>') + '</div>').join('') + '</div></div>';
   }).join('');
   $('#pnc').textContent = nc ? nc + ' non da contattare' : '';
   $('#pvu').classList.toggle('on', S.pv); $('#kb').classList.toggle('tutte', S.pv);
 }
-const AVANTI = { 'Selezionata': 'Da chiamare', 'Da verificare': 'Selezionata', 'Da chiamare': 'Interessata', 'Da scrivere': 'Mail mandata', 'Mail mandata': 'Interessata', 'Da richiamare': 'Interessata', 'Interessata': 'Bozza mandata', 'Appuntamento': 'Proposta', 'Bozza mandata': 'Proposta', 'Proposta': 'Cliente' };
+const AVANTI = { 'Selezionata': 'Pre-contatto', 'Pre-contatto': 'Da chiamare', 'Da verificare': 'Selezionata', 'Da chiamare': 'Interessata', 'Da scrivere': 'Mail mandata', 'Mail mandata': 'Interessata', 'Da richiamare': 'Interessata', 'Interessata': 'Bozza mandata', 'Appuntamento': 'Proposta', 'Bozza mandata': 'Proposta', 'Proposta': 'Cliente' };
 $('#pq').addEventListener('input', () => { S.pq = $('#pq').value; rPipe(); });
 $('#pvu').addEventListener('click', () => { S.pv = !S.pv; ls.set('hq.pipe.vuote', S.pv); rPipe(); });
 async function sposta(a, st) { if (!a || a.stato === st) return; const da = a.stato; a.stato = st; rPipe(); conta(); await salva(a); toast(a.nome + ': ' + da + ' → ' + st); }
@@ -1095,6 +1139,7 @@ $('#kb').addEventListener('dragover', (e) => { const c = e.target.closest('.col'
 $('#kb').addEventListener('drop', (e) => { const c = e.target.closest('.col'); if (!c) return; e.preventDefault(); sposta(S.att.find((x) => x.id === e.dataTransfer.getData('text/plain')), c.dataset.col); });
 $('#kb').addEventListener('click', (e) => {
   if (e.target.closest('[data-stop]')) return;
+  const bzb = e.target.closest('[data-bz]'); if (bzb) { e.stopPropagation(); const a = S.att.find((x) => x.id === bzb.dataset.bz); apriBozza(Object.assign({ id: a.id }, bozzaDi(a))); return; }
   const av = e.target.closest('[data-av]'); if (av) { e.stopPropagation(); const a = S.att.find((x) => x.id === av.dataset.av); if (AVANTI[a.stato]) sposta(a, AVANTI[a.stato]); return; }
   const k = e.target.closest('[data-k]'); if (k) apri(k.dataset.k);
 });
