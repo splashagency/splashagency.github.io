@@ -77,7 +77,12 @@ main{overflow:auto;position:relative}
 #map{position:absolute;inset:0}
 .glass{background:rgba(14,15,18,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 #mpanel{position:absolute;left:18px;top:18px;bottom:18px;width:380px;display:flex;flex-direction:column;overflow:hidden;z-index:3}
-#mpanel .top{padding:18px 18px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+#mpanel .top{padding:18px 18px 12px;border-bottom:1px solid rgba(255,255,255,.06);max-height:64%;overflow:auto}
+#mpanel .chip{height:30px;padding:0 11px;font-size:12.5px}
+#mpanel .chip b{opacity:.6;font-weight:700;margin-left:5px}
+.chip.f.on{background:#2BD47D;border-color:#2BD47D;color:#04150C}
+.chip.s.on{background:#F3F4F6;border-color:#F3F4F6;color:#0A0A0A}
+.conf{height:6px;border-radius:6px;background:var(--p3);overflow:hidden;margin-top:6px;max-width:160px}.conf i{display:block;height:100%}
 #mpanel h3{margin:0 0 12px;font-size:22px;letter-spacing:-.02em}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--mu);font-size:13px;font-weight:600}
@@ -205,12 +210,15 @@ main{overflow:auto;position:relative}
       <div id="mpanel" class="glass">
         <div class="top">
           <h3>Esplora la zona</h3>
-          <div class="row" style="gap:8px"><input id="q" class="in" placeholder="Comune o indirizzo, es. Castel Maggiore" aria-label="Zona"><button class="btn pr" id="go" aria-label="Cerca">Cerca</button></div>
-          <div class="rng"><span class="sm mu">Raggio</span><input type="range" id="rad" min="300" max="5000" step="100" value="1500" aria-label="Raggio"><b class="sm" id="radv">1,5 km</b></div>
+          <div class="row" style="gap:8px"><input id="q" class="in" placeholder="Comune, frazione o via, es. Pieve di Cento" aria-label="Zona"><button class="btn pr" id="go" aria-label="Cerca">Cerca</button></div>
+          <div class="rng"><span class="sm mu">Raggio</span><input type="range" id="rad" min="300" max="6000" step="100" value="1500" aria-label="Raggio"><b class="sm" id="radv">1,5 km</b></div>
           <div class="chips" id="cats"></div>
-          <div class="row" style="justify-content:space-between;margin-top:12px"><label class="sm mu row" style="gap:6px"><input type="checkbox" id="showx" style="accent-color:var(--a)"> mostra esclusi</label><span class="sm mu" id="rcount"></span></div>
+          <div class="chips" id="flt" style="margin-top:8px"></div>
+          <div class="row" style="gap:8px;margin-top:10px"><input id="fq" class="in" style="height:38px;font-size:14px" placeholder="Filtra: nome, tipo o via" aria-label="Filtra i risultati"><select id="ord" class="in" style="height:38px;width:132px;font-size:14px" aria-label="Ordina"><option value="p">Punteggio</option><option value="d">Distanza</option><option value="n">Nome</option></select></div>
+          <details id="subw" class="hide" style="margin-top:10px"><summary class="sm mu" style="cursor:pointer">Tipo di attività <span id="subn"></span></summary><div class="chips" id="subs" style="margin-top:8px;max-height:120px;overflow:auto"></div></details>
+          <div class="row" style="justify-content:space-between;margin-top:10px"><label class="sm mu row" style="gap:6px"><input type="checkbox" id="showx" style="accent-color:var(--a)"> mostra escluse</label><span class="sm mu" id="rcount"></span></div>
         </div>
-        <div id="res"><div class="empty" style="margin:8px">Scrivi una zona, scegli le categorie e premi <b>Cerca</b>.<br>Oppure fai clic sulla mappa per centrare la ricerca lì.</div></div>
+        <div id="res"><div class="empty" style="margin:8px">Scrivi un comune o una via e premi <b>Cerca</b>.<br>Oppure fai clic sulla mappa per centrare la ricerca lì.<br><br><span class="sm">Fonti: Overture Maps (Meta, Microsoft, Amazon e altri) + OpenStreetMap.</span></div></div>
       </div>
       <div id="mdet" class="glass hide"></div>
       <div class="mctl"><button class="btn sm glass" id="tilt">3D</button><button class="btn sm glass" id="spin">Gira</button></div>
@@ -276,7 +284,7 @@ const STATI = ['Selezionata', 'Da verificare', 'Da chiamare', 'Da scrivere', 'Ma
 const $ = (q, r) => (r || document).querySelector(q);
 const $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { codice: '', att: [], reg: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'neg', 'stud', 'off', 'az']), center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
+const S = { codice: '', att: [], reg: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -384,36 +392,275 @@ function rOggi() {
 document.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) apri(o.dataset.open); });
 const cls = (p) => (p >= 70 ? 'g' : p >= 52 ? 'b' : 'n');
 
-/* ================= ESPLORA: MAPPA 3D ================= */
+/* ================= ESPLORA: RICERCA ATTIVITÀ ================= */
+/* Fonte principale: Overture Maps Places (Meta, Microsoft, Amazon, BrightQuery…), gratis.
+   Fonte aggiuntiva: OpenStreetMap (Overpass). Le due vengono unite e i doppioni tolti. */
+const OVERTURE = ['2026-11-18.0'];
 const CATS = {
-  rist: { n: 'Ristoranti', q: ['nwr["amenity"="restaurant"]'] },
-  neg: { n: 'Negozi', q: ['nwr["shop"]["shop"!~"supermarket|convenience|tobacco|newsagent|kiosk|vending|lottery|mall|department_store|chemist|e-cigarette|ticket"]'] },
-  stud: { n: 'Studi e uffici', q: ['nwr["office"~"lawyer|accountant|architect|engineer|tax_advisor|notary|insurance|estate_agent|consulting|financial|surveyor|it|company"]', 'nwr["amenity"~"dentist|doctors|clinic|veterinary"]', 'nwr["healthcare"~"dentist|physiotherapist|doctor|clinic|psychotherapist"]'] },
-  off: { n: 'Officine', q: ['nwr["shop"~"car_repair|tyres|motorcycle_repair"]', 'nwr["craft"="car_repair"]'] },
-  az: { n: 'Aziende e produzione', q: ['nwr["craft"]["craft"!~"car_repair"]', 'nwr["man_made"="works"]["name"]', 'nwr["building"="industrial"]["name"]', 'nwr["industrial"]["name"]'] },
-  bel: { n: 'Bellezza', q: ['nwr["shop"~"hairdresser|beauty|cosmetics|massage|tattoo"]'] },
-  ric: { n: 'Ricettivo', q: ['nwr["tourism"~"hotel|guest_house|apartment|hostel|motel|chalet"]'] },
-  spo: { n: 'Sport', q: ['nwr["leisure"~"fitness_centre|sports_centre|dance"]', 'nwr["amenity"="driving_school"]'] }
+  rist: 'Ristoranti', alim: 'Alimentari', neg: 'Negozi', bel: 'Bellezza e benessere', sal: 'Salute',
+  stud: 'Studi e servizi', off: 'Auto e moto', art: 'Artigiani e aziende', ric: 'Ricettivo', spo: 'Sport e scuole', alt: 'Altro'
 };
-const IT = { restaurant: 'Ristorante', pizza: 'Pizzeria', cafe: 'Caffè', bar: 'Bar', pub: 'Bar', ice_cream: 'Gelateria', fast_food: 'Fast food', hairdresser: 'Parrucchiere', beauty: 'Centro estetico', cosmetics: 'Profumeria', massage: 'Massaggi', tattoo: 'Tatuaggi', clothes: 'Abbigliamento', shoes: 'Calzature', bakery: 'Forno', butcher: 'Macelleria', pastry: 'Pasticceria', greengrocer: 'Frutta e verdura', deli: 'Gastronomia', florist: 'Fiorista', optician: 'Ottica', jewelry: 'Gioielleria', hardware: 'Ferramenta', doityourself: 'Ferramenta', furniture: 'Arredamento', books: 'Libreria', pet: 'Animali', bicycle: 'Biciclette', car_repair: 'Officina', tyres: 'Gommista', motorcycle_repair: 'Officina moto', car: 'Concessionaria', supermarket: 'Supermercato', convenience: 'Alimentari', tobacco: 'Tabacchi', dentist: 'Studio dentistico', doctors: 'Studio medico', clinic: 'Ambulatorio', veterinary: 'Veterinario', physiotherapist: 'Fisioterapia', psychotherapist: 'Psicoterapeuta', lawyer: 'Studio legale', accountant: 'Commercialista', tax_advisor: 'Consulente fiscale', architect: 'Studio di architettura', engineer: 'Studio tecnico', notary: 'Notaio', estate_agent: 'Agenzia immobiliare', insurance: 'Assicurazioni', consulting: 'Consulenza', financial: 'Consulenza finanziaria', surveyor: 'Geometra', it: 'Informatica', company: 'Azienda', carpenter: 'Falegnameria', electrician: 'Elettricista', plumber: 'Idraulico', metal_construction: 'Carpenteria metallica', builder: 'Impresa edile', painter: 'Imbianchino', upholsterer: 'Tappezziere', printer: 'Tipografia', glaziery: 'Vetreria', hotel: 'Hotel', guest_house: 'B&B', apartment: 'Casa vacanze', hostel: 'Ostello', motel: 'Motel', fitness_centre: 'Palestra', sports_centre: 'Centro sportivo', dance: 'Scuola di danza', driving_school: 'Autoscuola', works: 'Stabilimento', industrial: 'Azienda', wine: 'Enoteca', gift: 'Regali', toys: 'Giocattoli', stationery: 'Cartoleria', mobile_phone: 'Telefonia', electronics: 'Elettronica', interior_decoration: 'Arredamento', kitchen: 'Cucine', bathroom_furnishing: 'Arredo bagno', tailor: 'Sartoria', dry_cleaning: 'Lavanderia', laundry: 'Lavanderia', funeral_directors: 'Onoranze funebri', travel_agency: 'Agenzia viaggi' };
-const RIC = (tags, cat) => {
-  const v = tags.amenity || tags.shop || tags.office || tags.craft || tags.healthcare || tags.tourism || tags.leisure || tags.industrial || '';
-  if (cat === 'ric') return 'ricettivo';
-  if (cat === 'rist') return 'ristorazione';
-  if (cat === 'bel') return 'bellezza';
-  if (cat === 'off') return 'officine';
-  if (cat === 'spo') return v === 'driving_school' ? 'autoscuole' : 'sport';
-  if (cat === 'stud') return v === 'estate_agent' ? 'immobiliare' : 'professionisti';
-  if (cat === 'az') return /metal|works|industrial/.test(v + (tags.man_made || '') + (tags.building || '')) ? 'produzione' : /builder|electrician|plumber|painter|glaziery|carpenter/.test(v) ? 'impianti_edilizia' : 'artigiani';
-  if (/bakery|butcher|pastry|greengrocer|deli|wine|cheese|seafood/.test(v)) return 'gastronomia';
-  return 'librerie_negozi';
+/* Nomi italiani delle categorie Overture (la più specifica vince) */
+const NOMI = {
+  attorney_or_law_firm: 'Studio legale', criminal_defense_law: 'Avvocato penalista', divorce_and_family_law: 'Avvocato di famiglia', notary_public: 'Notaio', legal_service: 'Servizi legali', private_investigation: 'Agenzia investigativa',
+  accountant: 'Commercialista', tax_service: 'Consulente fiscale', bookkeeper: 'Contabilità', insurance_agency: 'Agenzia assicurativa', financial_advising: 'Consulente finanziario', financial_service: 'Servizi finanziari', trusts: 'Consulenza patrimoniale',
+  business_consulting: 'Consulenza aziendale', professional_service: 'Servizi professionali', advertising_agency: 'Agenzia pubblicitaria', marketing_agency: 'Agenzia marketing', internet_marketing_service: 'Marketing online', employment_agency: 'Agenzia per il lavoro', translation_service: 'Traduzioni', e_commerce_service: 'E-commerce', cleaning_service: 'Impresa di pulizie',
+  corporate_or_business_office: 'Azienda / ufficio', information_technology_company: 'Azienda informatica', telecommunications_company: 'Telecomunicazioni', plastics_company: 'Azienda materie plastiche', industrial_company: 'Azienda industriale', clothing_company: 'Azienda abbigliamento',
+  real_estate_agent: 'Agenzia immobiliare', real_estate_service: 'Servizi immobiliari', property_management: 'Amministratore di condominio', land_surveying: 'Geometra', commercial_real_estate: 'Immobili commerciali',
+  architect: 'Architetto', architectural_designer: 'Studio di progettazione', interior_design: 'Interior design', web_designer: 'Web designer', graphic_designer: 'Grafico', design_service: 'Studio di design',
+  engineering_service: 'Studio di ingegneria', civil_engineer: 'Ingegnere civile', building_or_construction_service: 'Edilizia', contractor: 'Impresa edile', building_contractor: 'Impresa edile',
+  electrician: 'Elettricista', plumbing: 'Idraulico', hvac_service: 'Climatizzazione e caldaie', painting: 'Imbianchino', windows_installation: 'Serramenti', key_and_locksmith: 'Fabbro / chiavi', pest_control_service: 'Disinfestazioni', home_service: 'Servizi per la casa', tailor: 'Sartoria', sewing_and_alterations: 'Sartoria',
+  manufacturer: 'Produzione', industrial_equipment_manufacturer: 'Produzione macchinari', machinery_and_tool_manufacturer: 'Produzione macchinari', metal_fabricator: 'Carpenteria metallica', machine_shop: 'Officina meccanica', automation_service: 'Automazione industriale', laboratory: 'Laboratorio',
+  wholesaler: 'Ingrosso', fabric_wholesaler: 'Ingrosso tessuti', supplier_or_distributor: 'Fornitore / distributore', window_supplier: 'Fornitore serramenti', beauty_product_supplier: 'Fornitore prodotti beauty', business_office_supplies_and_stationery: 'Forniture per ufficio',
+  b2b_service: 'Servizi alle imprese', b2b_domestic_trade_service: 'Commercio', b2b_business_management_service: 'Servizi alle imprese', b2b_marketing_consultant: 'Consulente marketing', b2b_human_resource_service: 'Risorse umane', b2b_dental_lab: 'Laboratorio odontotecnico',
+  freight_and_cargo_service: 'Trasporti merci', freight_forwarding_agency: 'Spedizioniere', motor_freight_trucking: 'Autotrasporti', warehouse: 'Magazzino', courier_and_delivery_service: 'Corriere', shipping_center: 'Centro spedizioni', storage_facility: 'Depositi',
+  printing_service: 'Tipografia', it_service_and_computer_repair: 'Assistenza informatica', it_consultant: 'Consulente informatico', software_development: 'Software house', computer_hardware_company: 'Informatica', mobile_phone_repair: 'Riparazione telefoni', internet_service_provider: 'Internet provider',
+  media_service: 'Comunicazione', publisher: 'Casa editrice', video_film_production: 'Produzione video', photography_service: 'Fotografo', event_photography_service: 'Fotografo eventi', music_production: 'Produzione musicale', recording_and_rehearsal_studio: 'Sala prove', art_restoration_service: 'Restauro',
+  party_and_event_planning: 'Organizzazione eventi', wedding_planning: 'Wedding planner', event_or_party_service: 'Eventi', laundry_service: 'Lavanderia', laundromat: 'Lavanderia self-service', dry_cleaning: 'Tintoria', funeral_service: 'Onoranze funebri', agricultural_service: 'Agricoltura', farm: 'Azienda agricola', environmental_or_ecological_service: 'Servizi ambientali',
+  italian_restaurant: 'Ristorante', pizza_restaurant: 'Pizzeria', restaurant: 'Ristorante', seafood_restaurant: 'Ristorante di pesce', japanese_restaurant: 'Ristorante giapponese', sushi_restaurant: 'Sushi', chinese_restaurant: 'Ristorante cinese', asian_restaurant: 'Ristorante asiatico', burger_restaurant: 'Hamburgeria', doner_kebab_restaurant: 'Kebab', bistro: 'Bistrot', diner: 'Tavola calda', casual_eatery: 'Trattoria / tavola calda', sandwich_shop: 'Paninoteca',
+  bakery: 'Forno / panificio', delicatessen: 'Gastronomia', grocery_store: 'Alimentari', produce_store: 'Frutta e verdura', butcher_shop: 'Macelleria', fishmonger: 'Pescheria', liquor_store: 'Enoteca', pasta_store: 'Pasta fresca', specialty_foods_store: 'Prodotti tipici', health_food_store: 'Prodotti naturali', herb_and_spice_store: 'Erboristeria', food_and_beverage_store: 'Alimentari', brewery: 'Birrificio', distillery: 'Distilleria',
+  clothing_store: 'Abbigliamento', womens_clothing_store: 'Abbigliamento donna', mens_clothing_store: 'Abbigliamento uomo', childrens_clothing_store: 'Abbigliamento bambini', lingerie_store: 'Intimo', bridal_shop: 'Abiti da sposa', fashion_boutique: 'Boutique', shoe_store: 'Calzature', jewelry_store: 'Gioielleria', watch_store: 'Orologeria', eyewear_store: 'Ottica', fashion_accessories_store: 'Accessori moda', leather_goods_store: 'Pelletteria', luggage_store: 'Valigeria', fashion_and_apparel_store: 'Moda',
+  furniture_store: 'Arredamento', home_goods_store: 'Articoli per la casa', hardware_store: 'Ferramenta', building_supply_store: 'Materiali edili', home_improvement_store: 'Bricolage', lighting_store: 'Illuminazione', appliance_store: 'Elettrodomestici', mattress_store: 'Materassi', kitchen_supply_store: 'Cucine', nursery_and_gardening_store: 'Vivaio / giardinaggio', hardware_home_and_garden_store: 'Casa e giardino',
+  flowers_and_gifts_store: 'Fiori e regali', florist: 'Fiorista', gift_shop: 'Regali', bookstore: 'Libreria', comic_books_store: 'Fumetti', electronics_store: 'Elettronica', mobile_phone_store: 'Telefonia', computer_store: 'Informatica', camera_and_photography_store: 'Fotografia', antique_store: 'Antiquariato', second_hand_clothing_store: 'Usato', pet_store: 'Animali', bike_store: 'Biciclette', sporting_goods_store: 'Articoli sportivi', toy_store: 'Giocattoli', office_supply_store: 'Cartoleria', fabric_store: 'Tessuti', arts_crafts_and_hobby_store: 'Hobby e belle arti', musical_instrument_store: 'Strumenti musicali', smoke_and_vape_store: 'Sigarette elettroniche', pharmacy: 'Farmacia', beauty_supply_store: 'Prodotti di bellezza', cosmetics_and_fragrance_store: 'Profumeria', auto_parts_store: 'Ricambi auto', specialty_store: 'Negozio', shopping: 'Negozio',
+  hair_salon: 'Parrucchiere', beauty_salon: 'Centro estetico', barber: 'Barbiere', nail_salon: 'Unghie', tattoo_and_piercing: 'Tatuaggi', spa: 'Spa', massage_therapy: 'Massaggi', nutrition_service: 'Nutrizionista', wellness_service: 'Benessere', personal_or_beauty_service: 'Bellezza', life_coach: 'Coach', shoe_repair: 'Calzolaio', pet_groomer: 'Toelettatura',
+  dental_clinic: 'Studio dentistico', general_dentistry: 'Dentista', psychology: 'Psicologo', psychotherapy: 'Psicoterapeuta', psychiatry: 'Psichiatra', counseling: 'Counseling', doctors_office: 'Studio medico', family_practice: 'Medico di base', physical_therapy: 'Fisioterapia', osteopathic_medicine: 'Osteopata', obstetrics_and_gynecology: 'Ginecologo', dermatology: 'Dermatologo', ophthalmology: 'Oculista', pediatric_clinic: 'Pediatra', naturopathic_medicine: 'Naturopata', acupuncture: 'Agopuntura', podiatry: 'Podologo', orthopedics: 'Ortopedico', cardiology: 'Cardiologo', urology: 'Urologo', neurology: 'Neurologo', gastroenterology: 'Gastroenterologo', otolaryngology: 'Otorino', home_health_care: 'Assistenza domiciliare', veterinarian: 'Veterinario', health_care: 'Salute', outpatient_care_facility: 'Ambulatorio',
+  automotive_repair: 'Officina auto', auto_body_shop: 'Carrozzeria', tire_dealer_and_repair: 'Gommista', tire_shop: 'Gommista', car_wash: 'Autolavaggio', motorcycle_repair: 'Officina moto', auto_dealer: 'Concessionaria', motorcycle_dealer: 'Concessionaria moto', car_rental_service: 'Noleggio auto', automotive_service: 'Servizi auto',
+  bed_and_breakfast: 'B&B', holiday_rental_home: 'Casa vacanze', hotel: 'Hotel', service_apartment: 'Appartamenti', lodging: 'Alloggio', private_lodging: 'Affittacamere',
+  gym: 'Palestra', yoga_studio: 'Yoga', pilates_studio: 'Pilates', dance_studio: 'Scuola di danza', fitness_trainer: 'Personal trainer', martial_arts_club: 'Arti marziali', sport_or_fitness_facility: 'Centro sportivo', sport_or_recreation_club: 'Circolo sportivo', driving_school: 'Autoscuola', language_school: 'Scuola di lingue', music_school: 'Scuola di musica', vocational_and_technical_school: 'Formazione professionale', specialty_school: 'Scuola privata', tutoring_service: 'Ripetizioni', educational_service: 'Formazione',
+  artist_studio: 'Studio d\'artista', art_gallery: 'Galleria d\'arte', music_venue: 'Locale musicale', theatre_venue: 'Teatro', travel_agent: 'Agenzia viaggi', tour_operator: 'Tour operator', travel_service: 'Agenzia viaggi'
 };
+/* Escluse: non sono clienti Splash (enti, catene, bar, scuole pubbliche…) */
+const ESCLUDI = [
+  [/^community_and_government|^cultural_and_historic|political|religious|place_of_worship/, 'ente pubblico, associazione o luogo di culto'],
+  [/^education>(library|educational_facility|research_institute|place_of_learning>(school|college_university|preschool))/, 'scuola pubblica, università o biblioteca'],
+  [/^travel_and_transportation>(parking|fueling_station|ground_transport|air_transport|rail)|^travel_and_transportation$|luggage_storage/, 'trasporti, parcheggi o distributori'],
+  [/^sports_and_recreation>(park|sport_league|sport_team)|stadium_arena|movie_theater|museum|social_club|nightlife_venue/, 'parco, squadra, museo o locale notturno'],
+  [/hospital|public_health_clinic|senior_living|assisted_living|retirement_home|housing_or_property_service>apartment/, 'ospedale o struttura pubblica'],
+  [/bank_or_credit_union|money_transfer|post_office|package_locker|public_utility|telecommunications_company/, 'banca, posta o grande gruppo'],
+  [/supermarket|convenience_store|shopping_mall|warehouse_club|department_store|tobacco_shop|newspaper_and_magazines/, 'supermercato, tabacchi o edicola'],
+  [/alcoholic_beverage_venue>(bar|lounge)|alcoholic_beverage_venue$|non_alcoholic_beverage_venue|casual_eatery>(cafe|dessert_shop)|ice_cream|gelato|fast_food/, 'bar, caffè, gelateria o fast food']
+];
+function catOv(p) {
+  if (/^lodging/.test(p)) return 'ric';
+  if (/casual_eatery>(bakery|delicatessen)|^shopping>food_and_beverage_store|brewery|distillery/.test(p)) return 'alim';
+  if (/^food_and_drink/.test(p)) return 'rist';
+  if (/^lifestyle_services>(personal_or_beauty_service|wellness_service)|personal_care_and_beauty_store/.test(p) && !/shoe_repair|life_coach/.test(p)) return 'bel';
+  if (/^health_care|veterinary|pharmacy|b2b_dental_lab/.test(p)) return 'sal';
+  if (/vehicle_service|vehicle_dealer|vehicle_parts|vehicle_rental/.test(p)) return 'off';
+  if (/home_service|building_or_construction_service>(contractor|building_contractor)|building_or_construction_service$|b2b_service|manufacturer|printing_service|shipping_or_delivery_service|storage_facility|agricultural_service|machine_shop|laboratory|environmental|plastics_company|industrial_company|clothing_company|cleaning_service/.test(p)) return 'art';
+  if (/^services_and_business|travel_service/.test(p)) return 'stud';
+  if (/^sports_and_recreation|^education|arts_and_crafts_space|performing_arts_venue/.test(p)) return 'spo';
+  if (/^shopping|^lifestyle_services/.test(p)) return 'neg';
+  return 'alt';
+}
+function ricOv(c, p) {
+  return ({ ric: 'ricettivo', rist: 'ristorazione', alim: 'gastronomia', bel: 'bellezza', sal: 'professionisti', off: 'officine', neg: 'librerie_negozi', alt: 'librerie_negozi' })[c] ||
+    (c === 'spo' ? (/driving_school/.test(p) ? 'autoscuole' : 'sport') :
+    c === 'stud' ? (/real_estate/.test(p) ? 'immobiliare' : /media_service|marketing|advertising|web_designer|graphic_designer|information_technology|software|it_service|it_consultant|computer|e_commerce/.test(p) ? 'it_media' : 'professionisti') :
+    /manufacturer|industrial|machine|plastics|metal|automation|laboratory|clothing_company/.test(p) ? 'produzione' :
+    /wholesaler|supplier_or_distributor|domestic_trade/.test(p) ? 'ingrosso' :
+    /shipping|freight|storage|trucking|courier|warehouse/.test(p) ? 'logistica' :
+    /home_service|building|contractor|electrician|plumbing|hvac|painting|windows|locksmith/.test(p) ? 'impianti_edilizia' :
+    /b2b_service|cleaning|environmental/.test(p) ? 'servizi_imprese' : 'artigiani');
+}
+function nomeCat(h, basic) {
+  for (let i = h.length - 1; i >= 0; i--) if (NOMI[h[i]]) return NOMI[h[i]];
+  if (NOMI[basic]) return NOMI[basic];
+  const x = (h[h.length - 1] || basic || 'attività').replace(/_/g, ' ');
+  return x.charAt(0).toUpperCase() + x.slice(1);
+}
+const J = (v, d) => { if (v == null) return d; if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch (e) { return d; } };
+function telIt(t) {
+  let s = String(t || '').replace(/[^\d+]/g, ''); if (!s) return '';
+  if (s.startsWith('0039')) s = '+39' + s.slice(4);
+  if (!s.startsWith('+')) s = '+39' + s;
+  if (!s.startsWith('+39')) return s;
+  const n = s.slice(3);
+  if (/^3/.test(n)) return '+39 ' + n.slice(0, 3) + ' ' + n.slice(3);
+  const pre = /^0(2|6)/.test(n) ? 2 : /^0[1-9]{2}/.test(n) && /^0(51|11|55|81|10|41|45|49|71|80|91|95|532|521|522|523|536|541|542|543|544|545|546|547)/.test(n) ? (n.match(/^0(532|521|522|523|536|541|542|543|544|545|546|547)/) ? 4 : 3) : 3;
+  return '+39 ' + n.slice(0, pre) + ' ' + n.slice(pre);
+}
+const SOLO_SOCIAL = /facebook\.com|instagram\.com|fb\.com|linktr\.ee|wa\.me|business\.site|tiktok\.com/i;
+function leadOv(f) {
+  const nomi = J(f.names, {}), nome = (nomi && nomi.primary) || f['@name']; if (!nome) return null;
+  const tx = J(f.taxonomy, {}), h = (tx && tx.hierarchy) || [], p = h.join('>');
+  const ad = (J(f.addresses, []) || [])[0] || {};
+  const tel = (J(f.phones, []) || [])[0] || '', web = (J(f.websites, []) || [])[0] || '', soc = J(f.socials, []) || [], mail = (J(f.emails, []) || [])[0] || '';
+  const fonti = [...new Set((J(f.sources, []) || []).map((s) => s.dataset || s.provider).filter((x) => x && !/^overture$/i.test(x)))];
+  const brand = J(f.brand, {}); const bn = brand && brand.names && (brand.names.primary || Object.values(brand.names)[0]);
+  const cap = (s) => String(s || '').toLowerCase().replace(/(^|[\s'’.-])\S/g, (m) => m.toUpperCase());
+  const l = {
+    id: 'ov-' + f.id, src: 'ov', nome: String(nome).trim(), categoria: nomeCat(h, f.basic_category), settore: nomeCat(h, f.basic_category), path: p,
+    indirizzo: /[A-Z]{4}/.test(ad.freeform || '') ? cap(ad.freeform) : (ad.freeform || ''), comune: /^[A-Z\s']+$/.test(ad.locality || '') ? cap(ad.locality) : (ad.locality || ''),
+    lat: f.lat, lon: f.lon, telefono: telIt(tel), email: String(mail).toLowerCase(), sito: web,
+    facebook: (soc.find((x) => /facebook|fb\.com/i.test(x)) || ''), instagram: (soc.find((x) => /instagram/i.test(x)) || ''),
+    socials: soc, fonti, conf: +f.confidence || 0, stato: f.operating_status || 'open', brand: !!bn, brandNome: bn || '', osm: ''
+  };
+  l.cat = catOv(p); l.ricetta = ricOv(l.cat, p);
+  return l;
+}
+/* Lettura dei riquadri Overture (PMTiles) nel browser */
+let OV = null;
+async function ovInit() {
+  if (OV) return OV;
+  const [{ PMTiles }, { VectorTile }, pbf] = await Promise.all([
+    import('https://cdn.jsdelivr.net/npm/pmtiles@4.3.0/+esm'),
+    import('https://cdn.jsdelivr.net/npm/@mapbox/vector-tile@2.0.3/+esm'),
+    import('https://cdn.jsdelivr.net/npm/pbf@4.0.1/+esm')
+  ]);
+  let rel = OVERTURE[0];
+  try {
+    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3500);
+    const c = await fetch('https://stac.overturemaps.org/catalog.json', { signal: ctl.signal }).then((r) => r.json());
+    const v = (c.latest || (c.links || []).map((l) => (String(l.href || '').match(/(\d{4}-\d{2}-\d{2}\.\d+)/) || [])[1]).filter(Boolean).sort().pop());
+    if (v && /^\d{4}-\d{2}-\d{2}\.\d+$/.test(v)) rel = v;
+  } catch (e) {}
+  const pm = new PMTiles('https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/' + rel + '/places.pmtiles');
+  try { await pm.getHeader(); } catch (e) { if (rel !== OVERTURE[0]) { rel = OVERTURE[0]; } }
+  OV = { pm: rel === OVERTURE[0] ? new PMTiles('https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/' + rel + '/places.pmtiles') : pm, VectorTile, Pbf: pbf.default, rel, cache: new Map() };
+  return OV;
+}
+const Z = 14;
+const tileXY = (lon, lat) => { const n = 2 ** Z; return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan((lat * Math.PI) / 180) + 1 / Math.cos((lat * Math.PI) / 180)) / Math.PI) / 2) * n)]; };
+function distanza(a, c) { const dx = (a.lon - c[0]) * 111320 * Math.cos((c[1] * Math.PI) / 180), dy = (a.lat - c[1]) * 110540; return Math.hypot(dx, dy); }
+async function leggiOverture(c, r, avanz) {
+  const o = await ovInit();
+  const dLon = r / (111320 * Math.cos((c[1] * Math.PI) / 180)), dLat = r / 110540;
+  const [x0, y0] = tileXY(c[0] - dLon, c[1] + dLat), [x1, y1] = tileXY(c[0] + dLon, c[1] - dLat);
+  const tiles = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) tiles.push([x, y]);
+  const out = []; let fatti = 0;
+  const lavora = async (t) => {
+    const k = t.join('/');
+    let feats = o.cache.get(k);
+    if (!feats) {
+      feats = [];
+      const res = await o.pm.getZxy(Z, t[0], t[1]);
+      if (res && res.data) {
+        const L = new o.VectorTile(new o.Pbf(new Uint8Array(res.data))).layers.place;
+        if (L) for (let i = 0; i < L.length; i++) { const f = L.feature(i); const g = f.toGeoJSON(t[0], t[1], Z).geometry; if (g.type !== 'Point') continue; feats.push(Object.assign({}, f.properties, { lon: g.coordinates[0], lat: g.coordinates[1] })); }
+      }
+      o.cache.set(k, feats);
+    }
+    fatti++; avanz && avanz(fatti, tiles.length);
+    feats.forEach((f) => { if (distanza(f, c) <= r) out.push(f); });
+  };
+  const coda = tiles.slice(); const N = 6;
+  await Promise.all(Array.from({ length: Math.min(N, coda.length) }, async () => { while (coda.length) await lavora(coda.shift()); }));
+  return out;
+}
+/* OpenStreetMap: unito sopra per completare (orari, mail, attività mancanti) */
+function catOsm(t) {
+  const v = t.amenity || '', sh = t.shop || '';
+  if (t.tourism && /hotel|guest_house|apartment|hostel|motel|chalet/.test(t.tourism)) return 'ric';
+  if (v === 'restaurant') return 'rist';
+  if (/bakery|butcher|pastry|greengrocer|deli|wine|cheese|seafood|pasta|confectionery|beverages|farm/.test(sh)) return 'alim';
+  if (/hairdresser|beauty|cosmetics|massage|tattoo|nails/.test(sh)) return 'bel';
+  if (/dentist|doctors|clinic|veterinary|pharmacy/.test(v) || t.healthcare) return 'sal';
+  if (/car_repair|tyres|motorcycle_repair|^car$|car_parts|motorcycle/.test(sh) || t.craft === 'car_repair') return 'off';
+  if (t.office) return /company|logistics/.test(t.office) ? 'art' : 'stud';
+  if (t.craft || t.man_made === 'works' || t.industrial || t.building === 'industrial') return 'art';
+  if (/fitness_centre|sports_centre|dance/.test(t.leisure || '') || v === 'driving_school') return 'spo';
+  if (sh) return 'neg';
+  return null;
+}
+async function leggiOsm(c, r) {
+  const A = '(around:' + r + ',' + c[1] + ',' + c[0] + ');';
+  const q = ['nwr["amenity"~"restaurant|dentist|doctors|clinic|veterinary|pharmacy|driving_school"]["name"]', 'nwr["shop"]["name"]', 'nwr["office"]["name"]', 'nwr["craft"]["name"]', 'nwr["healthcare"]["name"]', 'nwr["tourism"~"hotel|guest_house|apartment|hostel|motel|chalet"]["name"]', 'nwr["leisure"~"fitness_centre|sports_centre|dance"]["name"]', 'nwr["man_made"="works"]["name"]', 'nwr["building"="industrial"]["name"]'].map((x) => x + A).join('');
+  const ql = '[out:json][timeout:25];(' + q + ');out center tags 1500;';
+  for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 22000);
+      const rr = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(ql), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+      clearTimeout(tm); const tx = await rr.text(); if (rr.ok && tx[0] === '{') return JSON.parse(tx).elements || [];
+    } catch (e) {}
+  }
+  return null;
+}
+const IT_OSM = { restaurant: 'Ristorante', hairdresser: 'Parrucchiere', beauty: 'Centro estetico', bakery: 'Forno', butcher: 'Macelleria', pastry: 'Pasticceria', clothes: 'Abbigliamento', shoes: 'Calzature', florist: 'Fiorista', optician: 'Ottica', jewelry: 'Gioielleria', hardware: 'Ferramenta', furniture: 'Arredamento', books: 'Libreria', car_repair: 'Officina auto', tyres: 'Gommista', dentist: 'Studio dentistico', doctors: 'Studio medico', veterinary: 'Veterinario', pharmacy: 'Farmacia', lawyer: 'Studio legale', accountant: 'Commercialista', architect: 'Architetto', estate_agent: 'Agenzia immobiliare', insurance: 'Assicurazioni', hotel: 'Hotel', guest_house: 'B&B', fitness_centre: 'Palestra', driving_school: 'Autoscuola', carpenter: 'Falegnameria', electrician: 'Elettricista', plumber: 'Idraulico', metal_construction: 'Carpenteria metallica', builder: 'Impresa edile', company: 'Azienda', works: 'Stabilimento' };
+function leadOsm(el) {
+  const t = el.tags || {}; const lat = el.lat || (el.center && el.center.lat), lon = el.lon || (el.center && el.center.lon); if (!t.name || !lat) return null;
+  const cat = catOsm(t); if (!cat) return null;
+  const raw = t.amenity || t.shop || t.office || t.craft || t.healthcare || t.tourism || t.leisure || t.man_made || t.building || '';
+  const lab = IT_OSM[raw] || (raw ? raw.replace(/_/g, ' ').replace(/^./, (m) => m.toUpperCase()) : 'Attività');
+  const pseudo = { rist: 'food_and_drink>restaurant', alim: 'shopping>food_and_beverage_store', bel: 'lifestyle_services>personal_or_beauty_service', sal: 'health_care', off: 'travel_and_transportation>vehicle_service', stud: 'services_and_business>professional_service', art: 'services_and_business>b2b_service>manufacturer', ric: 'lodging', spo: 'sports_and_recreation', neg: 'shopping' }[cat];
+  return {
+    id: 'osm-' + el.type[0] + el.id, src: 'osm', nome: t.name, categoria: lab, settore: lab, path: pseudo + '>' + raw, cat, ricetta: ricOv(cat, pseudo + '>' + raw),
+    indirizzo: [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), comune: t['addr:city'] || '', lat, lon,
+    telefono: telIt(t.phone || t['contact:phone'] || t['contact:mobile'] || ''), email: (t.email || t['contact:email'] || '').toLowerCase(), sito: t.website || t['contact:website'] || '',
+    orari: t.opening_hours || '', facebook: t['contact:facebook'] || '', instagram: t['contact:instagram'] || '', socials: [], fonti: ['OpenStreetMap'], conf: 0.75, stato: 'open', brand: !!(t.brand || t['brand:wikidata']), osm: 'https://www.openstreetmap.org/' + el.type + '/' + el.id
+  };
+}
+const nrm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(srl|snc|sas|spa|s\.r\.l\.?|di|da|del|della|e|il|la|lo|le|ristorante|pizzeria|bar|studio|dott|dr|avv)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+function stessaAttivita(a, b) {
+  if (distanza(a, [b.lon, b.lat]) > 120) return false;
+  const x = nrm(a.nome), y = nrm(b.nome); if (!x || !y) return false;
+  if (x === y || x.includes(y) || y.includes(x)) return true;
+  const ta = new Set(x.split(' ').filter((w) => w.length > 2)), tb = y.split(' ').filter((w) => w.length > 2);
+  const com = tb.filter((w) => ta.has(w)).length; return com >= 1 && com / Math.max(1, Math.min(ta.size, tb.length)) >= 0.6;
+}
+function unisci(ov, osm) {
+  const extra = [];
+  osm.forEach((o) => {
+    const m = ov.find((a) => stessaAttivita(a, o));
+    if (m) {
+      if (!m.telefono && o.telefono) m.telefono = o.telefono;
+      if (!m.email && o.email) m.email = o.email;
+      if (!m.sito && o.sito) m.sito = o.sito;
+      if (!m.orari && o.orari) m.orari = o.orari;
+      if (!m.indirizzo && o.indirizzo) m.indirizzo = o.indirizzo;
+      m.osm = o.osm; if (!m.fonti.includes('OpenStreetMap')) m.fonti.push('OpenStreetMap');
+      m.conf = Math.min(1, m.conf + 0.1);
+    } else extra.push(o);
+  });
+  return ov.concat(extra);
+}
+/* Doppioni dentro Overture (stessa attività da due fonti) */
+function togliDoppioni(L) {
+  const out = [];
+  L.sort((a, b) => b.conf - a.conf).forEach((l) => {
+    const d = out.find((o) => stessaAttivita(o, l));
+    if (d) { ['telefono', 'email', 'sito', 'facebook', 'instagram', 'indirizzo'].forEach((k) => { if (!d[k] && l[k]) d[k] = l[k]; }); l.fonti.forEach((f) => { if (!d.fonti.includes(f)) d.fonti.push(f); }); }
+    else out.push(l);
+  });
+  return out;
+}
+/* Qualificatore: punteggio spiegato sui dati reali */
+const VAL = { ric: 12, bel: 12, sal: 11, off: 10, spo: 10, rist: 9, alim: 9, stud: 8, art: 9, neg: 6, alt: 3 };
+function qualifica(l) {
+  const perche = [];
+  const no = (r) => { l.escluso = true; l.punteggio = 0; l.perche = ['Esclusa: ' + r + '.']; return l; };
+  if (l.stato && l.stato !== 'open') return no(l.stato === 'permanently_closed' ? 'risulta chiusa definitivamente' : 'risulta chiusa');
+  for (const [re, r] of ESCLUDI) if (re.test(l.path)) return no(r);
+  if (l.brand || SP.isCatena(l)) return no('catena o franchising' + (l.brandNome ? ' (' + l.brandNome + ')' : ''));
+  if (/\b(comune di|parrocchia|ausl|carabinieri|polizia|questura|scuola (statale|primaria|media|dell'infanzia)|istituto comprensivo|asilo nido comunale|partito|sindacato|cgil|cisl|uil|caritas|croce rossa|pro loco)\b/i.test(l.nome)) return no('ente pubblico, sindacato o associazione');
+  if (l.conf && l.conf < 0.3) return no('dati troppo vecchi, probabilmente non esiste più');
+  let p = 36;
+  const v = VAL[l.cat] || 5; p += v;
+  if (l.ricetta === 'produzione') p += 4;
+  if (l.ricetta === 'immobiliare') p += 2;
+  const rn = ((SP.pb() && SP.pb().ricette[l.ricetta]) || {}).nome || '';
+  perche.push('Settore «' + (rn || l.categoria) + '»: ' + (v >= 11 ? 'prenotazioni, recensioni e messaggi automatici rendono molto.' : v >= 9 ? 'bisogni chiari (clienti nuovi, richieste, preventivi).' : 'buon margine con i moduli base.'));
+  const soloSoc = l.sito && SOLO_SOCIAL.test(l.sito);
+  if (!l.sito) { p += 16; perche.push('Nessun sito trovato: è l\'occasione più forte (controlla su Google).'); }
+  else if (soloSoc) { p += 13; perche.push('Come «sito» usa solo una pagina social: niente sito vero.'); }
+  else { p += 3; perche.push('Ha un sito: guarda se è vecchio, lento o senza prenotazioni/preventivi.'); }
+  if (!l.facebook && !l.instagram && !(l.socials || []).length) { p += 3; perche.push('Nessun social collegato.'); }
+  if (l.telefono) { p += 8; perche.push('Telefono presente: si può chiamare subito.'); }
+  else { p -= 12; perche.push('Nessun telefono nei dati: va cercato su Google prima di chiamare.'); }
+  if (l.email) { p += 4; perche.push('Mail nei dati pubblici: da verificare sul loro sito.'); }
+  if (l.conf >= 0.85) { p += 3; perche.push('Dati affidabili (' + Math.round(l.conf * 100) + '%)' + (l.fonti.length > 1 ? ', confermata da ' + l.fonti.length + ' fonti.' : '.')); }
+  else if (l.conf < 0.5) { p -= 10; perche.push('Dati poco sicuri (' + Math.round(l.conf * 100) + '%): controlla che esista ancora.'); }
+  l.escluso = false; l.punteggio = Math.max(1, Math.min(98, Math.round(p))); l.perche = perche; l.tipo = /art|stud/.test(l.cat) ? 'azienda' : 'locale';
+  return l;
+}
+
+/* ---------- MAPPA 3D ---------- */
 let map = null, popup = null, spinOn = false;
 function rMappa() {
-  $('#cats').innerHTML = Object.entries(CATS).map(([k, c]) => '<button class="chip' + (S.cats.has(k) ? ' on' : '') + '" data-c="' + k + '">' + c.n + '</button>').join('');
+  chipsCat(); chipsFlt();
   if (map) { setTimeout(() => map.resize(), 50); return; }
   if (!window.maplibregl) { $('#map').innerHTML = '<div class="empty" style="margin:120px auto;max-width:420px">La mappa non si è caricata. Controlla la connessione e ricarica la pagina.</div>'; return; }
-  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [11.3426, 44.4949], zoom: 11.2, pitch: 0, bearing: 0, attributionControl: { compact: true }, maxPitch: 75 });
+  map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [11.3426, 44.4949], zoom: 11.2, pitch: 0, bearing: 0, attributionControl: { compact: true, customAttribution: 'Attività: Overture Maps Foundation, OpenStreetMap' }, maxPitch: 75 });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
   map.on('load', () => {
     try {
@@ -423,7 +670,7 @@ function rMappa() {
         if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#0E1A2E');
         if (l.type === 'fill' && /landuse|landcover|park|wood|grass/.test(l.id)) { map.setPaintProperty(l.id, 'fill-color', '#10141A'); map.setPaintProperty(l.id, 'fill-opacity', 0.9); }
         if (l.type === 'line' && /road|highway|street|path|bridge|tunnel/.test(l.id)) { try { map.setPaintProperty(l.id, 'line-color', /motorway|trunk|primary/.test(l.id) ? '#2B3B5C' : '#1D2430'); } catch (e) {} }
-        if (l.type === 'symbol') { try { map.setPaintProperty(l.id, 'text-color', '#9AA4B5'); map.setPaintProperty(l.id, 'text-halo-color', '#0B0D11'); } catch (e) {} }
+        if (l.type === 'symbol') { try { map.setPaintProperty(l.id, 'text-color', '#9AA4B5'); map.setPaintProperty(l.id, 'text-halo-color', '#0B0D11'); } catch (e) {} if (/poi/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none'); }
         if (l.type === 'fill' && /building/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#161A22');
         if (l.type === 'fill-extrusion') { map.setPaintProperty(l.id, 'fill-extrusion-color', ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#1A2030', 30, '#24304A', 80, '#33466E']); map.setPaintProperty(l.id, 'fill-extrusion-opacity', 0.92); }
       });
@@ -437,109 +684,144 @@ function rMappa() {
     map.addLayer({ id: 'zona-f', type: 'fill', source: 'zona', paint: { 'fill-color': '#4A86FF', 'fill-opacity': 0.06 } });
     map.addLayer({ id: 'zona-l', type: 'line', source: 'zona', paint: { 'line-color': '#4A86FF', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
     map.addSource('pts', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    map.addLayer({ id: 'pts-glow', type: 'circle', source: 'pts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 8, 16, 22], 'circle-color': ['get', 'col'], 'circle-opacity': 0.18, 'circle-blur': 0.8 } });
-    map.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3.5, 16, 8], 'circle-color': ['get', 'col'], 'circle-stroke-width': ['case', ['get', 'salvata'], 2.5, 1], 'circle-stroke-color': ['case', ['get', 'salvata'], '#FFFFFF', 'rgba(0,0,0,.6)'] } });
+    map.addLayer({ id: 'pts-glow', type: 'circle', source: 'pts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 6, 16, 20], 'circle-color': ['get', 'col'], 'circle-opacity': 0.16, 'circle-blur': 0.8 } });
+    map.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2.6, 14, 4.5, 17, 8], 'circle-color': ['get', 'col'], 'circle-stroke-width': ['case', ['get', 'salvata'], 2.5, ['get', 'sel'], 3, 0.8], 'circle-stroke-color': ['case', ['get', 'salvata'], '#FFFFFF', ['get', 'sel'], '#FFFFFF', 'rgba(0,0,0,.6)'] } });
+    map.addLayer({ id: 'pts-lab', type: 'symbol', source: 'pts', minzoom: 16, layout: { 'text-field': ['get', 'nome'], 'text-size': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-font': ['Noto Sans Regular'], 'text-max-width': 10 }, paint: { 'text-color': '#E6E8EC', 'text-halo-color': '#0B0D11', 'text-halo-width': 1.4 } });
     map.on('mouseenter', 'pts', (e) => { map.getCanvas().style.cursor = 'pointer'; const f = e.features[0]; popup = popup || new maplibregl.Popup({ closeButton: false, offset: 12 }); popup.setLngLat(f.geometry.coordinates).setHTML('<b>' + esc(f.properties.nome) + '</b><br><span style="color:#9BA0AA">' + esc(f.properties.cat) + ' · ' + f.properties.p + '</span>').addTo(map); });
     map.on('mouseleave', 'pts', () => { map.getCanvas().style.cursor = ''; popup && popup.remove(); });
     map.on('click', 'pts', (e) => { e.preventDefault(); dettaglio(e.features[0].properties.id); });
-    map.on('click', (e) => { if (e.defaultPrevented) return; if (map.queryRenderedFeatures(e.point, { layers: ['pts'] }).length) return; S.center = [e.lngLat.lng, e.lngLat.lat]; disegnaZona(); stat('Centro della ricerca spostato qui. Premi Cerca.'); });
+    map.on('click', (e) => { if (e.defaultPrevented) return; if (map.queryRenderedFeatures(e.point, { layers: ['pts'] }).length) return; S.center = [e.lngLat.lng, e.lngLat.lat]; S.area = ''; disegnaZona(); stat('Centro della ricerca spostato qui. Premi Cerca.'); setTimeout(() => stat(''), 2500); });
     setTimeout(() => map.easeTo({ pitch: 52, bearing: -18, zoom: 11.6, duration: 2600 }), 400);
+    if (S.res.length) punti();
   });
   map.on('error', (e) => { if (/style/i.test(String(e && e.error && e.error.message))) stat('Mappa non disponibile in questo momento.'); });
 }
-document.addEventListener('click', (e) => { const c = e.target.closest('#cats .chip'); if (!c) return; const k = c.dataset.c; S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k); c.classList.toggle('on'); });
+const FLT = { tel: 'Con telefono', nosito: 'Senza sito', mail: 'Con mail', nuove: 'Non salvate' };
+function contaCat() { const c = {}; S.res.forEach((l) => { if (!l.escluso) c[l.cat] = (c[l.cat] || 0) + 1; }); return c; }
+function chipsCat() { const c = contaCat(), has = S.res.length; $('#cats').innerHTML = Object.entries(CATS).filter(([k]) => k !== 'alt' || c.alt).map(([k, n]) => '<button class="chip' + (S.cats.has(k) ? ' on' : '') + '" data-c="' + k + '">' + n + (has ? '<b>' + (c[k] || 0) + '</b>' : '') + '</button>').join(''); }
+function chipsFlt() { $('#flt').innerHTML = Object.entries(FLT).map(([k, n]) => '<button class="chip f' + (S.flt.has(k) ? ' on' : '') + '" data-f2="' + k + '">' + n + '</button>').join(''); }
+function chipsSub() {
+  const c = {}; S.res.forEach((l) => { if (!l.escluso && S.cats.has(l.cat)) c[l.categoria] = (c[l.categoria] || 0) + 1; });
+  const E = Object.entries(c).sort((a, b) => b[1] - a[1]);
+  $('#subw').classList.toggle('hide', !E.length);
+  $('#subn').textContent = S.subs.size ? '· ' + S.subs.size + ' scelti' : '· ' + E.length + ' tipi';
+  $('#subs').innerHTML = (S.subs.size ? '<button class="chip" data-s="*">✕ tutti</button>' : '') + E.map(([n, k]) => '<button class="chip s' + (S.subs.has(n) ? ' on' : '') + '" data-s="' + esc(n) + '">' + esc(n) + '<b>' + k + '</b></button>').join('');
+}
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('#cats .chip'); if (c) { const k = c.dataset.c; if (e.altKey || e.metaKey) { S.cats = new Set([k]); } else S.cats.has(k) ? S.cats.delete(k) : S.cats.add(k); chipsCat(); listaRis(); return; }
+  const f = e.target.closest('#flt .chip'); if (f) { const k = f.dataset.f2; S.flt.has(k) ? S.flt.delete(k) : S.flt.add(k); chipsFlt(); listaRis(); return; }
+  const s = e.target.closest('#subs .chip'); if (s) { const k = s.dataset.s; if (k === '*') S.subs.clear(); else S.subs.has(k) ? S.subs.delete(k) : S.subs.add(k); listaRis(); }
+});
 $('#rad').addEventListener('input', () => { $('#radv').textContent = (+$('#rad').value / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 }) + ' km'; if (S.center) disegnaZona(); });
 $('#tilt').addEventListener('click', () => { if (!map) return; const p = map.getPitch() > 20 ? 0 : 60; map.easeTo({ pitch: p, bearing: p ? -20 : 0, duration: 1200 }); });
 $('#spin').addEventListener('click', () => { spinOn = !spinOn; $('#spin').classList.toggle('pr', spinOn); if (spinOn) giro(); });
 function giro() { if (!spinOn || !map) return; map.easeTo({ bearing: map.getBearing() + 30, duration: 4000, easing: (t) => t }); setTimeout(giro, 3950); }
 $('#showx').addEventListener('change', () => listaRis());
+$('#fq').addEventListener('input', () => { clearTimeout(S._fq); S._fq = setTimeout(listaRis, 150); });
+$('#ord').addEventListener('change', () => listaRis());
 $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') cerca(); });
 $('#go').addEventListener('click', cerca);
 function stat(t, busy) { const e = $('#mstat'); if (!t) { e.classList.add('hide'); return; } e.classList.remove('hide'); e.innerHTML = (busy ? '<span class="row" style="gap:10px"><span class="spin"></span>' : '<span>') + esc(t) + '</span>'; }
-function cerchio(c, r) { const pts = [], n = 64; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; pts.push([c[0] + (r / (111320 * Math.cos((c[1] * Math.PI) / 180))) * Math.cos(a), c[1] + (r / 110540) * Math.sin(a)]); } return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [pts] } }; }
+function cerchio(c, r) { const pts = [], n = 72; for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; pts.push([c[0] + (r / (111320 * Math.cos((c[1] * Math.PI) / 180))) * Math.cos(a), c[1] + (r / 110540) * Math.sin(a)]); } return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [pts] } }; }
 function disegnaZona() { if (!map || !S.center || !map.getSource('zona')) return; map.getSource('zona').setData({ type: 'FeatureCollection', features: [cerchio(S.center, +$('#rad').value)] }); }
 async function geocode(q) {
-  const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=it&accept-language=it&q=' + encodeURIComponent(q));
-  const j = await r.json(); if (!j.length) throw new Error('Zona non trovata');
-  return [+j[0].lon, +j[0].lat];
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=it&accept-language=it&addressdetails=1&q=' + encodeURIComponent(q));
+  const j = await r.json(); if (!j.length) throw new Error('Zona non trovata: prova a scrivere anche la provincia');
+  const g = j[0], c = [+g.lon, +g.lat];
+  let rad = null;
+  if (/city|town|village|hamlet|suburb|quarter|neighbourhood|administrative|municipality/.test(g.type + ' ' + g.addresstype) && g.boundingbox) {
+    const [s, n, w, e] = g.boundingbox.map(Number);
+    const hx = ((e - w) / 2) * 111320 * Math.cos((c[1] * Math.PI) / 180), hy = ((n - s) / 2) * 110540;
+    rad = Math.round(Math.min(6000, Math.max(700, Math.max(hx, hy) * 0.85)) / 100) * 100;
+  }
+  return { c, rad, nome: (g.display_name || q).split(',').slice(0, 2).join(',') };
 }
 async function cerca() {
-  if (!S.cats.size) { toast('Scegli almeno una categoria'); return; }
   const q = $('#q').value.trim();
   try {
-    if (q) { stat('Cerco «' + q + '»…', true); S.center = await geocode(q + (/bologna|italia/i.test(q) ? '' : ', Bologna')); }
+    if (q) {
+      stat('Cerco «' + q + '»…', true);
+      const g = await geocode(/bologna|ferrara|modena|italia|\(|,/i.test(q) ? q : q + ', Emilia-Romagna');
+      S.center = g.c; S.area = g.nome;
+      if (g.rad) { $('#rad').value = g.rad; $('#rad').dispatchEvent(new Event('input')); }
+    }
     if (!S.center) { toast('Scrivi una zona o fai clic sulla mappa'); stat(''); return; }
     disegnaZona();
     const r = +$('#rad').value;
-    map && map.flyTo({ center: S.center, zoom: r > 2500 ? 13 : r > 1200 ? 14 : 15, pitch: 58, bearing: -20 + Math.random() * 40, speed: 0.9, curve: 1.6, essential: true });
-    stat('Cerco le attività nella zona…', true);
-    const parts = []; S.cats.forEach((k) => CATS[k].q.forEach((x) => parts.push(x + '["name"](around:' + r + ',' + S.center[1] + ',' + S.center[0] + ');')));
-    const ql = '[out:json][timeout:45];(' + parts.join('') + ');out center tags 700;';
-    let j = null;
-    for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']) {
-      try { const rr = await fetch(ep, { method: 'POST', body: 'data=' + encodeURIComponent(ql), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (rr.ok) { j = await rr.json(); break; } } catch (e) {}
-    }
-    if (!j) throw new Error('Il servizio delle mappe è occupato: riprova tra un minuto.');
-    const visti = new Set();
-    S.res = j.elements.map((el) => lead(el)).filter((l) => { if (!l || visti.has(l.id)) return false; visti.add(l.id); return true; });
-    const dop = SP.doppioni(S.res); dop.forEach((g) => g.slice(1).forEach((x) => (x.doppione = true)));
-    S.res = S.res.filter((l) => !l.doppione).sort((a, b) => b.punteggio - a.punteggio);
-    $('#c-res').textContent = S.res.filter((l) => !l.escluso).length || '';
-    punti(); listaRis();
+    map && map.flyTo({ center: S.center, zoom: r > 3500 ? 12.6 : r > 2000 ? 13.3 : r > 1100 ? 14 : 15, pitch: 55, bearing: -20 + Math.random() * 40, speed: 0.9, curve: 1.6, essential: true });
+    stat('Carico le attività della zona…', true);
+    const pOsm = leggiOsm(S.center, r);
+    let ov = [];
+    try { ov = await leggiOverture(S.center, r, (a, b) => stat('Carico la zona… ' + Math.round((a / b) * 100) + '%', true)); }
+    catch (e) { toast('Overture non risponde: uso solo OpenStreetMap'); }
+    stat('Unisco le fonti e tolgo i doppioni…', true);
+    let L = togliDoppioni(ov.map(leadOv).filter(Boolean));
+    const osm = await pOsm;
+    if (osm) L = unisci(L, osm.map(leadOsm).filter(Boolean));
+    S.res = L.map(qualifica);
+    S.res.forEach((l) => (l.dist = Math.round(distanza(l, S.center))));
+    S.subs.clear();
     const ok = S.res.filter((l) => !l.escluso).length;
-    stat(ok + ' attività in target · ' + (S.res.length - ok) + ' escluse'); setTimeout(() => stat(''), 3500);
+    $('#c-res').textContent = ok || '';
+    chipsCat(); listaRis();
+    stat(ok + ' attività in target · ' + (S.res.length - ok) + ' escluse' + (osm ? '' : ' · OpenStreetMap non ha risposto'));
+    setTimeout(() => stat(''), 4500);
   } catch (e) { stat(''); toast(e.message || 'Ricerca non riuscita'); }
 }
-function lead(el) {
-  const t = el.tags || {}; if (!t.name) return null;
-  const lat = el.lat || (el.center && el.center.lat), lon = el.lon || (el.center && el.center.lon); if (!lat) return null;
-  let cat = 'neg'; for (const [k, c] of Object.entries(CATS)) { if (!S.cats.has(k)) continue; if (c.q.some((x) => match(x, t))) { cat = k; break; } }
-  const raw = t.amenity || t.shop || t.office || t.craft || t.healthcare || t.tourism || t.leisure || t.industrial || t.man_made || t.building || '';
-  let lab = IT[raw] || (raw ? raw.replace(/_/g, ' ') : 'Attività'); if (raw === 'restaurant' && /pizza/.test(t.cuisine || '')) lab = 'Pizzeria';
-  const l = {
-    id: 'osm-' + el.type[0] + el.id, nome: t.name, categoria: lab, settore: lab, ricetta: RIC(t, cat),
-    indirizzo: [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), comune: t['addr:city'] || '',
-    lat, lon, telefono: t.phone || t['contact:phone'] || t['contact:mobile'] || '', email: t.email || t['contact:email'] || '',
-    sito: t.website || t['contact:website'] || '', orari: t.opening_hours || '', facebook: t['contact:facebook'] || t.facebook || '', instagram: t['contact:instagram'] || '',
-    brand: t.brand || t['brand:wikidata'] ? true : false, osm: 'https://www.openstreetmap.org/' + el.type + '/' + el.id
-  };
-  const tg = SP.target(l); const qf = SP.qualifica(l);
-  l.tipo = tg.tipo; l.punteggio = qf.punteggio; l.perche = qf.perche; l.escluso = !!qf.escludi || tg.tipo === 'escluso';
-  if (l.escluso && tg.perche && !l.perche.some((p) => /Fuori target/.test(p))) l.perche.unshift('Fuori target: ' + tg.perche + '.');
-  return l;
+function filtrati() {
+  const show = $('#showx').checked, salvate = new Set(S.att.map((a) => a.id)), fq = nrm($('#fq').value);
+  let L = S.res.filter((l) => (show || !l.escluso) && (l.escluso || S.cats.has(l.cat)));
+  if (S.subs.size) L = L.filter((l) => S.subs.has(l.categoria));
+  if (S.flt.has('tel')) L = L.filter((l) => l.telefono);
+  if (S.flt.has('nosito')) L = L.filter((l) => !l.sito || SOLO_SOCIAL.test(l.sito));
+  if (S.flt.has('mail')) L = L.filter((l) => l.email);
+  if (S.flt.has('nuove')) L = L.filter((l) => !salvate.has(l.id));
+  if (fq) L = L.filter((l) => nrm(l.nome + ' ' + l.categoria + ' ' + l.indirizzo + ' ' + l.comune).includes(fq));
+  const o = $('#ord').value;
+  L.sort(o === 'd' ? (a, b) => a.dist - b.dist : o === 'n' ? (a, b) => a.nome.localeCompare(b.nome, 'it') : (a, b) => b.punteggio - a.punteggio || a.dist - b.dist);
+  return L;
 }
-function match(q, t) {
-  const m = [...q.matchAll(/\["([^"]+)"(?:(=|~|!~)"([^"]*)")?\]/g)];
-  return m.every(([, k, op, v]) => { const x = t[k]; if (!op) return x != null; if (op === '=') return x === v; if (op === '~') return x != null && new RegExp(v).test(x); if (op === '!~') return x == null || !new RegExp(v).test(x); return true; });
-}
-function punti() {
+function punti(L) {
   if (!map || !map.getSource('pts')) return;
-  const show = $('#showx').checked, salvate = new Set(S.att.map((a) => a.id));
-  map.getSource('pts').setData({ type: 'FeatureCollection', features: S.res.filter((l) => show || !l.escluso).map((l) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [l.lon, l.lat] }, properties: { id: l.id, nome: l.nome, cat: l.categoria, p: l.punteggio, salvata: salvate.has(l.id), col: l.escluso ? '#5A5F6A' : l.punteggio >= 70 ? '#2BD47D' : l.punteggio >= 52 ? '#4A86FF' : '#8A90A0' } })) });
+  L = L || filtrati(); const salvate = new Set(S.att.map((a) => a.id));
+  map.getSource('pts').setData({ type: 'FeatureCollection', features: L.map((l) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [l.lon, l.lat] }, properties: { id: l.id, nome: l.nome, cat: l.categoria, p: l.escluso ? 'esclusa' : l.punteggio, salvata: salvate.has(l.id), sel: S.sel === l.id, col: l.escluso ? '#5A5F6A' : l.punteggio >= 70 ? '#2BD47D' : l.punteggio >= 55 ? '#4A86FF' : '#8A90A0' } })) });
 }
 function listaRis() {
-  const show = $('#showx').checked, salvate = new Set(S.att.map((a) => a.id));
-  const L = S.res.filter((l) => show || !l.escluso);
-  $('#rcount').textContent = L.length ? L.length + ' risultati' : '';
-  if (!L.length) { $('#res').innerHTML = '<div class="empty" style="margin:8px">Nessun risultato. Prova ad allargare il raggio o ad aggiungere categorie.</div>'; punti(); return; }
-  $('#res').innerHTML = L.slice(0, 300).map((l) => '<div class="it' + (S.sel === l.id ? ' on' : '') + '" data-r="' + esc(l.id) + '"><span class="sc ' + (l.escluso ? 'n' : cls(l.punteggio)) + '">' + (l.escluso ? '–' : l.punteggio) + '</span><div style="min-width:0"><div class="t">' + esc(l.nome) + '</div><div class="s">' + esc(l.categoria) + (l.indirizzo ? ' · ' + esc(l.indirizzo) : '') + '</div></div>' + (salvate.has(l.id) ? '<span class="sv tag b">salvata</span>' : '') + '</div>').join('');
-  punti();
+  chipsSub();
+  const salvate = new Set(S.att.map((a) => a.id)), L = filtrati();
+  $('#rcount').textContent = S.res.length ? L.length + ' risultati' : '';
+  if (!S.res.length) { punti([]); return; }
+  if (!L.length) { $('#res').innerHTML = '<div class="empty" style="margin:8px">Nessun risultato con questi filtri.</div>'; punti(L); return; }
+  const MAX = 400;
+  $('#res').innerHTML = L.slice(0, MAX).map((l) => '<div class="it' + (S.sel === l.id ? ' on' : '') + '" data-r="' + esc(l.id) + '"><span class="sc ' + (l.escluso ? 'n' : cls(l.punteggio)) + '">' + (l.escluso ? '–' : l.punteggio) + '</span><div style="min-width:0"><div class="t">' + esc(l.nome) + '</div><div class="s">' + esc(l.categoria) + (l.indirizzo ? ' · ' + esc(l.indirizzo) : '') + '</div><div class="s" style="margin-top:2px">' + (l.telefono ? '☎ ' : '<span style="opacity:.45">☎ </span>') + (l.sito && !SOLO_SOCIAL.test(l.sito) ? '🌐 ' : '<span style="color:#8FF0BF">senza sito </span>') + (l.email ? '✉ ' : '') + '· ' + (l.dist < 1000 ? l.dist + ' m' : (l.dist / 1000).toFixed(1).replace('.', ',') + ' km') + '</div></div>' + (salvate.has(l.id) ? '<span class="sv tag b">salvata</span>' : '') + '</div>').join('') + (L.length > MAX ? '<div class="empty" style="margin:8px">Mostro le prime ' + MAX + ': usa i filtri per restringere.</div>' : '');
+  punti(L);
 }
 $('#res').addEventListener('click', (e) => { const r = e.target.closest('[data-r]'); if (r) dettaglio(r.dataset.r); });
 function dettaglio(id) {
   const l = S.res.find((x) => x.id === id) || S.att.find((x) => x.id === id); if (!l) return; S.sel = id;
   $$('#res .it').forEach((x) => x.classList.toggle('on', x.dataset.r === id));
-  map && map.flyTo({ center: [l.lon, l.lat], zoom: Math.max(map.getZoom(), 16.4), pitch: 62, speed: 1.1, essential: true });
+  punti();
+  map && l.lon && map.flyTo({ center: [l.lon, l.lat], zoom: Math.max(map.getZoom(), 16.4), pitch: 62, speed: 1.1, essential: true });
   const sv = S.att.find((a) => a.id === id);
+  const conf = Math.round((l.conf || 0) * 100), cc = conf >= 85 ? '#2BD47D' : conf >= 50 ? '#FFB547' : '#FF5A5A';
+  const link = (u, t) => '<a href="' + esc(/^https?:\/\//.test(u) ? u : 'https://' + u) + '" target="_blank" rel="noopener">' + esc(t || u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a>';
+  const g = encodeURIComponent(l.nome + ' ' + (l.comune || l.indirizzo || ''));
   const d = $('#mdet'); d.classList.remove('hide');
   d.innerHTML = '<button class="x" id="mdx" aria-label="Chiudi">✕</button><div class="row"><span class="sc ' + (l.escluso ? 'n' : cls(l.punteggio)) + '" style="width:52px;height:52px;font-size:19px">' + (l.escluso ? '–' : l.punteggio) + '</span><div><div style="font-weight:800;font-size:20px;letter-spacing:-.02em;padding-right:40px">' + esc(l.nome) + '</div><div class="mu sm">' + esc(l.categoria) + ' · ' + esc(((SP.pb().ricette[l.ricetta] || {}).nome) || '') + '</div></div></div>' +
-    '<ul class="why">' + l.perche.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
-    '<dl class="kv"><dt>Indirizzo</dt><dd>' + esc([l.indirizzo, l.comune].filter(Boolean).join(', ') || '—') + '</dd><dt>Telefono</dt><dd>' + (l.telefono ? '<a href="tel:' + esc(l.telefono.replace(/\s/g, '')) + '">' + esc(l.telefono) + '</a>' : '—') + '</dd><dt>Mail</dt><dd>' + esc(l.email || '—') + '</dd><dt>Sito</dt><dd>' + (l.sito && /^https?:\/\//.test(l.sito) ? '<a href="' + esc(l.sito) + '" target="_blank" rel="noopener">' + esc(l.sito.replace(/^https?:\/\//, '')) + '</a>' : esc(l.sito || '—')) + '</dd><dt>Orari</dt><dd>' + esc(l.orari || '—') + '</dd></dl>' +
-    '<div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent(l.nome + ' ' + (l.comune || l.indirizzo || 'Bologna')) + '">Apri su Google Maps ↗</a>' +
-    (sv ? '<button class="btn sm" data-open="' + esc(l.id) + '">Apri la scheda</button>' : (l.escluso ? '<span class="tag r">Fuori target</span>' : '<button class="btn sm pr" id="addsel">+ Aggiungi alla selezione</button>')) + '</div>' +
-    '<p class="sm mu" style="margin-top:14px">I dati vengono da OpenStreetMap: prima di contattare, controlla su Google Maps che nome, telefono e sito siano giusti.</p>';
-  $('#mdx').onclick = () => { d.classList.add('hide'); S.sel = null; };
-  const b = $('#addsel'); if (b) b.onclick = async () => { const a = Object.assign({}, l, { stato: 'Selezionata', fonteContatto: 'OpenStreetMap', verifiche: {}, note: '' }); delete a.escluso; delete a.doppione; await salva(a); toast('Aggiunta alla selezione'); dettaglio(id); listaRis(); };
+    '<ul class="why">' + (l.perche || []).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
+    '<dl class="kv"><dt>Indirizzo</dt><dd>' + esc([l.indirizzo, l.comune].filter(Boolean).join(', ') || '—') + '</dd><dt>Telefono</dt><dd>' + (l.telefono ? '<a href="tel:' + esc(l.telefono.replace(/\s/g, '')) + '">' + esc(l.telefono) + '</a>' : '—') + '</dd><dt>Mail</dt><dd>' + esc(l.email || '—') + '</dd><dt>Sito</dt><dd>' + (l.sito ? link(l.sito) : '—') + '</dd>' +
+    ((l.socials || []).length || l.facebook || l.instagram ? '<dt>Social</dt><dd>' + [...new Set([l.facebook, l.instagram].concat(l.socials || []).filter(Boolean))].map((u) => link(u, /instagram/.test(u) ? 'Instagram' : /facebook|fb\./.test(u) ? 'Facebook' : u.replace(/^https?:\/\/(www\.)?/, ''))).join(' · ') + '</dd>' : '') +
+    (l.orari ? '<dt>Orari</dt><dd>' + esc(l.orari) + '</dd>' : '') +
+    '<dt>Fonti</dt><dd>' + esc((l.fonti || []).join(', ') || '—') + '<div class="conf"><i style="width:' + conf + '%;background:' + cc + '"></i></div><span class="sm mu">affidabilità ' + conf + '%</span></dd></dl>' +
+    '<div class="row" style="flex-wrap:wrap;gap:8px"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + g + '">Google Maps ↗</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=' + g + '">Cerca su Google ↗</a>' +
+    (sv ? '<button class="btn sm" data-open="' + esc(l.id) + '">Apri la scheda</button>' : (l.escluso ? '<span class="tag r">Esclusa</span>' : '<button class="btn sm pr" id="addsel">+ Aggiungi alla selezione</button>')) + '</div>' +
+    '<p class="sm mu" style="margin-top:14px">Dati pubblici da ' + esc((l.fonti || []).join(', ') || 'fonti aperte') + '. Prima di contattare, controlla su Google che nome, telefono e sito siano giusti.</p>';
+  $('#mdx').onclick = () => { d.classList.add('hide'); S.sel = null; punti(); };
+  const b = $('#addsel'); if (b) b.onclick = async () => {
+    const extra = [l.facebook && 'Facebook: ' + l.facebook, l.instagram && 'Instagram: ' + l.instagram, 'Fonti: ' + (l.fonti || []).join(', ') + ' (affidabilità ' + conf + '%)'].filter(Boolean).join('\n');
+    const a = { id: l.id, nome: l.nome, categoria: l.categoria, ricetta: l.ricetta, tipo: l.tipo || '', indirizzo: l.indirizzo, comune: l.comune, lat: l.lat, lon: l.lon, telefono: l.telefono, email: l.email, sito: l.sito, orari: l.orari || '', osm: l.osm || '', punteggio: l.punteggio, perche: l.perche, stato: 'Selezionata', canale: '', note: extra, prossima: '', verifiche: {}, economia: {}, offerta: {}, fonteContatto: l.email ? 'dati pubblici (' + (l.fonti || []).join(', ') + ') — da confermare sul sito' : '' };
+    await salva(norm(a)); toast('Aggiunta alla selezione'); dettaglio(id); listaRis();
+  };
 }
 
 /* ================= SELEZIONE ================= */

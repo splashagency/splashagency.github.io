@@ -60,7 +60,7 @@
   const ATECO_OK = /^(1[0-9]|2[0-9]|3[0-9]|4[1-3]|45|46|49|5[0-3]|5[89]|6[0-3]|69|7[0-9]|8[0-2]|95)/;
   const ATECO_LOC = /^(47|55|56\.10\.(11|12|20)|86\.2|93\.13|96\.0[24]|68\.31|85\.5[35])/;
   const ATECO_NO = /^(47\.(11|19|26|30|62|78\.4|9)|56\.10\.30|56\.[23])/;
-  const NO_TXT = /\b(bar|caff|gelat|cremeri|yogurt|tabacch|edicola|kebab|piadin|fast food|chiosc|sala giochi|slot|scommess|supermerc|ipermerc|discount|centro commerciale|parrocchi|partito|comune di|ausl|poliambulatorio ausl|carabinieri|polizia|scuola statale|istituto comprensivo|asilo nido comunale)/i;
+  const NO_TXT = /\b(bar\b|caff|gelat|cremeri|yogurt|tabacch|edicola|kebab|piadin|fast food|chiosc|sala giochi|slot|scommess|supermerc|ipermerc|discount|centro commerciale|parrocchi|partito|comune di|ausl|poliambulatorio ausl|carabinieri|polizia|scuola statale|istituto comprensivo|asilo nido comunale)/i;
   const LOC_TXT = /(ristor|trattor|osteri|pizz|pasticc|panific|forno|gastronom|alimentar|macelle|pescher|frutta|enotec|abbigliam|calzatur|boutique|profumer|cosmetic|parrucch|barbier|estet|unghie|tatuag|farmaci|sanitaria|ottic|gioiell|giocattol|librer|cartoler|telefonia|animali|fior|ferrament|arredo|mobili|negozio|palestr|fitness|yoga|pilates|dentist|odontoiatr|medic|fisioterap|veterinar|hotel|b&b|bed and|affittacamer|agriturism|immobil|autoscuol|agenzia viaggi|lavanderi|calzolai|sartori)/i;
   SP.target = function (l) {
     if (SP.isCatena(l)) return { tipo: 'escluso', perche: 'catena o grande gruppo' };
