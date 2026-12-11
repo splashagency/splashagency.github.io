@@ -233,6 +233,60 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 #vmod video{width:100%;height:100%;display:block}
 #vmod .vx{position:absolute;top:-52px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid #3A3A3C;background:rgba(20,20,22,.8);color:#F5F5F7;font-size:20px;cursor:pointer}
 @media (max-width:600px){#vmod .vx{top:auto;bottom:-56px;right:50%;transform:translateX(50%)}}
+.smx{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,88px);align-items:center}
+.smx-l{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.smx-l>div{padding:18px;border-radius:20px;background:#121214;border:1px solid #232326}
+.smx-l i{font-style:normal;font-size:12px;font-weight:700;color:var(--a);letter-spacing:.1em}
+.smx-l b{display:block;margin-top:8px;font-size:18px;color:#F5F5F7;letter-spacing:-.01em}
+.smx-l span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:#8E8E93}
+.smx-v{position:relative}
+.smx-w{border-radius:22px;overflow:hidden;background:#0E0F12;border:1px solid #2A2A2E;box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 0 1px rgba(74,134,255,.08);transform:perspective(1600px) rotateY(-8deg) rotateX(4deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.smx-v:hover .smx-w{transform:perspective(1600px) rotateY(-3deg) rotateX(2deg)}
+.smx-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #1F2025;background:#141519}
+.smx-bar i{width:10px;height:10px;border-radius:50%;background:#3A3A3C}
+.smx-bar span{margin-left:12px;font:500 12px 'Inter Tight',sans-serif;color:#6E6E73}
+.smx-b{display:grid;grid-template-columns:120px 1fr;min-height:380px}
+.smx-side{padding:16px 10px;border-right:1px solid #1F2025;display:flex;flex-direction:column;gap:4px;background:#101114}
+.smx-side b{font-size:18px;color:#F5F5F7;padding:0 8px 12px;letter-spacing:-.03em}
+.smx-side b em{color:var(--a);font-style:normal}
+.smx-side span{font-size:13px;color:#8E8E93;padding:8px;border-radius:9px}
+.smx-side span.on{background:#1E2026;color:#F5F5F7;box-shadow:inset 2px 0 0 var(--a)}
+.smx-main{padding:18px;display:flex;flex-direction:column;gap:12px}
+.smx-hi{font-size:20px;font-weight:800;color:#F5F5F7;letter-spacing:-.02em}
+.smx-hi em{font-style:normal;font-weight:500;color:#8E8E93;font-size:15px}
+.smx-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.smx-k div{padding:10px 12px;border-radius:12px;background:#16181C;border:1px solid #23252B}
+.smx-k span{display:block;font-size:11px;color:#8E8E93}
+.smx-k b{font-size:22px;color:#F5F5F7}
+.smx-k b.g{color:#2BD47D}
+.smx-g{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;flex:1}
+.smx-map{position:relative;border-radius:12px;min-height:170px;background:radial-gradient(circle at 50% 50%,rgba(74,134,255,.14),transparent 70%),repeating-linear-gradient(0deg,#15171C 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#15171C 0 1px,transparent 1px 22px),#0F1013;border:1px solid #23252B;overflow:hidden}
+.smx-map i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#4A86FF;box-shadow:0 0 0 4px rgba(74,134,255,.2);animation:smxP 2.6s ease-in-out infinite}
+.smx-map i.h{background:#2BD47D;box-shadow:0 0 0 4px rgba(43,212,125,.2)}
+.smx-map i:nth-child(2n){animation-delay:.6s}.smx-map i:nth-child(3n){animation-delay:1.2s}
+@keyframes smxP{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.smx-li{display:flex;flex-direction:column;gap:6px}
+.smx-li div{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:10px;background:#16181C;border:1px solid #23252B}
+.smx-li b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(43,212,125,.15);color:#8FF0BF;font-size:12px}
+.smx-li span{font-size:12.5px;color:#E5E5EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smx-li em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(74,134,255,.16);color:#A9C4FF}
+.smx-cap{margin:14px 0 0;text-align:center;font-size:13px;color:#6E6E73}
+.prz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.pz{position:relative;border-radius:28px;padding:32px 28px;background:#121214;border:1px solid #232326;display:flex;flex-direction:column}
+.pz-r{background:linear-gradient(180deg,rgba(74,134,255,.12),#121214 55%);border-color:rgba(74,134,255,.55);box-shadow:0 30px 80px rgba(74,134,255,.12)}
+.pz-t{position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:var(--a);color:#0A0A0A}
+.pz-n{font-size:26px;font-weight:800;color:#F5F5F7;letter-spacing:-.02em}
+.pz-s{margin-top:4px;font-size:15px;color:#8E8E93}
+.pz-p{margin:22px 0 22px;font-size:56px;font-weight:800;letter-spacing:-.04em;color:#F5F5F7;line-height:1}
+.pz-p span{font-size:16px;font-weight:600;color:#8E8E93;letter-spacing:0;margin-right:2px}
+.pz-p small{font-size:18px;font-weight:600;color:#8E8E93;letter-spacing:0}
+.pz .ls{font-size:15.5px}
+.pz-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.pz-f>div{padding:20px 22px;border-radius:20px;border:1px solid #232326}
+.pz-f b{display:block;color:#F5F5F7;font-size:17px}
+.pz-f span{display:block;margin-top:4px;color:#8E8E93;font-size:14.5px;line-height:1.45}
+@media (max-width:1000px){.smx{grid-template-columns:1fr}.smx-w{transform:none}.prz,.pz-f{grid-template-columns:1fr}}
+@media (max-width:620px){.smx-l{grid-template-columns:1fr}.smx-b{grid-template-columns:1fr}.smx-side{display:none}.smx-g{grid-template-columns:1fr}.smx-map{min-height:130px}.pz-p{font-size:46px}}
 </style>
 </head>
 <body>
@@ -246,6 +300,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <a href="#calcola" class="nl" style="color: #A1A1A6">Calcola</a>
 <a href="#storie" class="nl" style="color: #A1A1A6">Prima e dopo</a>
 <a href="#anteprima" class="nl" style="color: #A1A1A6">Provalo</a>
+<a href="#prezzi" class="nl" style="color: #A1A1A6">Prezzi</a>
 <a href="#faq" class="nl" style="color: #A1A1A6">Domande</a>
 <a href="#racconta" class="btn" style="min-height: 40px; padding: 0 18px; font-size: 14px; background: #F5F5F7; color: #0A0A0A">Racconta il tuo caso</a>
 </div>
@@ -333,6 +388,42 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 </div>
 </div>
 </section>
+<section id="sumisura" style="padding: 140px 0 120px; border-top: 1px solid #1C1C1E; position: relative; overflow: hidden; overflow: clip">
+<div class="c">
+<div class="smx">
+<div class="smx-t">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Sistemi su misura</p>
+<h2 class="rv" style="margin: 0 0 24px; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -.045em; font-weight: 800; color: #F5F5F7">Un programma tutto tuo. <span class="se" style="color: #8E8E93; font-weight: 400">Fatto da zero.</span></h2>
+<p class="rv" style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; color: #A1A1A6">Il sistema con cui troviamo e seguiamo i nostri clienti l'abbiamo costruito noi: cerca le attività sulla mappa, dà un punteggio, prepara chiamate e mail, segue ogni trattativa. Se ti serve qualcosa del genere per la tua attività, lo costruiamo su di te.</p>
+<div class="smx-l rv">
+<div><i>01</i><b>Trovare clienti</b><span>Ricerca sulla mappa, schede, punteggi e promemoria per chi chiamare.</span></div>
+<div><i>02</i><b>Gestionale</b><span>Clienti, ordini, magazzino, scadenze: come lavori tu, non come vuole un programma.</span></div>
+<div><i>03</i><b>Area riservata</b><span>Un portale dove i tuoi clienti caricano documenti, ordinano o seguono una pratica.</span></div>
+<div><i>04</i><b>Messaggi automatici</b><span>Mail, WhatsApp e documenti che partono da soli al momento giusto.</span></div>
+</div>
+<div class="rv" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; align-items: center"><a href="#racconta" class="btn js-sm" style="background: var(--a); color: #0A0A0A">Raccontaci il progetto <span aria-hidden="true">→</span></a><span style="font-size: 15px; color: #8E8E93">Preventivo chiaro, anche in 12 rate.</span></div>
+</div>
+<div class="smx-v zm" aria-hidden="true">
+<div class="smx-w">
+<div class="smx-bar"><i></i><i></i><i></i><span>il-tuo-sistema</span></div>
+<div class="smx-b">
+<div class="smx-side"><b>tuo<em>.</em></b><span class="on">Oggi</span><span>Clienti</span><span>Ordini</span><span>Scadenze</span><span>Numeri</span></div>
+<div class="smx-main">
+<div class="smx-hi">Buongiorno.<em> Oggi hai 6 cose da fare.</em></div>
+<div class="smx-k"><div><span>Da chiamare</span><b>4</b></div><div><span>Ordini aperti</span><b>12</b></div><div><span>Entrate del mese</span><b class="g">+18%</b></div></div>
+<div class="smx-g">
+<div class="smx-map"><i style="left:22%;top:30%"></i><i style="left:48%;top:52%" class="h"></i><i style="left:70%;top:24%"></i><i style="left:36%;top:72%"></i><i style="left:80%;top:64%" class="h"></i><i style="left:58%;top:36%"></i><i style="left:14%;top:60%"></i></div>
+<div class="smx-li"><div><b>88</b><span>Studio Rossi</span><em>chiama</em></div><div><b>82</b><span>Forno Centrale</span><em>mail</em></div><div><b>77</b><span>Officina Neri</span><em>bozza</em></div><div><b>71</b><span>Bar Duomo</span><em>chiama</em></div></div>
+</div>
+</div>
+</div>
+</div>
+<p class="smx-cap">Esempio dimostrativo</p>
+</div>
+</div>
+</div>
+</section>
+
 <section id="calcola" style="background: var(--a); color: #0A0A0A; padding: 140px 0; border-radius: 48px">
 <div class="c">
 <p class="rv" style="margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase">Il conto che nessuno fa</p>
@@ -575,6 +666,19 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 </div>
 </div>
 </section>
+<section id="prezzi" style="padding: 140px 0 60px">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Prezzi chiari</p>
+<h2 class="rv" style="margin: 0 0 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px; color: #F5F5F7">Un canone al mese. <span class="se" style="color: #8E8E93; font-weight: 400">Tutto dentro.</span></h2>
+<p class="rv" style="margin: 0 0 56px; max-width: 720px; font-size: 20px; line-height: 1.5; color: #A1A1A6">Niente spesa da mille euro tutta subito e niente modifiche pagate a parte. Paghi poco ogni mese e dentro c'è il lavoro fatto su misura, la parte tecnica e noi che ci occupiamo di tutto. E il prezzo lo leggi qui, non te lo dice un venditore al telefono.</p>
+<div class="prz">
+<div class="rv pz"><div class="pz-n">Presenza</div><div class="pz-s">Farsi trovare bene, subito</div><div class="pz-p"><span>da</span> 39 €<small>/mese</small></div><ul class="ls"><li>Sito fatto su misura</li><li>Dominio, hosting e sicurezza</li><li>Scheda Google sistemata</li><li>Mail col nome della tua attività</li><li>1 modifica al mese inclusa</li></ul></div>
+<div class="rv pz pz-r"><span class="pz-t">Il più scelto</span><div class="pz-n">Crescita</div><div class="pz-s">Più clienti, meno telefono</div><div class="pz-p"><span>da</span> 79 €<small>/mese</small></div><ul class="ls"><li>Tutto di Presenza</li><li>1 funzione a scelta: prenotazioni, menu digitale, preventivi o ordini</li><li>Sistema per avere recensioni</li><li>WhatsApp Business organizzato</li><li>3 modifiche al mese incluse</li></ul></div>
+<div class="rv pz"><div class="pz-n">Su misura</div><div class="pz-s">Ce ne occupiamo noi</div><div class="pz-p"><span>da</span> 149 €<small>/mese</small></div><ul class="ls"><li>Tutto di Crescita</li><li>2 funzioni incluse</li><li>Google e social seguiti da noi</li><li>6 modifiche al mese incluse</li><li>Referente dedicato</li></ul></div>
+</div>
+<div class="rv pz-f"><div><b>Attivazione gratis</b><span>scegliendo 12 mesi. Poi si continua mese per mese.</span></div><div><b>Aggiunte da 9 €/mese</b><span>lingue, social, newsletter, pubblicità, negozio online.</span></div><div><b>Il dominio è tuo</b><span>intestato a te, sempre.</span></div></div>
+</div>
+</section>
 <section style="padding: 40px 0 140px">
 <div class="c" style="display: flex; flex-wrap: wrap; gap: 16px">
 <div class="rv" style="flex: 3 1 520px; min-width: 0; border-radius: 32px; padding: clamp(32px, 4vw, 56px); background: #F5F5F7; color: #1D1D1F">
@@ -646,7 +750,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 </div>
 <div class="fs pop" data-step="2" hidden style="display: flex; flex-direction: column; gap: 36px">
 <h3 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); letter-spacing: -.035em; font-weight: 700">Il tuo prima. <span class="se" style="font-weight: 400">Cosa non funziona?</span></h3>
-<div><span class="lb">Cosa ti pesa di più? Scegli tutto quello che vale. <span class="req" aria-hidden="true">*</span></span><div class="cg" data-name="problemi" data-multi="1" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Mail e messaggi</button><button type="button" class="chip" data-on="no" aria-pressed="false">Appuntamenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Preventivi e documenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Logo e grafica</button><button type="button" class="chip" data-on="no" aria-pressed="false">Menu e listini</button><button type="button" class="chip" data-on="no" aria-pressed="false">Farsi trovare online</button><button type="button" class="chip" data-on="no" aria-pressed="false">Social</button><button type="button" class="chip" data-on="no" aria-pressed="false">Organizzazione interna</button></div></div>
+<div><span class="lb">Cosa ti pesa di più? Scegli tutto quello che vale. <span class="req" aria-hidden="true">*</span></span><div class="cg" data-name="problemi" data-multi="1" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="chip" data-on="no" aria-pressed="false">Mail e messaggi</button><button type="button" class="chip" data-on="no" aria-pressed="false">Appuntamenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Preventivi e documenti</button><button type="button" class="chip" data-on="no" aria-pressed="false">Logo e grafica</button><button type="button" class="chip" data-on="no" aria-pressed="false">Menu e listini</button><button type="button" class="chip" data-on="no" aria-pressed="false">Farsi trovare online</button><button type="button" class="chip" data-on="no" aria-pressed="false">Social</button><button type="button" class="chip" data-on="no" aria-pressed="false">Organizzazione interna</button><button type="button" class="chip" data-on="no" aria-pressed="false">Sistema su misura</button></div></div>
 <div><label class="lb" for="f-story">Raccontaci una giornata tipo, o il momento in cui hai pensato: «così non va». <span class="req" aria-hidden="true">*</span></label><textarea id="f-story" required name="situazione" class="fi" rows="6" placeholder="Es. Ogni sera chiudo il locale e passo un'ora a rispondere ai messaggi…"></textarea></div>
 </div>
 <div class="fs pop" data-step="3" hidden style="display: flex; flex-direction: column; gap: 32px">
@@ -692,7 +796,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <div class="c" style="display: flex; flex-wrap: wrap; gap: 64px">
 <h2 class="rv" style="flex: 1 1 300px; margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.045em; font-weight: 700">Domande <span class="se" style="font-weight: 400">frequenti</span></h2>
 <div style="flex: 2 1 560px; min-width: 0; border-top: 1px solid #D1D1D6">
-<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Quanto costa?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Ogni piano è diverso, quindi il prezzo nasce dalla tua storia. Dopo la prima chiacchierata ricevi un preventivo scritto e chiaro. La prima analisi è gratuita e i piani partono da 190 €.</p></details>
+<details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Quanto costa?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Paghi un canone al mese, con tutto dentro: si parte da 39 € al mese e l'attivazione è gratis scegliendo 12 mesi. Dopo la prima chiacchierata, che è gratuita, ricevi una proposta scritta con il canone esatto e quello che include. Per i sistemi su misura facciamo un preventivo a parte, pagabile anche in 12 rate.</p></details>
 <details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Perché prendete poche attività al mese?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Perché ogni servizio è costruito a mano su una sola attività, con un referente che la segue. Se ne prendessimo troppe, diventeremmo l'agenzia con i pacchetti standard che non vogliamo essere.</p></details>
 <details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Quanto tempo ci vuole?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">Le date le fissiamo insieme nel piano, settimana per settimana. Di solito il primo risultato arriva in una o due settimane.</p></details>
 <details style="border-bottom: 1px solid #D1D1D6; padding: 26px 0"><summary style="display: flex; justify-content: space-between; gap: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em">Devo essere bravo con la tecnologia?<span class="pl" aria-hidden="true" style="font-size: 28px; font-weight: 400; line-height: 1">+</span></summary><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #48484A">No. La parte tecnica è nostra. Tu ricevi strumenti semplici e ti spieghiamo tutto finché non ti senti a tuo agio.</p></details>
@@ -1252,6 +1356,16 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
   m.addEventListener('click', function (e) { if (e.target === m || e.target.classList.contains('vx')) chiudi(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') chiudi(); });
   v.addEventListener('ended', function () { setTimeout(chiudi, 600); });
+})();
+</script>
+<script>
+/* «Raccontaci il progetto»: spunta già «Sistema su misura» nel modulo */
+(function () {
+  var b = document.querySelector('.js-sm'); if (!b) return;
+  b.addEventListener('click', function () {
+    var g = document.querySelector('[data-name="problemi"]'); if (!g) return;
+    Array.prototype.forEach.call(g.querySelectorAll('button'), function (x) { if (x.textContent.trim() === 'Sistema su misura' && x.getAttribute('data-on') !== 'si') x.click(); });
+  });
 })();
 </script>
 </body>
