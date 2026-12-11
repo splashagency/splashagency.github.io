@@ -101,6 +101,99 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 .ferr{margin:14px 0 0;color:#D93025;font-size:15px;font-weight:600;line-height:1.4}
 .ferr:empty{display:none}
 
+.svg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.svg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.svg4{grid-template-columns:1fr}}
+.ap-glow{position:absolute;width:900px;height:900px;right:-300px;top:10%;background:radial-gradient(closest-side,rgba(74,134,255,.18),transparent);pointer-events:none}
+.ap{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.ap-lb{display:block;font:600 15px 'Inter Tight',sans-serif;color:#F5F5F7;margin:22px 0 10px}
+.ap-lb:first-child{margin-top:0}
+.ap-in{width:100%;box-sizing:border-box;height:54px;padding:0 18px;border-radius:14px;border:1px solid #2A2A2E;background:#141416;color:#F5F5F7;font:400 17px 'Inter Tight',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.ap-in:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(74,134,255,.18)}
+.ap-in::placeholder{color:#6E6E73}
+.ap-ch{display:flex;flex-wrap:wrap;gap:8px}
+.ap-ch button,.ap-st button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #2A2A2E;background:transparent;color:#A1A1A6;font:600 14.5px 'Inter Tight',sans-serif;cursor:pointer;transition:all .2s}
+.ap-ch button:hover,.ap-st button:hover{border-color:#48484A;color:#F5F5F7}
+.ap-ch button[aria-checked="true"]{background:#F5F5F7;border-color:#F5F5F7;color:#0A0A0A}
+.ap-st{display:flex;gap:8px;flex-wrap:wrap}
+.ap-st button{display:inline-flex;align-items:center;gap:9px;padding-left:10px}
+.ap-st button i{width:22px;height:22px;border-radius:50%;border:1px solid #48484A;display:block}
+.ap-st button[aria-checked="true"]{border-color:var(--a);color:#F5F5F7;background:rgba(74,134,255,.1)}
+.ap-sw{background:conic-gradient(var(--a),#E2683C,#36C28A,var(--a))}
+.ap-stage{position:relative;aspect-ratio:16/11.4;min-width:0}
+.ap-desk{position:absolute;left:0;top:0;width:88%;height:86%;border-radius:18px;overflow:hidden;background:#1C1C1E;border:1px solid #2A2A2E;box-shadow:0 50px 120px rgba(0,0,0,.6);display:flex;flex-direction:column}
+.ap-bar{height:34px;flex:none;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1C1C1E;border-bottom:1px solid #2A2A2E}
+.ap-bar i{width:10px;height:10px;border-radius:50%;background:#3A3A3C}
+.ap-bar span{margin-left:14px;flex:1;max-width:320px;height:22px;border-radius:7px;background:#2A2A2E;color:#A1A1A6;font:500 12px/22px 'Inter Tight',sans-serif;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-vp{position:relative;flex:1;overflow:hidden}
+.ap-scr{position:absolute;left:0;top:0;width:1100px;transform-origin:0 0}
+.ap-ph{position:absolute;right:0;bottom:0;width:27%;aspect-ratio:9/19;border-radius:34px;background:#0A0A0A;border:7px solid #232325;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px #3A3A3C;overflow:hidden}
+.ap-nt{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:12px;background:#000;z-index:3}
+.ap-pvp{position:absolute;inset:0;overflow:hidden}
+.ap-pscr{position:absolute;left:0;top:0;width:375px;transform-origin:0 0}
+.ap-scan{position:absolute;inset:0;pointer-events:none;border-radius:18px;opacity:0;background:linear-gradient(180deg,transparent 0,rgba(74,134,255,.0) 40%,rgba(74,134,255,.28) 50%,rgba(74,134,255,0) 60%,transparent 100%);background-size:100% 220%;background-repeat:no-repeat}
+.ap-stage.go .ap-scan{animation:apScan .9s cubic-bezier(.4,0,.2,1)}
+@keyframes apScan{0%{opacity:1;background-position:0 120%}100%{opacity:0;background-position:0 -40%}}
+.ap-stage.go .mk-b{animation:apIn .7s cubic-bezier(.2,.7,.2,1) both}
+.ap-stage.go .mk-b:nth-child(2){animation-delay:.08s}.ap-stage.go .mk-b:nth-child(3){animation-delay:.16s}.ap-stage.go .mk-b:nth-child(4){animation-delay:.24s}.ap-stage.go .mk-b:nth-child(5){animation-delay:.32s}
+@keyframes apIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* sito finto */
+.mk{--k:#E2683C;--bg:#101115;--tx:#F5F5F7;--mu:#9A9AA2;--cd:#1A1B20;--ln:#2A2B31;background:var(--bg);color:var(--tx);font-family:'Inter Tight',sans-serif;min-height:100%}
+.mk.carta{--bg:#F4EFE7;--tx:#1D1B18;--mu:#6F675C;--cd:#FFFFFF;--ln:#E2DACD}
+.mk.forte{--bg:var(--k);--tx:#0D0D0D;--mu:rgba(0,0,0,.62);--cd:rgba(255,255,255,.22);--ln:rgba(0,0,0,.14)}
+.mk-nav{display:flex;align-items:center;gap:14px;padding:22px 48px}
+.mk-lo{width:38px;height:38px;border-radius:12px;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.mk.forte .mk-lo{background:#0D0D0D;color:var(--k)}
+.mk-nm{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.mk.carta .mk-nm{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:24px}
+.mk-lk{margin-left:auto;display:flex;gap:26px;font-size:14px;color:var(--mu);font-weight:600}
+.mk-cta{height:40px;padding:0 18px;border-radius:999px;background:var(--k);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;margin-left:22px}
+.mk.forte .mk-cta{background:#0D0D0D;color:#fff}
+.mk-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:40px 48px 46px}
+.mk-ey{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--k)}
+.mk.forte .mk-ey{color:#0D0D0D}
+.mk-ey i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.mk-h{margin:16px 0 16px;font-size:58px;line-height:1;letter-spacing:-.045em;font-weight:800}
+.mk.carta .mk-h{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em;font-size:66px}
+.mk-h em{font-style:normal;color:var(--k)}
+.mk.carta .mk-h em{font-style:italic}
+.mk.forte .mk-h em{color:#fff}
+.mk-p{margin:0;font-size:18px;line-height:1.5;color:var(--mu);max-width:470px}
+.mk-bt{display:flex;gap:10px;margin-top:26px}
+.mk-b1,.mk-b2{height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.mk-b1{background:var(--k);color:#fff}
+.mk.forte .mk-b1{background:#0D0D0D}
+.mk-b2{border:1.5px solid var(--ln);color:var(--tx)}
+.mk-art{position:relative;height:330px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,color-mix(in srgb,var(--k) 75%,#fff 10%),transparent 60%),radial-gradient(90% 80% at 10% 100%,color-mix(in srgb,var(--k) 55%,#000 30%),transparent 70%),color-mix(in srgb,var(--k) 22%,var(--bg))}
+.mk.forte .mk-art{background:radial-gradient(100% 80% at 80% 0%,rgba(255,255,255,.55),transparent 60%),rgba(0,0,0,.18)}
+.mk-art svg{position:absolute;right:-6%;bottom:-10%;width:78%;height:auto;color:rgba(255,255,255,.88);filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
+.mk-tag{position:absolute;left:18px;top:18px;padding:10px 14px;border-radius:14px;background:rgba(10,10,12,.55);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.mk-tag b{width:8px;height:8px;border-radius:50%;background:#34C759;box-shadow:0 0 0 4px rgba(52,199,89,.25)}
+.mk-tg2{left:auto;right:18px;top:auto;bottom:18px;background:rgba(255,255,255,.9);color:#111}
+.mk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 48px 48px}
+.mk-c{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:20px}
+.mk-c i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 18%,transparent);color:var(--k);font-style:normal;font-weight:800}
+.mk.forte .mk-c i{background:rgba(0,0,0,.12);color:#0D0D0D}
+.mk-c b{display:block;margin-top:14px;font-size:16px}
+.mk-c span{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--mu)}
+/* telefono */
+.mk.ph .mk-nav{padding:46px 20px 12px}
+.mk.ph .mk-nm{font-size:17px}
+.mk.ph .mk-lk{display:none}
+.mk.ph .mk-cta{display:none}
+.mk.ph .mk-hero{grid-template-columns:1fr;padding:18px 20px 20px;gap:22px}
+.mk.ph .mk-h{font-size:42px}
+.mk.ph.carta .mk-h{font-size:46px}
+.mk.ph .mk-p{font-size:16px}
+.mk.ph .mk-bt{flex-direction:column}
+.mk.ph .mk-b1,.mk.ph .mk-b2{justify-content:center}
+.mk.ph .mk-art{height:230px;order:-1}
+.mk.ph .mk-cards{grid-template-columns:1fr;padding:0 20px 120px}
+.mk-dock{position:absolute;left:12px;right:12px;bottom:14px;height:58px;border-radius:20px;background:rgba(20,20,22,.92);backdrop-filter:blur(10px);display:flex;gap:8px;padding:8px;z-index:2}
+.mk-dock span{flex:1;border-radius:14px;background:var(--k);color:#fff;font:700 15px/42px 'Inter Tight',sans-serif;text-align:center}
+.mk-dock em{width:42px;border-radius:14px;background:#25D366;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+@media (max-width:1000px){.ap{grid-template-columns:1fr}.ap-stage{max-width:760px;width:100%;margin:0 auto}}
+@media (max-width:620px){.ap-stage{aspect-ratio:auto;height:620px}.ap-desk{display:none}.ap-ph{left:50%;right:auto;transform:translateX(-50%);width:290px;aspect-ratio:auto;height:600px}}
 </style>
 </head>
 <body>
@@ -113,6 +206,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <a href="#servizi" class="nl" style="color: #A1A1A6">Servizi</a>
 <a href="#calcola" class="nl" style="color: #A1A1A6">Calcola</a>
 <a href="#storie" class="nl" style="color: #A1A1A6">Prima e dopo</a>
+<a href="#anteprima" class="nl" style="color: #A1A1A6">Provalo</a>
 <a href="#faq" class="nl" style="color: #A1A1A6">Domande</a>
 <a href="#racconta" class="btn" style="min-height: 40px; padding: 0 18px; font-size: 14px; background: #F5F5F7; color: #0A0A0A">Racconta il tuo caso</a>
 </div>
@@ -188,7 +282,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Cosa facciamo</p>
 <h2 class="rv" style="margin: 0 0 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px">Tutto quello che non è il tuo mestiere. <span class="se" style="color: #8E8E93; font-weight: 400">Lo facciamo noi.</span></h2>
 <p class="rv" style="margin: 0 0 64px; max-width: 680px; font-size: 20px; line-height: 1.5; color: #A1A1A6">Quattro aree, infinite combinazioni. Non scegli da un listino: prendiamo solo i pezzi che servono alla tua attività e li costruiamo su di te.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<div class="svg4">
 <div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle></svg></div><div class="sn">01</div><h3 class="st">Immagine</h3><p class="sp">Come ti vedono i clienti, dalla vetrina allo smartphone.</p><ul class="ls"><li>Logo, colori e identità</li><li>Menu e listini riscritti</li><li>Grafiche per social e vetrina</li><li>Volantini, insegne, biglietti</li></ul></div>
 <div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></div><div class="sn">02</div><h3 class="st">Comunicazione</h3><p class="sp">Una segreteria che risponde come risponderesti tu.</p><ul class="ls"><li>Mail e WhatsApp gestiti</li><li>Risposte pronte nel tuo tono</li><li>Messaggi in più lingue</li><li>Richiesta di recensioni</li></ul></div>
 <div class="rv sv"><div class="si"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></div><div class="sn">03</div><h3 class="st">Organizzazione</h3><p class="sp">Meno caos, meno dimenticanze, meno telefonate.</p><ul class="ls"><li>Prenotazioni e promemoria</li><li>Preventivi col tuo marchio</li><li>Checklist e procedure</li><li>Automazioni per i lavori ripetitivi</li></ul></div>
@@ -421,7 +515,10 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 </div></div><div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 2px; margin-left: -1px; background: #FFFFFF; pointer-events: none; z-index: 2"><div class="hd" style="position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,.45)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6"></path><path d="M15 6l6 6-6 6"></path></svg></div></div>
 <span aria-hidden="true" style="position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; background: rgba(10,10,10,.78); color: #F5F5F7; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Prima</span>
 <span aria-hidden="true" style="position: absolute; right: 16px; top: 16px; z-index: 2; pointer-events: none; background: var(--a); color: #0A0A0A; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px; padding: 8px 14px">Dopo</span>
-<input type="range" class="ba" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo"></div><p style="margin: 0; text-align: center; font-size: 14px; color: #8E8E93">← Trascina per vedere la trasformazione →</p></div></div></article>id="confronto" style="padding: 160px 0 120px">
+<input type="range" class="ba" min="0" max="100" value="50" aria-label="Trascina per confrontare prima e dopo"></div><p style="margin: 0; text-align: center; font-size: 14px; color: #8E8E93">← Trascina per vedere la trasformazione →</p></div></div></article>
+</div>
+</section>
+<section id="confronto" style="padding: 160px 0 120px">
 <div class="c">
 <p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Le alternative</p>
 <h2 class="rv" style="margin: 0 0 56px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px">Puoi continuare così. <span class="se" style="color: #8E8E93; font-weight: 400">Oppure.</span></h2>
@@ -451,6 +548,44 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--a)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
 <div style="font-size: clamp(26px, 3vw, 36px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; margin: 20px 0 14px">Zero rischi.</div>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #A1A1A6">La prima analisi è gratuita: ti diciamo cosa faremmo, quanto costa e in quanto tempo. Se non ti convince, ci salutiamo e <strong style="color: #F5F5F7">non devi nulla</strong>.</p>
+</div>
+</div>
+</section>
+<section id="anteprima" style="padding: 150px 0 140px; position: relative; overflow: hidden; overflow: clip">
+<div class="ap-glow" aria-hidden="true"></div>
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Prova adesso</p>
+<h2 class="rv" style="margin: 0 0 20px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px; color: #F5F5F7">Il tuo dopo, <span class="se" style="color: var(--a); font-weight: 400">in dieci secondi.</span></h2>
+<p class="rv" style="margin: 0 0 56px; max-width: 640px; font-size: 20px; line-height: 1.5; color: #A1A1A6">Scrivi il nome della tua attività e scegli il settore: vedi subito come potrebbe presentarsi online. È solo un assaggio. Quello vero lo costruiamo su di te.</p>
+<div class="ap">
+<div class="ap-ctl rv">
+<label class="ap-lb" for="apN">Come si chiama la tua attività?</label>
+<input id="apN" class="ap-in" type="text" maxlength="40" placeholder="Es. Trattoria da Ilario" autocomplete="off">
+<label class="ap-lb" for="apC">Dove ti trovi? <span style="color:#6E6E73;font-weight:500">(facoltativo)</span></label>
+<input id="apC" class="ap-in" type="text" maxlength="30" placeholder="Es. Pieve di Cento" autocomplete="off">
+<div class="ap-lb">Che attività è?</div>
+<div class="ap-ch" id="apS" role="radiogroup" aria-label="Settore">
+<button type="button" role="radio" data-s="rist" aria-checked="true">Ristorazione</button>
+<button type="button" role="radio" data-s="bel" aria-checked="false">Bellezza</button>
+<button type="button" role="radio" data-s="stud" aria-checked="false">Studio</button>
+<button type="button" role="radio" data-s="off" aria-checked="false">Officina</button>
+<button type="button" role="radio" data-s="neg" aria-checked="false">Negozio</button>
+<button type="button" role="radio" data-s="sal" aria-checked="false">Salute</button>
+</div>
+<div class="ap-lb">Che stile ti somiglia?</div>
+<div class="ap-st" id="apT" role="radiogroup" aria-label="Stile">
+<button type="button" role="radio" data-t="notte" aria-checked="true"><i style="background:#101115"></i>Notte</button>
+<button type="button" role="radio" data-t="carta" aria-checked="false"><i style="background:#F4EFE7"></i>Carta</button>
+<button type="button" role="radio" data-t="forte" aria-checked="false"><i class="ap-sw"></i>Deciso</button>
+</div>
+<a href="#racconta" id="apGo" class="btn" style="background: var(--a); color: #0A0A0A; margin-top: 34px">Mi piace, lo voglio vero <span aria-hidden="true">→</span></a>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6E6E73">Anteprima automatica e dimostrativa: niente viene salvato o inviato.</p>
+</div>
+<div class="ap-stage rv" id="apStage" aria-label="Anteprima del sito">
+<div class="ap-desk"><div class="ap-bar"><i></i><i></i><i></i><span id="apUrl">tuaattivita.it</span></div><div class="ap-vp"><div class="ap-scr" id="apD"></div></div></div>
+<div class="ap-ph"><div class="ap-nt"></div><div class="ap-pvp"><div class="ap-pscr" id="apP"></div></div></div>
+<div class="ap-scan" aria-hidden="true"></div>
+</div>
 </div>
 </div>
 </section>
@@ -942,6 +1077,72 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
   if (!RM) requestAnimationFrame(loop);
 })();
 
+</script>
+<script>
+/* Anteprima del sito: si costruisce mentre scrivi */
+(function () {
+  var $ = function (q) { return document.querySelector(q); };
+  var st = $('#apStage'); if (!st) return;
+  var ICO = {
+    rist: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="112" r="62"/><circle cx="100" cy="112" r="40"/><path d="M28 30v44c0 9 7 16 16 16v80M44 30v40M60 30v44c0 9-7 16-16 16"/><path d="M172 30c-14 6-22 24-22 48v20h22v72"/></svg>',
+    bel: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="58" cy="150" r="22"/><circle cx="142" cy="150" r="22"/><path d="M72 134L150 26M128 134L50 26"/><path d="M100 98v0"/></svg>',
+    stud: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M52 24h70l34 34v118H52z"/><path d="M122 24v34h34"/><path d="M74 92h60M74 116h60M74 140h36"/><circle cx="150" cy="156" r="22"/><path d="M140 156l7 7 14-14"/></svg>',
+    off: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="30"/><path d="M100 30v20M100 150v20M30 100h20M150 100h20M51 51l14 14M135 135l14 14M51 149l14-14M135 65l14-14"/><circle cx="100" cy="100" r="62"/></svg>',
+    neg: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 66h124l-10 110H48z"/><path d="M70 66V52a30 30 0 0160 0v14"/><path d="M76 104c8 14 40 14 48 0"/></svg>',
+    sal: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M100 172s-66-38-66-88c0-24 18-42 40-42 12 0 22 6 26 14 4-8 14-14 26-14 22 0 40 18 40 42 0 50-66 88-66 88z"/><path d="M60 104h24l10-20 14 40 10-20h22"/></svg>'
+  };
+  var T = {
+    rist: { k: '#E2683C', ey: 'Cucina di casa', h: function (n) { return '<em>' + n + '</em>, come a casa.'; }, p: 'Piatti veri, fatti come una volta{c}. Il menu sempre aggiornato, gli allergeni chiari e il tavolo prenotato in due tocchi.', b1: 'Prenota un tavolo', b2: 'Guarda il menu', lk: ['Menu', 'La nostra storia', 'Eventi'], tg: 'Aperto stasera', tg2: 'Menu in 3 lingue', c: [['Menu digitale', 'Con il QR sul tavolo, in italiano, inglese e tedesco.'], ['Prenotazioni online', 'Il telefono smette di squillare durante il servizio.'], ['Serate ed eventi', 'Le novità arrivano a chi è già venuto.']], dk: 'Prenota' },
+    bel: { k: '#D9789C', ey: 'Il tuo momento', h: function (n) { return '<em>' + n + '</em>, il tempo per te.'; }, p: 'Scegli il trattamento, il giorno e l\'orario{c}. Il promemoria arriva su WhatsApp il giorno prima.', b1: 'Prenota ora', b2: 'Trattamenti e prezzi', lk: ['Trattamenti', 'Chi siamo', 'Gift card'], tg: 'Posti liberi oggi', tg2: 'Prenoti in 30 secondi', c: [['Prenotazione 24 ore su 24', 'Anche la sera, anche la domenica.'], ['Promemoria automatici', 'Meno appuntamenti dimenticati.'], ['Gift card', 'Un regalo pronto, da comprare online.']], dk: 'Prenota' },
+    stud: { k: '#4A86FF', ey: 'Studio professionale', h: function (n) { return '<em>' + n + '</em>. Pratiche chiare, zero code.'; }, p: 'Carichi i documenti dal telefono, vedi a che punto è la tua pratica e fissi l\'appuntamento quando ti va{c}.', b1: 'Area clienti', b2: 'Fissa un appuntamento', lk: ['Servizi', 'Lo studio', 'Scadenze'], tg: 'Pratica 730: in lavorazione', tg2: 'Documenti caricati 4/5', c: [['Area clienti', 'Documenti, pratiche e scadenze in un solo posto.'], ['Liste documenti', 'Per ogni pratica, in parole semplici.'], ['Firma online', 'Niente più viaggi per una firma.']], dk: 'Area clienti' },
+    off: { k: '#F2B33D', ey: 'Officina e lavorazioni', h: function (n) { return '<em>' + n + '</em>. Lavori fatti bene.'; }, p: 'Mandaci una foto o un disegno e ricevi un preventivo chiaro{c}. Tagliandi e scadenze? Te li ricordiamo noi.', b1: 'Chiedi un preventivo', b2: 'I nostri lavori', lk: ['Servizi', 'Lavori', 'Contatti'], tg: 'Preventivo in 24 ore', tg2: 'Foto o disegno allegato', c: [['Preventivo con foto', 'Le richieste arrivano complete, non a metà.'], ['I lavori fatti', 'Un portfolio che parla al posto tuo.'], ['Promemoria scadenze', 'Tagliando, revisione, manutenzione.']], dk: 'Preventivo' },
+    neg: { k: '#2FB37E', ey: 'Il negozio sotto casa', h: function (n) { return '<em>' + n + '</em>, anche online.'; }, p: 'Guarda i prodotti, chiedi se sono disponibili e passa a ritirarli quando vuoi{c}.', b1: 'Vedi i prodotti', b2: 'Scrivici', lk: ['Prodotti', 'Novità', 'Dove siamo'], tg: 'Disponibile in negozio', tg2: 'Ritiro in giornata', c: [['Vetrina online', 'I prodotti sempre aggiornati, con i prezzi.'], ['Ordina e ritira', 'Prenoti online, paghi in negozio.'], ['Novità ogni settimana', 'Chi ti segue lo sa per primo.']], dk: 'Ordina' },
+    sal: { k: '#2BA8BE', ey: 'Studio medico', h: function (n) { return '<em>' + n + '</em>. La cura, senza attese.'; }, p: 'Prenoti visita o controllo online{c}, ricevi il promemoria e ti richiamiamo noi quando è ora.', b1: 'Prenota una visita', b2: 'I servizi', lk: ['Servizi', 'Lo staff', 'Orari'], tg: 'Primo posto libero: domani', tg2: 'Promemoria attivo', c: [['Prenotazione online', 'Visite e controlli, scegli tu l\'orario.'], ['Richiami automatici', 'Il controllo annuale non si dimentica.'], ['Lista d\'attesa', 'Se qualcuno disdice, il posto è tuo.']], dk: 'Prenota' }
+  };
+  var S = { s: 'rist', t: 'notte' };
+  function pulisci(x) { return String(x || '').replace(/[<>&"]/g, '').trim(); }
+  function iniziali(n) { var p = n.split(/\s+/).filter(function (w) { return w && !/^(trattoria|ristorante|pizzeria|bar|studio|officina|centro|salone|negozio|farmacia|osteria|da|di|del|della|dei|il|la|lo|le|e|&)$/i.test(w); }); if (!p.length) p = n.split(/\s+/); return ((p[0] || 'S')[0] + (p[1] ? p[1][0] : '')).toUpperCase(); }
+  function slug(n) { return (n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '') || 'tuaattivita') + '.it'; }
+  function sito(ph) {
+    var d = T[S.s], n = pulisci($('#apN').value) || 'La tua attività', c = pulisci($('#apC').value), cc = c ? ' a ' + c : '';
+    var h = '<div class="mk ' + S.t + (ph ? ' ph' : '') + '" style="--k:' + d.k + '">';
+    h += '<div class="mk-b mk-nav"><span class="mk-lo">' + iniziali(n) + '</span><span class="mk-nm">' + n + '</span><span class="mk-lk">' + d.lk.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</span><span class="mk-cta">' + d.b1 + '</span></div>';
+    h += '<div class="mk-b mk-hero"><div><span class="mk-ey"><i></i>' + d.ey + (c ? ' · ' + c : '') + '</span><h3 class="mk-h">' + d.h(n) + '</h3><p class="mk-p">' + d.p.replace('{c}', cc) + '</p><div class="mk-bt"><span class="mk-b1">' + d.b1 + ' →</span><span class="mk-b2">' + d.b2 + '</span></div></div>';
+    h += '<div class="mk-art">' + ICO[S.s] + '<span class="mk-tag"><b></b>' + d.tg + '</span><span class="mk-tag mk-tg2">' + d.tg2 + '</span></div></div>';
+    h += '<div class="mk-b mk-cards">' + d.c.map(function (x, i) { return '<div class="mk-c"><i>' + (i + 1) + '</i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>';
+    h += '</div>';
+    if (ph) h += '<div class="mk-dock"><span>' + d.dk + '</span><em>✆</em></div>';
+    return h;
+  }
+  function scala() {
+    var vp = st.querySelector('.ap-vp'), pv = st.querySelector('.ap-pvp');
+    if (vp && vp.clientWidth) $('#apD').style.transform = 'scale(' + vp.clientWidth / 1100 + ')';
+    if (pv && pv.clientWidth) $('#apP').style.transform = 'scale(' + pv.clientWidth / 375 + ')';
+  }
+  var tm;
+  function disegna(anim) {
+    $('#apD').innerHTML = sito(false); $('#apP').innerHTML = sito(true);
+    $('#apUrl').textContent = slug(pulisci($('#apN').value));
+    scala();
+    if (anim) { st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); }
+  }
+  function scegli(box, attr, val) { Array.prototype.forEach.call(document.querySelectorAll(box + ' button'), function (b) { b.setAttribute('aria-checked', b.getAttribute(attr) === val ? 'true' : 'false'); }); }
+  $('#apS').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.s = b.getAttribute('data-s'); scegli('#apS', 'data-s', S.s); disegna(true); });
+  $('#apT').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.t = b.getAttribute('data-t'); scegli('#apT', 'data-t', S.t); disegna(true); });
+  ['#apN', '#apC'].forEach(function (q) { $(q).addEventListener('input', function () { disegna(false); clearTimeout(tm); tm = setTimeout(function () { disegna(true); }, 650); }); });
+  addEventListener('resize', scala);
+  if ('ResizeObserver' in window) new ResizeObserver(scala).observe(st);
+  var SETT = { rist: 'Ristorazione', bel: 'Bellezza e benessere', stud: 'Studio o professionista', off: 'Artigianato e officine', neg: 'Commercio', sal: 'Studio o professionista' };
+  $('#apGo').addEventListener('click', function () {
+    var n = pulisci($('#apN').value), f = $('#f-biz');
+    if (f && n) f.value = n;
+    var g = document.querySelector('[data-name="settore"]');
+    if (g) Array.prototype.forEach.call(g.querySelectorAll('button'), function (b) { if (b.textContent.trim() === SETT[S.s] && b.getAttribute('data-on') !== 'si') b.click(); });
+  });
+  disegna(false);
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { disegna(true); io.disconnect(); } }); }, { threshold: 0.35 }) : null;
+  if (io) io.observe(st);
+})();
 </script>
 </body>
 </html>

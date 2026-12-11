@@ -20,6 +20,8 @@ a{color:var(--a2)}
 /* login */
 #login{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(900px circle at 70% 20%,rgba(74,134,255,.18),transparent 60%),var(--bg);z-index:50}
 #login .box{width:min(420px,92vw);background:var(--p1);border:1px solid var(--ln);border-radius:24px;padding:34px}
+#lgbg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#login .box{position:relative;background:rgba(16,17,20,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 40px 120px rgba(0,0,0,.55)}
 #login h1{margin:0 0 6px;font-size:34px;letter-spacing:-.03em}
 #login p{margin:0 0 22px;color:var(--mu)}
 .in{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--p2);outline:none;font-size:16px}
@@ -172,6 +174,81 @@ main{overflow:auto;position:relative}
 .ka a:hover,.ka button:hover{border-color:var(--a);color:var(--a2)}
 .kz{border:1px dashed var(--ln);border-radius:10px;padding:16px;text-align:center;font-size:12px;color:var(--mu)}
 #pvu.on{background:var(--a);color:#06101F;border-color:var(--a)}
+/* oggi */
+.og-eye{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--a2);margin-bottom:8px}
+.og-top{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.og-mid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.og-side{display:grid;gap:14px}
+.og-bot{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.og-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.og-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto auto 1fr;gap:26px;align-items:center;padding:22px 24px;background:radial-gradient(600px circle at 100% 0%,rgba(74,134,255,.16),transparent 60%),var(--p1)}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--p3)}
+.ring .fg{stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+.ring .in2{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .in2 b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.ring .in2 small{display:block;font-size:11.5px;color:var(--mu);font-weight:600;margin-top:4px}
+.og-msg{font-size:15px;line-height:1.5}
+.og-msg h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.og-msg p{margin:0;color:var(--mu)}
+.og-str{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.25);color:#FFD49A;font-size:13px;font-weight:700}
+.og-dots{display:flex;gap:4px;margin-top:12px}
+.og-dots i{width:16px;height:6px;border-radius:4px;background:var(--p3)}
+.og-dots i.on{background:var(--ok)}
+.og-dots i.half{background:rgba(43,212,125,.4)}
+.og-mese .big{font-size:36px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.og-mese .big small{font-size:15px;color:var(--mu);font-weight:600;letter-spacing:0}
+.og-goal{border:0;background:transparent;color:var(--a2);font-weight:700;font-size:13px;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
+.og-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.og-st div{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.og-st span{display:block;font-size:11.5px;color:var(--mu);font-weight:600}
+.og-st b{font-size:17px;font-variant-numeric:tabular-nums}
+.bar.tall{height:10px}
+.bar .pend{background:repeating-linear-gradient(45deg,rgba(74,134,255,.45) 0 6px,rgba(74,134,255,.25) 6px 12px)}
+.bar.st{display:flex}
+.bar.st i{border-radius:0}
+.og-gr{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:16px 4px 6px;display:flex;align-items:center;gap:8px}
+.og-gr:first-child{margin-top:0}
+.og-gr i{width:7px;height:7px;border-radius:50%}
+.og-t{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:9px 10px;border-radius:14px;border:1px solid transparent;cursor:pointer}
+.og-t:hover{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.06)}
+.og-t .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og-t .s{font-size:12.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og-t .go{opacity:.75}
+.og-t:hover .go{opacity:1}
+.og-ck{width:22px;height:22px;border-radius:7px;border:1.5px solid #3a3d46;display:grid;place-items:center;flex:none}
+.og-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.og-d{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:8px 6px;min-height:92px;text-align:center}
+.og-d.td{border-color:rgba(74,134,255,.6);background:rgba(74,134,255,.08)}
+.og-d .w{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.og-d .n{font-size:18px;font-weight:800;line-height:1.2}
+.og-d .ev{display:block;margin-top:5px;font-size:10.5px;line-height:1.25;padding:3px 4px;border-radius:6px;background:rgba(255,181,71,.12);color:#FFD49A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:0;width:100%}
+.og-d .ev.ap{background:rgba(43,212,125,.13);color:#8FF0BF}
+.og-ch{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;align-items:end;height:110px}
+.og-ch .c{display:flex;flex-direction:column-reverse;gap:2px;height:100%;position:relative}
+.og-ch .c i{display:block;border-radius:4px;min-height:0}
+.og-ch .c.z::after{content:'';display:block;height:3px;border-radius:3px;background:var(--p3)}
+.og-ch .c span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--mu)}
+.og-lg{display:flex;gap:14px;margin-top:26px;font-size:12px;color:var(--mu)}
+.og-lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.og-fn{display:grid;gap:4px}
+.og-fr{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center}
+.og-fr .lb{font-size:13px;font-weight:600}
+.og-fr .tr{height:30px;border-radius:9px;background:var(--p2);overflow:hidden;position:relative}
+.og-fr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.og-fr .tr b{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px}
+.og-fr .cv{font-size:12px;color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
+.og-cv{font-size:11.5px;color:var(--mu);padding:0 0 0 162px;height:14px;line-height:14px}
+.og-fe{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer}
+.og-fe:last-child{border-bottom:0}
+.og-fe .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--p3);font-size:14px}
+.og-fe .t{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og-fe .s{font-size:12px;color:var(--mu)}
+.og-fe .w{font-size:11.5px;color:var(--mu);white-space:nowrap}
+@media (max-width:1100px){.og-top,.og-mid,.og-bot{grid-template-columns:1fr}}
+@media (max-width:620px){.og-hero{grid-template-columns:auto auto;gap:16px}.og-msg{grid-column:1/-1}.ring{width:100px;height:100px}.og-wk{grid-template-columns:repeat(7,minmax(38px,1fr));overflow-x:auto}.og-fr{grid-template-columns:96px 1fr 48px}.og-cv{padding-left:108px}.og-st{grid-template-columns:1fr 1fr 1fr}.og-st b{font-size:15px}}
 @media (max-width:1200px){.psum{grid-template-columns:repeat(3,minmax(0,1fr))}.kb{grid-template-columns:repeat(5,250px)}}
 /* economia */
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -211,6 +288,7 @@ main{overflow:auto;position:relative}
 <body>
 
 <div id="login">
+  <canvas id="lgbg" aria-hidden="true"></canvas>
   <div class="box fade">
     <div class="logo" style="padding:0 0 18px">splash<b>.</b><small>HQ · area riservata</small></div>
     <h1>Bentornato.</h1>
@@ -239,12 +317,22 @@ main{overflow:auto;position:relative}
   <main>
     <!-- OGGI -->
     <section class="pg" id="pg-oggi">
-      <div class="hd"><div><h2>Oggi, <span class="se" id="dd"></span></h2><p>Le tue 10 chiamate e 5 mail del giorno, e cosa c'è da fare.</p></div>
+      <div class="hd"><div><div class="og-eye" id="ogeye"></div><h2 id="oghi"></h2><p id="ogsub"></p></div>
       <div class="row"><button class="btn" data-go="mappa">Trova attività</button><button class="btn pr" data-go="cont">Inizia i contatti →</button></div></div>
-      <div class="grid k4" id="kpi"></div>
-      <div class="grid" style="grid-template-columns:1.3fr 1fr;margin-top:14px" id="oggi2">
-        <div class="card"><div class="row" style="justify-content:space-between"><b>Da fare</b><span class="mu sm">richiami e appuntamenti</span></div><div id="todo" style="margin-top:12px"></div></div>
-        <div class="card"><b>Pipeline</b><div id="funnel" style="margin-top:12px;display:grid;gap:10px"></div></div>
+      <div class="og-top">
+        <div class="card og-hero" id="oghero"></div>
+        <div class="card og-mese" id="ogmese"></div>
+      </div>
+      <div class="og-mid">
+        <div class="card"><div class="og-h"><b>Il piano di oggi</b><span class="mu sm" id="ogpn"></span></div><div id="ogplan"></div></div>
+        <div class="og-side">
+          <div class="card"><div class="og-h"><b>Prossimi 7 giorni</b><span class="mu sm">richiami e incontri</span></div><div class="og-wk" id="ogwk"></div></div>
+          <div class="card"><div class="og-h"><b>Ritmo</b><span class="mu sm" id="ogrt"></span></div><div class="og-ch" id="ogch"></div><div class="og-lg"><span><i style="background:var(--a)"></i>chiamate</span><span><i style="background:#9C7BFF"></i>mail</span></div></div>
+        </div>
+      </div>
+      <div class="og-bot">
+        <div class="card"><div class="og-h"><b>Il percorso</b><span class="mu sm">quante attività passano alla fase dopo</span></div><div class="og-fn" id="ogfn"></div></div>
+        <div class="card"><div class="og-h"><b>Ultimi movimenti</b><span class="mu sm">dal registro</span></div><div id="ogfeed"></div></div>
       </div>
     </section>
 
@@ -405,6 +493,42 @@ async function entra(cod) {
   } catch (e) { $('#le').textContent = 'Codice non valido o connessione assente.'; S.codice = ''; }
 }
 function esci() { ls.set('hq.codice', ''); location.reload(); }
+/* sfondo del login: la pianura di notte, con le attività che si accendono */
+(function () {
+  const cv = document.getElementById('lgbg'); if (!cv) return;
+  const cx = cv.getContext('2d'); let W, H, P = [], L = [], R = [], t0 = performance.now(), on = true;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function init() {
+    const r = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+    P = []; R = []; const n = Math.round((W * H) / 1100);
+    const paesi = Array.from({ length: Math.round((W * H) / 52000) + 8 }, () => ({ x: rnd(-40, W + 40), y: rnd(-40, H + 40), s: rnd(30, 150) * (Math.random() < 0.15 ? 1.8 : 1) }));
+    paesi.forEach((a) => { const v = paesi.filter((b) => b !== a).sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y)).slice(0, 2); v.forEach((b) => R.push([a, b])); });
+    for (let i = 0; i < n; i++) {
+      if (Math.random() < 0.12) { const [a, b] = R[(Math.random() * R.length) | 0]; const u = Math.random(); P.push({ x: a.x + (b.x - a.x) * u + rnd(-4, 4), y: a.y + (b.y - a.y) * u + rnd(-4, 4), r: rnd(0.4, 1), f: rnd(0, 6.283), v: rnd(0.4, 1.4), b: false }); continue; }
+      const c = paesi[(Math.random() * paesi.length) | 0]; const a = rnd(0, 6.283), d = Math.pow(Math.random(), 1.8) * c.s; P.push({ x: c.x + Math.cos(a) * d, y: c.y + Math.sin(a) * d * 0.75, r: rnd(0.5, 1.5), f: rnd(0, 6.283), v: rnd(0.4, 1.4), b: Math.random() < 0.1 });
+    }
+    L = [];
+  }
+  function frame(now) {
+    if (!on) return; const t = (now - t0) / 1000;
+    cx.clearRect(0, 0, W, H);
+    cx.strokeStyle = 'rgba(120,150,210,.05)'; cx.lineWidth = 1; cx.beginPath(); for (const [a, b] of R) { cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); } cx.stroke();
+    for (const p of P) { const a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * p.v + p.f)); cx.fillStyle = p.b ? 'rgba(127,168,255,' + (a + 0.25) + ')' : 'rgba(170,190,230,' + a * 0.6 + ')'; cx.beginPath(); cx.arc(p.x, p.y, p.b ? p.r + 0.5 : p.r, 0, 6.283); cx.fill(); }
+    if (Math.random() < 0.035 && L.length < 6) { const a = P[(Math.random() * P.length) | 0], b = P[(Math.random() * P.length) | 0]; if (Math.hypot(a.x - b.x, a.y - b.y) < 420) L.push({ a, b, t: 0 }); }
+    for (let i = L.length - 1; i >= 0; i--) {
+      const l = L[i]; l.t += 0.012; if (l.t > 1.6) { L.splice(i, 1); continue; }
+      const k = Math.min(1, l.t), mx = (l.a.x + l.b.x) / 2, my = (l.a.y + l.b.y) / 2 - Math.hypot(l.a.x - l.b.x, l.a.y - l.b.y) * 0.25, al = l.t > 1 ? 1.6 - l.t : 0.6;
+      cx.strokeStyle = 'rgba(74,134,255,' + al * 0.7 + ')'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(l.a.x, l.a.y);
+      for (let s = 1; s <= 24 * k; s++) { const u = s / 24; cx.lineTo((1 - u) * (1 - u) * l.a.x + 2 * (1 - u) * u * mx + u * u * l.b.x, (1 - u) * (1 - u) * l.a.y + 2 * (1 - u) * u * my + u * u * l.b.y); }
+      cx.stroke();
+      if (l.t >= 1) { cx.fillStyle = 'rgba(74,134,255,' + al + ')'; cx.beginPath(); cx.arc(l.b.x, l.b.y, 3 + (l.t - 1) * 14, 0, 6.283); cx.globalAlpha = al * 0.5; cx.fill(); cx.globalAlpha = 1; }
+    }
+    requestAnimationFrame(frame);
+  }
+  init(); addEventListener('resize', init);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { on = true; frame(performance.now()); on = false; } else requestAnimationFrame(frame);
+  new MutationObserver(() => { const vis = !document.getElementById('login').classList.contains('hide'); if (vis && !on) { on = true; requestAnimationFrame(frame); } else if (!vis) on = false; }).observe(document.getElementById('login'), { attributes: true, attributeFilter: ['class'] });
+})();
 $('#lf').addEventListener('submit', (e) => { e.preventDefault(); entra($('#lc').value.trim()); });
 $('#logout').addEventListener('click', esci);
 
@@ -423,21 +547,132 @@ window.addEventListener('hashchange', () => vai(location.hash.slice(1)));
 
 /* ================= OGGI ================= */
 function kpi(l, v, tot, sub) { return '<div class="card kpi fade"><div class="l">' + l + '</div><div class="v">' + v + (tot != null ? ' <small>/ ' + tot + '</small>' : '') + '</div>' + (tot != null ? '<div class="bar"><i style="width:' + Math.min(100, (v / tot) * 100) + '%"></i></div>' : '<div class="sm mu" style="margin-top:6px">' + sub + '</div>') + '</div>'; }
-function rOggi() {
-  const d = new Date(); $('#dd').textContent = d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-  const att = S.att;
-  $('#kpi').innerHTML = kpi('Chiamate di oggi', S.oggi.chiamate, S.limiti.chiamate) + kpi('Mail a freddo di oggi', S.oggi.mailFreddo, S.limiti.mail) +
-    kpi('Interessate', att.filter((a) => ['Interessata', 'Appuntamento', 'Bozza mandata', 'Proposta'].includes(a.stato)).length, null, 'hanno detto sì o vogliono vederti') +
-    kpi('Clienti', att.filter((a) => a.stato === 'Cliente').length, null, att.length + ' attività salvate in tutto');
-  const oggiS = new Date().toISOString().slice(0, 10);
-  const todo = att.filter((a) => (a.stato === 'Da richiamare' || a.stato === 'Appuntamento' || a.stato === 'Interessata') && (!a.prossima || String(a.prossima).slice(0, 10) <= oggiS)).slice(0, 12);
-  $('#todo').innerHTML = todo.length ? todo.map((a) => '<div class="it" data-open="' + esc(a.id) + '"><span class="sc ' + cls(a.punteggio) + '">' + a.punteggio + '</span><div style="min-width:0"><div class="t">' + esc(a.nome) + '</div><div class="s">' + esc(a.stato) + (a.prossima ? ' · ' + esc(String(a.prossima).slice(0, 10)) : '') + ' · ' + esc(a.comune || '') + '</div></div><span class="sv tag ' + (a.stato === 'Interessata' ? 'g' : 'y') + '">' + esc(a.stato) + '</span></div>').join('') : '<div class="empty">Niente in sospeso. Trova nuove attività in <b>Esplora</b>.</div>';
-  const fun = ['Selezionata', 'Da chiamare', 'Da scrivere', 'Mail mandata', 'Interessata', 'Proposta', 'Cliente'];
-  const mx = Math.max(1, ...fun.map((s) => att.filter((a) => a.stato === s).length));
-  $('#funnel').innerHTML = fun.map((s) => { const n = att.filter((a) => a.stato === s).length; return '<div><div class="row" style="justify-content:space-between"><span class="sm">' + s + '</span><b class="sm">' + n + '</b></div><div class="bar"><i style="width:' + (n / mx) * 100 + '%"></i></div></div>'; }).join('');
-}
 document.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) apri(o.dataset.open); });
 const cls = (p) => (p >= 70 ? 'g' : p >= 52 ? 'b' : 'n');
+/* ================= OGGI: CABINA DI REGIA ================= */
+const GIORNI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const isoD = (d) => { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const dataProssima = (a) => (a.prossima ? String(a.prossima).slice(0, 10) : '');
+function quando(d) {
+  const m = (Date.now() - new Date(d).getTime()) / 60000;
+  if (m < 1) return 'ora'; if (m < 60) return Math.round(m) + ' min fa'; if (m < 60 * 24) return Math.round(m / 60) + ' h fa';
+  const g = Math.round(m / 1440); return g === 1 ? 'ieri' : g + ' giorni fa';
+}
+function ring(v, tot, col, lab) {
+  const r = 50, c = 2 * Math.PI * r, p = Math.min(1, tot ? v / tot : 0);
+  return '<div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="' + r + '"/><circle class="fg" cx="60" cy="60" r="' + r + '" stroke="' + col + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + c.toFixed(1) + '" data-off="' + (c * (1 - p)).toFixed(1) + '"/></svg><div class="in2"><div><b>' + v + '<span style="font-size:15px;color:var(--mu)">/' + tot + '</span></b><small>' + lab + '</small></div></div></div>';
+}
+function contattiDel(giorno) {
+  let c = 0, m = 0; S.reg.forEach((r) => { if (isoD(r.data) !== giorno) return; if (r.canale === 'chiamata') c++; else if (r.canale === 'mail') m++; }); return { c, m };
+}
+function rOggi() {
+  const now = new Date(), oggi = isoD(now), att = S.att, ora = now.getHours();
+  const saluto = ora < 5 ? 'Buonanotte' : ora < 13 ? 'Buongiorno' : ora < 18 ? 'Buon pomeriggio' : 'Buonasera';
+  $('#ogeye').textContent = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#oghi').innerHTML = saluto + ', <span class="se">Radu</span>';
+  const ch = S.oggi.chiamate, ma = S.oggi.mailFreddo, LC = S.limiti.chiamate, LM = S.limiti.mail;
+
+  /* piano */
+  const vivo = (a) => a.stato !== 'Non contattare' && a.stato !== 'Cliente';
+  const ritardo = att.filter((a) => vivo(a) && dataProssima(a) && dataProssima(a) < oggi).sort((a, b) => dataProssima(a).localeCompare(dataProssima(b)));
+  const oggiL = att.filter((a) => vivo(a) && dataProssima(a) === oggi);
+  const gia = new Set([...ritardo, ...oggiL].map((a) => a.id));
+  const caldi = att.filter((a) => !gia.has(a.id) && a.stato === 'Interessata' && !dataProssima(a));
+  caldi.forEach((a) => gia.add(a.id));
+  const daChiamare = att.filter((a) => !gia.has(a.id) && a.telefono && (a.stato === 'Da chiamare' || a.stato === 'Pre-contatto')).sort((a, b) => b.punteggio - a.punteggio).slice(0, Math.max(0, Math.min(5, LC - ch)));
+  const daScrivere = att.filter((a) => !gia.has(a.id) && (a.stato === 'Da scrivere' || (a.stato === 'Pre-contatto' && a.email && !a.telefono))).sort((a, b) => b.punteggio - a.punteggio).slice(0, Math.max(0, Math.min(3, LM - ma)));
+  const bozze = att.filter((a) => a.stato === 'Selezionata' && a.punteggio >= 70 && !bozzaDi(a)).sort((a, b) => b.punteggio - a.punteggio).slice(0, 3);
+  const riga = (a, s, az, tipo) => '<div class="og-t" data-act="' + tipo + '" data-id="' + esc(a.id) + '"><span class="sc ' + cls(a.punteggio) + '">' + a.punteggio + '</span><div style="min-width:0"><div class="t">' + esc(a.nome) + '</div><div class="s">' + s + '</div></div><span class="btn sm go">' + az + '</span></div>';
+  const gr = (t, col, n) => '<div class="og-gr"><i style="background:' + col + '"></i>' + t + ' · ' + n + '</div>';
+  let h = '', nTot = 0;
+  if (ritardo.length) { nTot += ritardo.length; h += gr('In ritardo', 'var(--ko)', ritardo.length) + ritardo.slice(0, 6).map((a) => { const g = Math.round((new Date(oggi) - new Date(dataProssima(a))) / 864e5); return riga(a, esc(a.stato) + ' · <span style="color:#FFAAAA">da ' + (g === 1 ? 'ieri' : g + ' giorni') + '</span> · ' + esc(a.comune || ''), a.telefono ? '☎ Chiama' : 'Apri', a.telefono ? 'call' : 'open'); }).join(''); }
+  if (oggiL.length) { nTot += oggiL.length; h += gr('Fissati per oggi', 'var(--wa)', oggiL.length) + oggiL.map((a) => riga(a, esc(a.stato) + ' · ' + esc(a.comune || ''), a.stato === 'Appuntamento' ? 'Apri' : a.telefono ? '☎ Chiama' : 'Apri', a.stato !== 'Appuntamento' && a.telefono ? 'call' : 'open')).join(''); }
+  if (caldi.length) { nTot += caldi.length; h += gr('Interessati da seguire', 'var(--ok)', caldi.length) + caldi.map((a) => riga(a, 'Hanno detto sì: manda la proposta o fissa l\'incontro', '✉ Scrivi', 'mail')).join(''); }
+  if (daChiamare.length) { nTot += daChiamare.length; h += gr('Le prossime chiamate', 'var(--a)', daChiamare.length) + daChiamare.map((a) => riga(a, esc(a.categoria || '') + ' · ' + esc(a.comune || '') + (bozzaDi(a) ? ' · 📎 bozza pronta' : ''), '☎ Chiama', 'call')).join(''); }
+  if (daScrivere.length) { nTot += daScrivere.length; h += gr('Mail da scrivere', '#9C7BFF', daScrivere.length) + daScrivere.map((a) => riga(a, esc(a.categoria || '') + ' · ' + esc(a.comune || ''), '✉ Scrivi', 'mail')).join(''); }
+  if (bozze.length) { nTot += bozze.length; h += gr('Bozze da preparare', 'var(--mu)', bozze.length) + bozze.map((a) => riga(a, 'Punteggio alto e nessuna bozza: preparala prima di chiamare', 'Apri', 'open')).join(''); }
+  $('#ogplan').innerHTML = h || '<div class="empty">Niente in programma. Vai su <b>Esplora</b> e salva qualche attività: il piano si riempie da solo.</div>';
+  $('#ogpn').textContent = nTot ? nTot + ' cose, in ordine di urgenza' : '';
+
+  /* sottotitolo */
+  const pezzi = [];
+  if (ritardo.length) pezzi.push(ritardo.length + (ritardo.length === 1 ? ' richiamo in ritardo' : ' richiami in ritardo'));
+  if (oggiL.length) pezzi.push(oggiL.length + ' ' + (oggiL.length === 1 ? 'impegno fissato' : 'impegni fissati') + ' per oggi');
+  const mancaC = Math.max(0, LC - ch);
+  pezzi.push(mancaC ? 'ti mancano ' + mancaC + ' chiamate' : 'chiamate del giorno fatte');
+  $('#ogsub').textContent = pezzi.join(', ').replace(/^./, (c) => c.toUpperCase()) + '.';
+
+  /* serie: giorni lavorativi consecutivi con almeno 5 contatti */
+  let serie = 0; const d0 = new Date(now); d0.setHours(12);
+  for (let i = 0; i < 60; i++) {
+    const d = new Date(d0 - i * 864e5); if (d.getDay() === 0 || d.getDay() === 6) continue;
+    const k = contattiDel(isoD(d)); const n = k.c + k.m;
+    if (n >= 5) serie++; else if (i === 0) continue; else break;
+  }
+  const dots = []; for (let i = 9; i >= 0; i--) { const d = new Date(d0 - i * 864e5); const k = contattiDel(isoD(d)); const n = k.c + k.m; dots.push('<i class="' + (n >= 5 ? 'on' : n > 0 ? 'half' : '') + '" title="' + d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric' }) + ': ' + n + ' contatti"></i>'); }
+  const fatto = ch >= LC && ma >= LM;
+  const msg = fatto ? ['Giornata chiusa.', 'Hai fatto tutte le chiamate e le mail di oggi. Ora segui chi ha risposto.'] : ch + ma === 0 ? ['Si parte.', 'La prima chiamata è la più difficile: dopo la terza vai in automatico.'] : ch < LC / 2 ? ['Sei in moto.', 'Hai iniziato: arriva a metà prima di pranzo e il resto viene da sé.'] : ['Ci sei quasi.', 'Ancora ' + Math.max(0, LC - ch) + ' chiamate e ' + Math.max(0, LM - ma) + ' mail e la giornata è fatta.'];
+  $('#oghero').innerHTML = ring(ch, LC, 'var(--a)', 'chiamate') + ring(ma, LM, '#9C7BFF', 'mail a freddo') +
+    '<div class="og-msg"><h3>' + msg[0] + '</h3><p>' + msg[1] + '</p>' + (serie ? '<div class="og-str">🔥 ' + serie + (serie === 1 ? ' giorno' : ' giorni di fila') + ' con almeno 5 contatti</div>' : '<div class="og-str" style="background:var(--p2);border-color:var(--ln);color:var(--mu)">Fai 5 contatti oggi e parte la tua serie</div>') + '<div class="og-dots">' + dots.join('') + '</div></div>';
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#oghero .fg').forEach((c) => (c.style.strokeDashoffset = c.dataset.off))));
+
+  /* mese */
+  const obj = ls.get('hq.obiettivo', 3000), ym = oggi.slice(0, 7);
+  const clienti = att.filter((a) => a.stato === 'Cliente');
+  const delMese = clienti.filter((a) => String(a.aggiornato || a.creato || '').slice(0, 7) === ym);
+  const chiuso = delMese.reduce((s, a) => s + valore(a), 0);
+  const tratt = att.filter((a) => ['Proposta', 'Bozza mandata', 'Appuntamento', 'Interessata'].includes(a.stato));
+  const PESO = { Proposta: 0.5, 'Bozza mandata': 0.35, Appuntamento: 0.3, Interessata: 0.15 };
+  const atteso = tratt.reduce((s, a) => s + valore(a) * (PESO[a.stato] || 0), 0);
+  const pc = obj ? Math.min(100, (chiuso / obj) * 100) : 0, pa = obj ? Math.min(100 - pc, (atteso / obj) * 100) : 0;
+  const mese = now.toLocaleDateString('it-IT', { month: 'long' });
+  const ggFine = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate();
+  $('#ogmese').innerHTML = '<div class="og-h"><b>Il mese di ' + mese + '</b><button class="og-goal" id="oggoal">obiettivo ' + eur(obj) + '</button></div>' +
+    '<div class="big">' + eur(chiuso) + ' <small>chiusi</small></div>' +
+    '<div class="bar tall st" title="Chiuso e probabile"><i style="width:' + pc + '%;background:var(--ok)"></i><i class="pend" style="width:' + pa + '%"></i></div>' +
+    '<div class="sm mu" style="margin-top:8px">' + (obj && chiuso >= obj ? '<b style="color:var(--ok)">Obiettivo raggiunto.</b> ' : 'Mancano <b style="color:var(--tx)">' + eur(Math.max(0, obj - chiuso)) + '</b> · ') + ggFine + ' giorni alla fine del mese</div>' +
+    '<div class="og-st"><div><span>In trattativa</span><b>' + tratt.length + '</b></div><div><span>Valore proposte</span><b>' + eur(tratt.reduce((s, a) => s + valore(a), 0)) + '</b></div><div><span>Probabile</span><b>' + eur(atteso) + '</b></div></div>';
+  $('#oggoal').onclick = () => { const v = prompt('Obiettivo di incasso del mese (€)', obj); const n = parseInt(String(v || '').replace(/\D/g, ''), 10); if (n > 0) { ls.set('hq.obiettivo', n); rOggi(); } };
+
+  /* settimana */
+  let wk = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(d0.getTime() + i * 864e5), k = isoD(d);
+    const ev = att.filter((a) => vivo(a) && dataProssima(a) === k);
+    wk += '<div class="og-d' + (i === 0 ? ' td' : '') + '"><div class="w">' + (i === 0 ? 'oggi' : GIORNI[d.getDay()]) + '</div><div class="n">' + d.getDate() + '</div>' + ev.slice(0, 3).map((a) => '<button class="ev' + (a.stato === 'Appuntamento' ? ' ap' : '') + '" data-open="' + esc(a.id) + '" title="' + esc(a.nome + ' · ' + a.stato) + '">' + esc(a.nome) + '</button>').join('') + (ev.length > 3 ? '<div class="sm mu" style="font-size:10.5px;margin-top:4px">+' + (ev.length - 3) + '</div>' : '') + '</div>';
+  }
+  $('#ogwk').innerHTML = wk;
+
+  /* ritmo 14 giorni */
+  const giorni = []; for (let i = 13; i >= 0; i--) { const d = new Date(d0 - i * 864e5); giorni.push({ d, k: contattiDel(isoD(d)) }); }
+  const mx = Math.max(15, ...giorni.map((g) => g.k.c + g.k.m));
+  const tot14 = giorni.reduce((s, g) => s + g.k.c + g.k.m, 0);
+  $('#ogrt').textContent = tot14 + ' contatti in 14 giorni';
+  $('#ogch').innerHTML = giorni.map((g, i) => { const z = g.k.c + g.k.m === 0; return '<div class="c' + (z ? ' z' : '') + '" title="' + g.d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' }) + ': ' + g.k.c + ' chiamate, ' + g.k.m + ' mail">' + (g.k.c ? '<i style="height:' + (g.k.c / mx) * 100 + '%;background:var(--a)"></i>' : '') + (g.k.m ? '<i style="height:' + (g.k.m / mx) * 100 + '%;background:#9C7BFF"></i>' : '') + ((i % 2 === 1 || i === 13) ? '<span>' + (i === 13 ? 'oggi' : g.d.getDate()) + '</span>' : '') + '</div>'; }).join('');
+
+  /* percorso */
+  const FS = [
+    ['Salvate', (a) => a.stato !== 'Non contattare', 'var(--mu)'],
+    ['Contattate', (a) => !['Selezionata', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'Da scrivere', 'Non contattare'].includes(a.stato), 'var(--a)'],
+    ['Interessate', (a) => ['Interessata', 'Appuntamento', 'Bozza mandata', 'Proposta', 'Cliente'].includes(a.stato), '#9C7BFF'],
+    ['Proposta fatta', (a) => ['Proposta', 'Cliente'].includes(a.stato), 'var(--wa)'],
+    ['Clienti', (a) => a.stato === 'Cliente', 'var(--ok)']
+  ];
+  const nn = FS.map((f) => att.filter(f[1]).length), m0 = Math.max(1, nn[0]);
+  $('#ogfn').innerHTML = FS.map((f, i) => (i ? '<div class="og-cv">' + (nn[i - 1] ? '↓ ' + Math.round((nn[i] / nn[i - 1]) * 100) + '% passa avanti' : '') + '</div>' : '') +
+    '<div class="og-fr"><span class="lb">' + f[0] + '</span><div class="tr"><i style="width:' + Math.max(nn[i] ? 3 : 0, (nn[i] / m0) * 100) + '%;background:' + f[2] + ';opacity:.85"></i><b>' + nn[i] + '</b></div><span class="cv">' + (i ? Math.round((nn[i] / m0) * 100) + '%' : '') + '</span></div>').join('');
+
+  /* feed */
+  const IC = { chiamata: '☎', mail: '✉' };
+  const feed = S.reg.slice().sort((a, b) => new Date(b.data) - new Date(a.data)).slice(0, 7);
+  $('#ogfeed').innerHTML = feed.length ? feed.map((r) => '<div class="og-fe" data-open="' + esc(r.id) + '"><span class="ic">' + (IC[r.canale] || '•') + '</span><div style="min-width:0"><div class="t">' + esc(r.nome || '') + '</div><div class="s">' + esc(r.esito || r.canale || '') + '</div></div><span class="w">' + quando(r.data) + '</span></div>').join('') : '<div class="empty" style="padding:24px">Qui vedrai le ultime chiamate e mail.</div>';
+}
+$('#pg-oggi').addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const a = S.att.find((x) => String(x.id) === t.dataset.id); if (!a) return;
+  if (t.dataset.act === 'open') return apri(a.id);
+  S.tab = t.dataset.act === 'call' ? 'call' : 'mail'; S.qsel = a.id; vai('cont');
+});
 
 /* ================= ESPLORA: RICERCA ATTIVITÀ ================= */
 /* Fonte principale: Overture Maps Places (Meta, Microsoft, Amazon, BrightQuery…), gratis.
