@@ -312,6 +312,16 @@ main{overflow:auto;position:relative}
 .ec-mk em{font-style:normal;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ec-mk .us{padding:8px 10px;margin:2px -6px 0;border-radius:10px;background:rgba(43,212,125,.08);border:1px solid rgba(43,212,125,.25)}
 .ec-mk .us em{color:var(--ok);font-size:16px}
+.dw{padding:12px 14px;border-radius:12px;background:linear-gradient(160deg,rgba(47,107,255,.14),rgba(47,107,255,.03));border:1px solid rgba(47,107,255,.35);margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.dw-off{background:var(--p3);border-color:var(--ln);gap:2px}.dw-off span{font-size:12.5px;color:var(--mu)}
+.dw-q{font-size:14.5px;line-height:1.45}.dw-q em{color:var(--mu);font-style:normal}
+.dw-r{display:flex;gap:8px;flex-wrap:wrap}.dw-r>div{padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.25);min-width:90px}.dw-r b{display:block;font-size:20px;letter-spacing:-.02em}.dw-r b i{font-style:normal;color:#FFC94D;font-size:15px;margin-left:2px}.dw-r span{font-size:11.5px;color:var(--mu)}
+.dw-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dw-g:empty{display:none}
+.dw-s{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4}.dw-s>b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:1px}
+.dw-s.ok>b{color:#5FE3A1}.dw-s.ko>b{color:#FF8A84}.dw-s.ch>b{color:#FFC94D}.dw-s.ag>b{color:var(--a2)}
+.dw-s.ch span::before{content:"✦ ";color:#FFC94D}.dw-s.ag span::before{content:"→ ";color:var(--a2)}
+.dw-ap{padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.3);font-size:14px;line-height:1.45}.dw-ap>span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
+@media(max-width:560px){.dw-g{grid-template-columns:1fr}}
 .dos{padding:14px;border-radius:14px;background:var(--p2);border:1px solid var(--ln);margin-bottom:10px}
 .dos-h{display:flex;justify-content:space-between;align-items:baseline}
 .dos-f{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
@@ -1351,7 +1361,7 @@ function apri(id) {
 S.dos = S.dos || {};
 async function indagaSito(l) {
   if (!API) throw new Error('serve il collegamento con Google (non funziona in modalità prova)');
-  const j = await api('indaga', { url: l.sito || '' });
+  const j = await api('indaga', { url: l.sito || '', nome: l.nome || '', categoria: l.categoria || '', indirizzo: l.indirizzo || '', comune: l.comune || '', telefono: l.telefono || '' });
   if (!j.ok) throw new Error(j.errore === 'azione sconosciuta' ? 'aggiorna il motore Google (versione 4)' : j.errore || 'indagine non riuscita');
   return j.dossier;
 }
@@ -1385,6 +1395,16 @@ function letturaDossier(d, l) {
   if (d && d.piva) dati.push(['Partita IVA', d.piva + (d.ivaValida === false ? ' (non risulta valida)' : d.ivaValida ? ' (valida, VIES)' : '')]);
   if (d && d.ragioneSociale) dati.push(['Ragione sociale', d.ragioneSociale]);
   if (d && d.sedeLegale) dati.push(['Sede legale', d.sedeLegale]);
+  const w = d && d.web && !d.web.assente && !d.web.errore ? d.web : null;
+  (d && d.domini || []).filter((x) => x.libero).slice(0, 1).forEach((x) => punti.push(['in', x.dominio + ' è libero', 'Il dominio col suo nome si può ancora registrare: digli che glielo prendiamo noi prima di altri.']));
+  if (w) {
+    const rec = (w.recensioni || []).filter((r) => r && r.voto);
+    const g = rec.find((r) => /google/i.test(r.dove)) || rec[0];
+    if (g && +g.voto < 4.2) punti.push(['ko', 'Voto basso: ' + String(g.voto).replace('.', ',') + ' su ' + g.dove, 'Ogni decimo in meno fa perdere clienti: il sistema recensioni è l\'aggancio giusto.']);
+    if (g && +g.numero && +g.numero < 40) punti.push(['wa', 'Poche recensioni (' + g.numero + ')', 'Chi lo confronta con altri vede meno «prove» che lavora bene.']);
+    if (/^no/i.test(w.rispondeAlleRecensioni || '')) punti.push(['in', 'Non risponde alle recensioni', 'Lo vedono tutti: rispondere lo facciamo noi, compreso nella scheda Google curata.']);
+    if ((w.lamentele || []).length) punti.push(['in', 'Lamentela ricorrente: ' + w.lamentele[0], 'Collegala a un servizio: spesso è un problema di prenotazioni, attese o informazioni.']);
+  }
   const ord = { ko: 0, in: 1, wa: 2 };
   punti.sort((x, y) => ord[x[0]] - ord[y[0]]);
   const forza = Math.min(100, punti.reduce((s, p) => s + (p[0] === 'ko' ? 22 : p[0] === 'in' ? 16 : 9), 0));
@@ -1394,10 +1414,26 @@ function dossierHtml(d, l) {
   if (!d) return '';
   const L = letturaDossier(d, l), soc = d.social || {};
   const tono = { ko: '#FF6961', in: 'var(--a2)', wa: 'var(--wa)' };
-  return '<div class="dos">' +
-    '<div class="dos-h"><div><b>Opportunità</b><span class="mu sm"> · indagine del ' + new Date(d.quando).toLocaleDateString('it-IT') + '</span></div><span class="dos-f" style="color:' + (L.forza >= 60 ? 'var(--ok)' : L.forza >= 30 ? 'var(--wa)' : 'var(--mu)') + '">' + (L.forza >= 60 ? 'alta' : L.forza >= 30 ? 'media' : 'bassa') + '</span></div>' +
+  const w = d.web || {}, lst = (t, arr, cls) => (arr && arr.filter(Boolean).length ? '<div class="dw-s ' + (cls || '') + '"><b>' + t + '</b>' + arr.filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>' : '');
+  const web = w.assente ? '<div class="dw dw-off"><b>Ricerca sul web non attiva</b><span>Manca la chiave gratuita di Google AI Studio nel motore: con quella l\'indagine legge anche recensioni, notizie e concorrenti.</span></div>' :
+    w.errore ? '<div class="dw dw-off"><b>Ricerca sul web non riuscita</b><span>' + esc(w.errore) + '</span></div>' :
+    w.trovata === false ? '<div class="dw dw-off"><b>Sul web non si trova quasi niente</b><span>Anche questo è un dato: per chi lo cerca online è come se non esistesse.</span></div>' :
+    (w.sintesi ? '<div class="dw">' +
+      '<div class="dw-q">' + esc(w.sintesi) + (w.dal ? ' <em>Dal ' + esc(w.dal) + '.</em>' : '') + '</div>' +
+      ((w.recensioni || []).filter((r) => r && r.voto).length ? '<div class="dw-r">' + w.recensioni.filter((r) => r && r.voto).map((r) => '<div><b>' + String(r.voto).replace('.', ',') + '<i>★</i></b><span>' + esc(r.dove) + (r.numero ? ' · ' + esc(r.numero) + ' recensioni' : '') + '</span></div>').join('') + (w.rispondeAlleRecensioni ? '<div><b style="font-size:15px">' + esc(w.rispondeAlleRecensioni) + '</b><span>risponde alle recensioni</span></div>' : '') + '</div>' : '') +
+      '<div class="dw-g">' + lst('Piace', w.lodi, 'ok') + lst('Si lamentano di', w.lamentele, 'ko') + '</div>' +
+      lst('Chicche', w.chicche, 'ch') +
+      (w.chiDecide ? '<div class="dw-s"><b>Chi decide</b><span>' + esc(w.chiDecide) + '</span></div>' : '') +
+      lst('Notizie', w.notizie) +
+      ((w.concorrenti || []).length ? '<div class="dw-s"><b>Concorrenti vicini</b>' + w.concorrenti.filter((c) => c && c.nome).map((c) => '<span><b style="display:inline;margin:0">' + esc(c.nome) + '</b>: ' + esc(c.meglio || '') + '</span>').join('') + '</div>' : '') +
+      lst('Agganci per la vendita', w.agganci, 'ag') +
+      (w.apertura ? '<div class="dw-ap"><span>Apri così</span>«' + esc(w.apertura) + '» <button class="lk" data-cp-ap>copia</button></div>' : '') +
+      ((w.fonti || []).length ? '<details class="inc" style="margin-top:8px"><summary>Fonti (' + w.fonti.length + ')</summary><ul>' + w.fonti.map((f) => '<li><a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t || 'fonte') + '</a></li>').join('') + '</ul></details>' : '') +
+      '</div>' : '');
+  return '<div class="dos">' + web +
+    '<div class="dos-h" style="margin-top:4px"><div><b>Opportunità</b><span class="mu sm"> · indagine del ' + new Date(d.quando).toLocaleDateString('it-IT') + '</span></div><span class="dos-f" style="color:' + (L.forza >= 60 ? 'var(--ok)' : L.forza >= 30 ? 'var(--wa)' : 'var(--mu)') + '">' + (L.forza >= 60 ? 'alta' : L.forza >= 30 ? 'media' : 'bassa') + '</span></div>' +
     '<div class="bar" style="margin:8px 0 12px"><i style="width:' + L.forza + '%;background:' + (L.forza >= 60 ? 'var(--ok)' : L.forza >= 30 ? 'var(--wa)' : 'var(--mu)') + '"></i></div>' +
-    (L.punti.length ? '<div class="dos-l">' + L.punti.map((p) => '<div><i style="background:' + tono[p[0]] + '"></i><div><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></div></div>').join('') + '</div>' : '<p class="sm mu">Nessun punto debole evidente: sito in ordine. Punta sulle funzioni (prenotazioni, recensioni, social).</p>') +
+    (L.punti.length ? (() => { const pt = (p) => '<div><i style="background:' + tono[p[0]] + '"></i><div><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></div></div>'; return '<div class="dos-l">' + L.punti.slice(0, 6).map(pt).join('') + '</div>' + (L.punti.length > 6 ? '<details class="inc"><summary>Altri ' + (L.punti.length - 6) + ' punti</summary><div class="dos-l" style="margin-top:8px">' + L.punti.slice(6).map(pt).join('') + '</div></details>' : ''); })() : '<p class="sm mu">Nessun punto debole evidente: sito in ordine. Punta sulle funzioni (prenotazioni, recensioni, social).</p>') +
     (L.buoni.length ? '<div class="dos-b">' + L.buoni.map((b) => '<span>✓ ' + esc(b) + '</span>').join('') + '</div>' : '') +
     (L.dati.length ? '<dl class="kv" style="margin-top:12px">' + L.dati.map((x) => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>' : '') +
     ((d.mail || []).length || (d.telefoni || []).length || Object.keys(soc).length || d.whatsapp ? '<div class="dos-c"><b class="sm">Contatti trovati sul sito</b>' +
@@ -1405,22 +1441,23 @@ function dossierHtml(d, l) {
       (d.telefoni || []).map((t) => '<span class="dos-t">☎ ' + esc(t) + (!l.telefono ? ' <button class="lk" data-usa-tel="' + esc(t) + '">usa</button>' : '') + '</span>').join('') +
       (d.whatsapp && d.whatsapp !== 'sì' ? '<span class="dos-t">WhatsApp ' + esc(d.whatsapp) + '</span>' : '') +
       Object.entries(soc).map(([k, u]) => '<a class="dos-t" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(k[0].toUpperCase() + k.slice(1)) + ' ↗</a>').join('') + '</div>' : '') +
-    '<p class="mu" style="font-size:11.5px;margin:10px 0 0">Solo fonti pubbliche: il sito dell\'attività, l\'archivio storico del web, il registro dei domini, la banca dati europea delle partite IVA e lo strumento di velocità di Google.</p></div>';
+    '<p class="mu" style="font-size:11.5px;margin:10px 0 0">Solo fonti pubbliche sull\'attività: ricerca Google, recensioni, il suo sito, archivio del web, registro dei domini, banca dati europea delle partite IVA. Controlla sempre i punti chiave prima di usarli in chiamata.</p></div>';
 }
 /* disegna il dossier in un contenitore, con il pulsante per farlo o rifarlo */
 function montaDossier(box, l, alSalvataggio) {
   const d = (l.verifiche && l.verifiche.indagine) || S.dos[l.id];
-  box.innerHTML = (d ? dossierHtml(d, l) : '<p class="sm mu" style="margin:0 0 10px">Indaga sulle fonti pubbliche: età e stato del sito, chi l\'ha fatto, velocità da telefono, punti deboli, partita IVA e ragione sociale, scadenza del dominio, contatti nascosti nel sito.</p>') +
-    '<button class="btn sm' + (d ? '' : ' pr') + '" data-indaga>' + (d ? '↻ Rifai l\'indagine' : '🔎 Indaga (circa 20 secondi)') + '</button><span class="sm mu" data-ist style="margin-left:8px"></span>';
+  box.innerHTML = (d ? dossierHtml(d, l) : '<p class="sm mu" style="margin:0 0 10px">Scava su tutto il web pubblico: recensioni (cosa piace e di cosa si lamentano), notizie, chicche poco note, concorrenti vicini, chi decide, e poi il sito: età, chi l\'ha fatto, velocità, punti deboli, dominio, partita IVA. Alla fine ti dà gli agganci e la frase per aprire la chiamata.</p>') +
+    '<button class="btn sm' + (d ? '' : ' pr') + '" data-indaga>' + (d ? '↻ Rifai l\'indagine' : '🔎 Indaga ovunque (circa 40 secondi)') + '</button><span class="sm mu" data-ist style="margin-left:8px"></span>';
   box.querySelector('[data-indaga]').onclick = async (e) => {
     const b = e.currentTarget, st = box.querySelector('[data-ist]'); b.disabled = true;
-    const fasi = ['Leggo il sito…', 'Cerco nell\'archivio del web…', 'Controllo il dominio…', 'Misuro la velocità…', 'Verifico la partita IVA…']; let i = 0;
+    const fasi = ['Leggo il sito…', 'Cerco nell\'archivio del web…', 'Controllo il dominio…', 'Misuro la velocità…', 'Leggo le recensioni…', 'Cerco notizie e articoli…', 'Guardo i concorrenti vicini…', 'Metto insieme il quadro…']; let i = 0;
     st.innerHTML = '<span class="spin" style="display:inline-block;vertical-align:middle"></span> ' + fasi[0];
     const tm = setInterval(() => { i = Math.min(fasi.length - 1, i + 1); st.innerHTML = '<span class="spin" style="display:inline-block;vertical-align:middle"></span> ' + fasi[i]; }, 3500);
     try { const nd = await indagaSito(l); S.dos[l.id] = nd; if (alSalvataggio) await alSalvataggio(nd); montaDossier(box, l, alSalvataggio); toast('Indagine pronta'); }
     catch (err) { st.textContent = 'Non riuscita: ' + err.message; b.disabled = false; }
     finally { clearInterval(tm); }
   };
+  const ca = box.querySelector('[data-cp-ap]'); if (ca) ca.onclick = async () => { try { await navigator.clipboard.writeText(d.web.apertura); toast('Frase copiata'); } catch (e) {} };
   box.querySelectorAll('[data-usa-mail]').forEach((b) => (b.onclick = () => { const i = $('#dmail'); if (i) { i.value = b.dataset.usaMail; const f = $('#dfon'); if (f && !f.value) f.value = 'sito dell\'attività (' + ((d && d.dominio) || '') + ')'; toast('Mail inserita: ricordati di salvare'); } else { l.email = b.dataset.usaMail; toast('Mail copiata nella scheda'); } }));
   box.querySelectorAll('[data-usa-tel]').forEach((b) => (b.onclick = () => { const i = $('#dtel'); if (i) { i.value = b.dataset.usaTel; toast('Numero inserito: ricordati di salvare'); } }));
 }
