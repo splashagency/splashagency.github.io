@@ -1416,7 +1416,7 @@ function dossierHtml(d, l) {
   const tono = { ko: '#FF6961', in: 'var(--a2)', wa: 'var(--wa)' };
   const w = d.web || {}, lst = (t, arr, cls) => (arr && arr.filter(Boolean).length ? '<div class="dw-s ' + (cls || '') + '"><b>' + t + '</b>' + arr.filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>' : '');
   const web = w.assente ? '<div class="dw dw-off"><b>Ricerca sul web non attiva</b><span>Manca la chiave gratuita di Google AI Studio nel motore: con quella l\'indagine legge anche recensioni, notizie e concorrenti.</span></div>' :
-    w.errore ? '<div class="dw dw-off"><b>Ricerca sul web non riuscita</b><span>' + esc(w.errore) + '</span></div>' :
+    w.errore ? (/quota|billing|no longer available/i.test(w.errore) ? '<div class="dw dw-off"><b>Recensioni e notizie: chiedile a Claude</b><span>La ricerca automatica sul web di Google è solo a pagamento. Scrivi a Claude in chat «indaga ' + esc(l.nome) + '»: cerca recensioni, notizie, chicche e concorrenti e mette il risultato qui.</span></div>' : '<div class="dw dw-off"><b>Ricerca sul web non riuscita</b><span>' + esc(w.errore) + '</span></div>') :
     w.trovata === false ? '<div class="dw dw-off"><b>Sul web non si trova quasi niente</b><span>Anche questo è un dato: per chi lo cerca online è come se non esistesse.</span></div>' :
     (w.sintesi ? '<div class="dw">' +
       '<div class="dw-q">' + esc(w.sintesi) + (w.dal ? ' <em>Dal ' + esc(w.dal) + '.</em>' : '') + '</div>' +
