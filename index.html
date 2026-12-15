@@ -287,6 +287,16 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 .pz-f span{display:block;margin-top:4px;color:#8E8E93;font-size:14.5px;line-height:1.45}
 @media (max-width:1000px){.smx{grid-template-columns:1fr}.smx-w{transform:none}.prz,.pz-f{grid-template-columns:1fr}}
 @media (max-width:620px){.smx-l{grid-template-columns:1fr}.smx-b{grid-template-columns:1fr}.smx-side{display:none}.smx-g{grid-template-columns:1fr}.smx-map{min-height:130px}.pz-p{font-size:46px}}
+/* lavori */
+.lv-f{position:relative;border-radius:28px;overflow:hidden;background:#08090A;border:1px solid #2A2A2E;box-shadow:0 50px 120px rgba(0,0,0,.6)}
+.lv-f video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#08090A}
+.lv-p{position:absolute;right:16px;bottom:16px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,12,.72);color:#F5F5F7;font:600 15px 'Inter Tight',sans-serif;cursor:pointer}
+.lv-p:hover{background:rgba(40,40,44,.85)}
+.lv-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-top:36px}
+.lv-g p{margin:0;font-size:20px;line-height:1.55;color:#A1A1A6}
+.lv-a{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.lv-a span.n{font-size:15px;line-height:1.5;color:#8E8E93}
+@media (max-width:800px){.lv-g{grid-template-columns:1fr}.lv-f{border-radius:18px}.lv-p{right:10px;bottom:10px;padding:0 14px}}
 </style>
 </head>
 <body>
@@ -297,6 +307,7 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 <a href="#top" style="display: flex; align-items: center; gap: 2px; font-size: 24px; font-weight: 800; letter-spacing: -.05em">splash<span style="width: 9px; height: 9px; border-radius: 50%; background: var(--a); margin: 9px 0 0 2px"></span></a>
 <div style="display: flex; gap: clamp(14px,3vw,36px); flex-wrap: wrap; align-items: center; font-size: 15px">
 <a href="#servizi" class="nl" style="color: #A1A1A6">Servizi</a>
+<a href="#lavori" class="nl" style="color: #A1A1A6">Lavori</a>
 <a href="#calcola" class="nl" style="color: #A1A1A6">Calcola</a>
 <a href="#storie" class="nl" style="color: #A1A1A6">Prima e dopo</a>
 <a href="#anteprima" class="nl" style="color: #A1A1A6">Provalo</a>
@@ -423,6 +434,20 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
 </div>
 </section>
 
+<section id="lavori" style="padding: 140px 0 140px; border-top: 1px solid #1C1C1E">
+<div class="c">
+<p class="rv" style="margin: 0 0 20px; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--a)">Lavori</p>
+<h2 class="rv" style="margin: 0 0 56px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 1000px; color: #F5F5F7">Un motore che si monta <span class="se" style="color: #8E8E93; font-weight: 400">mentre scorri.</span></h2>
+<div class="zm"><div class="lv-f">
+<video id="lvv" muted loop playsinline preload="none" poster="lavori/vr38-video.jpg" aria-label="Video del sito VR38: il motore si monta pezzo per pezzo, poi si esplora e si mette in moto"><source src="lavori/vr38-video.mp4" type="video/mp4"></video>
+<button type="button" class="lv-p" id="lvp">Guarda il video</button>
+</div></div>
+<div class="lv-g rv">
+<p>VR38 è un sito intero costruito attorno a un motore in 3D. Scorri e ogni pezzo va al suo posto. Poi lo giri, lo apri, guardi dentro e lo metti in moto, dal computer o dal telefono.</p>
+<div class="lv-a"><a href="lavori/vr38/" target="_blank" rel="noopener" class="btn" style="background: #F5F5F7; color: #0A0A0A">Prova il sito dal vivo</a><span class="n">Progetto dimostrativo creato da Splash. Non è stato commissionato da Nissan.</span></div>
+</div>
+</div>
+</section>
 <section id="calcola" style="background: var(--a); color: #0A0A0A; padding: 140px 0; border-radius: 48px">
 <div class="c">
 <p class="rv" style="margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase">Il conto che nessuno fa</p>
@@ -1352,6 +1377,18 @@ header a.act:after{content:"";position:absolute;left:0;right:0;bottom:-6px;heigh
     var g = document.querySelector('[data-name="problemi"]'); if (!g) return;
     Array.prototype.forEach.call(g.querySelectorAll('button'), function (x) { if (x.textContent.trim() === 'Sistema su misura' && x.getAttribute('data-on') !== 'si') x.click(); });
   });
+})();
+</script>
+<script>
+/* Lavori: il video parte da solo quando è visibile, si ferma quando esce dallo schermo */
+(function () {
+  var v = document.getElementById('lvv'), b = document.getElementById('lvp'); if (!v || !b) return;
+  var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  function testo() { b.textContent = v.paused ? 'Guarda il video' : 'Pausa'; }
+  function via() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  b.addEventListener('click', function () { if (v.paused) { fermo = false; via(); } else { fermo = true; v.pause(); } });
+  v.addEventListener('play', testo); v.addEventListener('pause', testo);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!es[0].isIntersecting) v.pause(); else if (!fermo) via(); }, { threshold: 0.35 }).observe(v);
 })();
 </script>
 </body>
