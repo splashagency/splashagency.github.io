@@ -383,10 +383,21 @@ main{overflow:auto;position:relative}
   <div class="box fade">
     <div class="logo" style="padding:0 0 18px">splash<b>.</b><small>HQ · area riservata</small></div>
     <h1>Bentornato.</h1>
-    <p>Inserisci il codice di accesso di Splash HQ.</p>
-    <form id="lf"><input id="lc" class="in" type="password" autocomplete="current-password" placeholder="Codice di accesso" aria-label="Codice di accesso">
+    <p>Accedi con il tuo utente personale.</p>
+    <form id="lf"><input id="lu" class="in" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Utente" aria-label="Utente">
+    <input id="lc" class="in" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" style="margin-top:8px">
     <button class="btn pr" style="width:100%;margin-top:12px" type="submit">Entra</button>
-    <div class="err" id="le" role="alert"></div></form>
+    <div id="lg" style="margin-top:12px;display:none"></div>
+    <div class="err" id="le" role="alert"></div>
+    <button type="button" class="lk" id="lpa" style="margin-top:14px;background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer">Primo accesso: scegli la tua password</button></form>
+    <form id="lpf" style="display:none"><p class="sm">Primo accesso. Usa come chiave di attivazione il vecchio codice di Splash HQ, poi scegli la <b>tua</b> password (almeno 12 caratteri). Vale una sola volta.</p>
+    <input id="pau" class="in" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Utente (radu oppure socio)" aria-label="Utente">
+    <input id="pak" class="in" type="password" autocomplete="off" placeholder="Chiave di attivazione (vecchio codice)" aria-label="Chiave di attivazione" style="margin-top:8px">
+    <input id="pa1" class="in" type="password" autocomplete="new-password" placeholder="Nuova password" aria-label="Nuova password" style="margin-top:8px">
+    <input id="pa2" class="in" type="password" autocomplete="new-password" placeholder="Ripeti la nuova password" aria-label="Ripeti la nuova password" style="margin-top:8px">
+    <button class="btn pr" style="width:100%;margin-top:12px" type="submit">Attiva ed entra</button>
+    <div class="err" id="pae" role="alert"></div>
+    <button type="button" class="lk" id="lpb" style="margin-top:14px;background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;cursor:pointer">Torna all'accesso</button></form>
   </div>
 </div>
 
@@ -403,6 +414,7 @@ main{overflow:auto;position:relative}
     <button class="nv" data-p="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>Chiedi a Claude</button>
     <div class="nvsp"></div>
     <div class="mode" id="mode"></div>
+    <button class="nv" id="sicurezza" title="Password e dispositivi collegati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sicurezza</button>
     <button class="nv" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h4v16h-4M10 16l-4-4 4-4M6 12h10"/></svg>Esci</button>
   </nav>
 
@@ -511,7 +523,7 @@ const STATI = ['Selezionata', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'D
 const $ = (q, r) => (r || document).querySelector(q);
 const $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { codice: '', att: [], reg: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', brandCnt: {}, center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
+const S = { sessione: '', utente: null, att: [], reg: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', brandCnt: {}, center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -519,9 +531,9 @@ function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('o
 /* ================= DATI ================= */
 async function api(azione, dati) {
   if (!API) return locale(azione, dati || {});
-  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ codice: S.codice, azione }, dati || {})) });
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({}, dati || {}, { azione, sessione: S.sessione || '' })) });
   const j = await r.json();
-  if (!j.ok && j.errore === 'codice') { esci(); throw new Error('Codice non valido'); }
+  if (!j.ok && (j.errore === 'sessione' || j.errore === 'accesso_aggiornato') && azione !== 'accedi') { sessioneScaduta(); throw new Error('Sessione scaduta: accedi di nuovo'); }
   return j;
 }
 function dayKey(d) { const x = new Date(d); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
@@ -564,7 +576,19 @@ async function salva(a) {
   a.aggiornato = new Date().toISOString();
   const i = S.att.findIndex((x) => x.id === a.id); if (i >= 0) S.att[i] = a; else S.att.push(a);
   conta();
-  try { const j = await api('salva', { attivita: [a] }); if (!j.ok) toast(j.errore || 'Errore nel salvataggio'); } catch (e) { toast('Non salvato: controlla la connessione'); }
+  try {
+    const j = await api('salva', { attivita: [a] });
+    if (!j.ok) { toast(j.errore || 'Errore nel salvataggio'); return false; }
+    if (j.versioni && j.versioni[a.id] != null) a.versione = j.versioni[a.id];
+    const c = (j.conflitti || []).find((x) => String(x.id) === String(a.id));
+    if (c) {   // P0: mai sovrascrivere in silenzio il lavoro del socio
+      if (c.attivita) { const k = S.att.findIndex((x) => x.id === a.id); if (k >= 0) S.att[k] = norm(c.attivita); }
+      toast('Questa scheda è stata modificata nel frattempo (dal tuo socio o da un\'azione dell\'HQ): ho caricato la versione aggiornata, rifai la modifica.');
+      try { rif(); } catch (e) {}
+      return false;
+    }
+    return true;
+  } catch (e) { toast('Non salvato: controlla la connessione'); return false; }
 }
 function conta() {
   $('#c-sel').textContent = S.att.filter((a) => a.stato !== 'Non contattare').length || '';
@@ -573,18 +597,62 @@ function conta() {
 }
 
 /* ================= LOGIN ================= */
-async function entra(cod) {
-  S.codice = cod;
-  try {
-    const j = await api('login');
-    if (!j.ok) throw new Error(j.errore || 'codice');
-    ls.set('hq.codice', cod);
-    $('#login').classList.add('hide'); $('#app').classList.remove('hide');
-    $('#mode').innerHTML = API ? 'Dati condivisi su <b style="color:var(--ok)">Google</b>' : '<b>Modalità prova</b>: i dati restano su questo browser finché non colleghi il motore Google.';
-    await SP.carica(); await carica(); try { ripristinaRicerca(); } catch (e) {} vai(location.hash.slice(1) || 'oggi');
-  } catch (e) { $('#le').textContent = 'Codice non valido o connessione assente.'; S.codice = ''; }
+/* P0.3 — accesso individuale. Nel browser resta solo il gettone di sessione (sessionStorage, si cancella
+ * chiudendo la scheda); nessuna password o codice viene salvato. Chi sei lo decide il server. */
+const SESS = { get() { try { return sessionStorage.getItem('hq.sessione') || ''; } catch (e) { return ''; } }, set(v) { try { v ? sessionStorage.setItem('hq.sessione', v) : sessionStorage.removeItem('hq.sessione'); } catch (e) {} } };
+try { localStorage.removeItem('hq.codice'); } catch (e) {}   // il vecchio codice condiviso non deve restare nel browser
+async function avvia() {
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+  $('#mode').innerHTML = API ? 'Dati condivisi su <b style="color:var(--ok)">Google</b>' + (S.utente ? ' · ' + esc(S.utente.nome) : '') : '<b>Modalità prova</b>: i dati restano su questo browser finché non colleghi il motore Google.';
+  await SP.carica(); await carica(); try { ripristinaRicerca(); } catch (e) {} vai(location.hash.slice(1) || 'oggi');
 }
-function esci() { ls.set('hq.codice', ''); location.reload(); }
+async function entra(utente, password) {
+  $('#le').textContent = '';
+  try {
+    if (!API) { S.utente = { id: 'prova', nome: 'Prova', ruolo: 'admin' }; return await avvia(); }
+    const j = await api('accedi', { utente, password });
+    if (!j.ok) throw new Error(j.errore || 'Accesso non riuscito');
+    S.sessione = j.sessione; S.utente = j.utente; SESS.set(j.sessione);
+    $('#lc').value = '';
+    await avvia();
+  } catch (e) { $('#le').textContent = e.message || 'Accesso non riuscito'; S.sessione = ''; SESS.set(''); }
+}
+async function entraGoogle(credenziale) {
+  try {
+    const j = await api('accedi_google', { credenziale });
+    if (!j.ok) throw new Error(j.errore || 'Accesso non riuscito');
+    S.sessione = j.sessione; S.utente = j.utente; SESS.set(j.sessione); await avvia();
+  } catch (e) { $('#le').textContent = e.message; }
+}
+async function riprendi() {
+  const t = SESS.get(); if (!t) return false;
+  S.sessione = t;
+  try { const j = await api('chi_sono'); if (!j.ok) return false; S.utente = { id: j.utente, nome: j.nome, ruolo: j.ruolo }; await avvia(); return true; } catch (e) { return false; }
+}
+function sessioneScaduta() { S.sessione = ''; SESS.set(''); $('#app').classList.add('hide'); $('#login').classList.remove('hide'); $('#le').textContent = 'Sessione scaduta: accedi di nuovo.'; }
+async function esci() { try { if (API && S.sessione) await api('esci'); } catch (e) {} S.sessione = ''; SESS.set(''); location.reload(); }
+async function googleSeConfigurato() {
+  if (!API) return;
+  try {
+    const j = await api('accesso_info'); if (!j.ok || !j.google) return;
+    const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = () => { const box = $('#lg'); box.style.display = 'block'; google.accounts.id.initialize({ client_id: j.google, callback: (r) => entraGoogle(r.credential) }); google.accounts.id.renderButton(box, { theme: 'filled_black', size: 'large', width: 300, text: 'signin_with' }); };
+    document.head.appendChild(sc);
+  } catch (e) {}
+}
+function apriSicurezza() {
+  const d = document.createElement('div'); d.id = 'sicd'; d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999;overflow:auto';
+  d.innerHTML = '<div class="box" style="max-width:520px;margin:60px auto;background:var(--bg2,#111);padding:22px;border-radius:14px"><h2>Sicurezza</h2><p class="mu sm">Utente: <b>' + esc((S.utente || {}).nome || '') + '</b> (' + esc((S.utente || {}).ruolo || '') + ')</p>' +
+    '<h3 style="margin-top:14px">Cambia password</h3><input id="pw0" class="in" type="password" autocomplete="current-password" placeholder="Password attuale"><input id="pw1" class="in" type="password" autocomplete="new-password" placeholder="Nuova password (almeno 12 caratteri)" style="margin-top:6px"><button class="btn pr" id="pwok" style="margin-top:8px">Cambia</button><div class="sm" id="pws"></div>' +
+    '<h3 style="margin-top:18px">Dispositivi collegati</h3><div id="sesl" class="sm mu">Carico…</div><button class="btn" id="tutti" style="margin-top:8px">Esci da tutti i dispositivi</button> <button class="btn" id="sicx" style="margin-top:8px">Chiudi</button></div>';
+  document.body.appendChild(d);
+  const chiudi = () => d.remove();
+  $('#sicx').onclick = chiudi;
+  $('#pwok').onclick = async () => { const j = await api('cambia_password', { vecchia: $('#pw0').value, nuova: $('#pw1').value }); $('#pw0').value = $('#pw1').value = ''; $('#pws').textContent = j.ok ? 'Password cambiata. Gli altri dispositivi sono stati scollegati.' : (j.errore || 'Non riuscito'); };
+  $('#tutti').onclick = async () => { await api('esci_ovunque'); S.sessione = ''; SESS.set(''); location.reload(); };
+  api('sessioni').then((j) => { $('#sesl').innerHTML = (j.sessioni || []).map((x) => '<div>' + esc(x.utente) + ' · ' + esc(x.metodo) + ' · ultima attività ' + esc(new Date(x.ultimo).toLocaleString('it-IT')) + (x.questa ? ' · <b>questo dispositivo</b>' : (S.utente && S.utente.ruolo === 'admin' ? ' <button class="lk" data-rev="' + esc(x.id) + '">scollega</button>' : '')) + '</div>').join('') || 'Nessuna';
+    d.querySelectorAll('[data-rev]').forEach((b) => { b.onclick = async () => { await api('revoca', { idSessione: b.dataset.rev }); b.parentNode.remove(); }; }); });
+}
 /* sfondo del login: la pianura di notte, con le attività che si accendono */
 (function () {
   const cv = document.getElementById('lgbg'); if (!cv) return;
@@ -621,7 +689,21 @@ function esci() { ls.set('hq.codice', ''); location.reload(); }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { on = true; frame(performance.now()); on = false; } else requestAnimationFrame(frame);
   new MutationObserver(() => { const vis = !document.getElementById('login').classList.contains('hide'); if (vis && !on) { on = true; requestAnimationFrame(frame); } else if (!vis) on = false; }).observe(document.getElementById('login'), { attributes: true, attributeFilter: ['class'] });
 })();
-$('#lf').addEventListener('submit', (e) => { e.preventDefault(); entra($('#lc').value.trim()); });
+$('#lf').addEventListener('submit', (e) => { e.preventDefault(); entra($('#lu').value.trim().toLowerCase(), $('#lc').value); });
+const mostraPrimo = (si) => { $('#lpf').style.display = si ? 'block' : 'none'; $('#lf').style.display = si ? 'none' : 'block'; };
+$('#lpa').addEventListener('click', () => mostraPrimo(true));
+$('#lpb').addEventListener('click', () => mostraPrimo(false));
+$('#lpf').addEventListener('submit', async (e) => {
+  e.preventDefault(); $('#pae').textContent = '';
+  if ($('#pa1').value !== $('#pa2').value) { $('#pae').textContent = 'Le due password non coincidono.'; return; }
+  try {
+    const j = await api('primo_accesso', { utente: $('#pau').value.trim().toLowerCase(), chiave: $('#pak').value, nuova: $('#pa1').value });
+    $('#pak').value = $('#pa1').value = $('#pa2').value = '';
+    if (!j.ok) { $('#pae').textContent = j.errore || 'Attivazione non riuscita'; return; }
+    S.sessione = j.sessione; S.utente = j.utente; SESS.set(j.sessione); mostraPrimo(false); await avvia();
+  } catch (err) { $('#pae').textContent = err.message; }
+});
+$('#sicurezza').addEventListener('click', () => { if (API) apriSicurezza(); else toast('In modalità prova non ci sono utenti.'); });
 $('#logout').addEventListener('click', esci);
 
 /* ================= NAVIGAZIONE ================= */
@@ -1428,7 +1510,7 @@ function dossierHtml(d, l) {
       ((w.concorrenti || []).length ? '<div class="dw-s"><b>Concorrenti vicini</b>' + w.concorrenti.filter((c) => c && c.nome).map((c) => '<span><b style="display:inline;margin:0">' + esc(c.nome) + '</b>: ' + esc(c.meglio || '') + '</span>').join('') + '</div>' : '') +
       lst('Agganci per la vendita', w.agganci, 'ag') +
       (w.apertura ? '<div class="dw-ap"><span>Apri così</span>«' + esc(w.apertura) + '» <button class="lk" data-cp-ap>copia</button></div>' : '') +
-      ((w.fonti || []).length ? '<details class="inc" style="margin-top:8px"><summary>Fonti (' + w.fonti.length + ')</summary><ul>' + w.fonti.map((f) => '<li><a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t || 'fonte') + '</a></li>').join('') + '</ul></details>' : '') +
+      ((w.fonti || []).length ? '<details class="inc" style="margin-top:8px"><summary>Fonti (' + w.fonti.length + ')</summary><ul>' + w.fonti.map((f) => '<li><a href="' + esc(/^https?:\/\//i.test(f.u || '') ? f.u : '#') + '" target="_blank" rel="noopener noreferrer">' + esc(f.t || 'fonte') + '</a></li>').join('') + '</ul></details>' : '') +
       '</div>' : '');
   return '<div class="dos">' + web +
     '<div class="dos-h" style="margin-top:4px"><div><b>Opportunità</b><span class="mu sm"> · indagine del ' + new Date(d.quando).toLocaleDateString('it-IT') + '</span></div><span class="dos-f" style="color:' + (L.forza >= 60 ? 'var(--ok)' : L.forza >= 30 ? 'var(--wa)' : 'var(--mu)') + '">' + (L.forza >= 60 ? 'alta' : L.forza >= 30 ? 'media' : 'bassa') + '</span></div>' +
@@ -1440,7 +1522,7 @@ function dossierHtml(d, l) {
       (d.mail || []).map((m) => '<span class="dos-t">✉ ' + esc(m) + (l.email !== m ? ' <button class="lk" data-usa-mail="' + esc(m) + '">usa</button>' : ' <em>già salvata</em>') + '</span>').join('') +
       (d.telefoni || []).map((t) => '<span class="dos-t">☎ ' + esc(t) + (!l.telefono ? ' <button class="lk" data-usa-tel="' + esc(t) + '">usa</button>' : '') + '</span>').join('') +
       (d.whatsapp && d.whatsapp !== 'sì' ? '<span class="dos-t">WhatsApp ' + esc(d.whatsapp) + '</span>' : '') +
-      Object.entries(soc).map(([k, u]) => '<a class="dos-t" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(k[0].toUpperCase() + k.slice(1)) + ' ↗</a>').join('') + '</div>' : '') +
+      Object.entries(soc).map(([k, u]) => '<a class="dos-t" href="' + esc(/^https?:\/\//i.test(u || '') ? u : '#') + '" target="_blank" rel="noopener">' + esc(k[0].toUpperCase() + k.slice(1)) + ' ↗</a>').join('') + '</div>' : '') +
     '<p class="mu" style="font-size:11.5px;margin:10px 0 0">Solo fonti pubbliche sull\'attività: ricerca Google, recensioni, il suo sito, archivio del web, registro dei domini, banca dati europea delle partite IVA. Controlla sempre i punti chiave prima di usarli in chiamata.</p></div>';
 }
 /* disegna il dossier in un contenitore, con il pulsante per farlo o rifarlo */
@@ -1472,18 +1554,56 @@ async function caricaBozza(a, f) {
   if (!j.ok) throw new Error(j.errore || 'caricamento non riuscito');
   return { fileId: j.fileId, url: j.url, nome: j.nome, tipo: f.type, kb: j.kb, data: new Date().toISOString() };
 }
+/* ===== P0.2 — le bozze si aprono SOLO in una vista isolata =====
+ * Il contenuto non gira mai con l'origine dell'HQ: va in un iframe sandbox senza script
+ * (origine opaca), con una Content-Security-Policy restrittiva e dopo una pulizia dell'HTML.
+ * Tipi ammessi: HTML/SVG (vista isolata), PDF e immagini (aperti con il tipo fissato qui). */
+const TIPI_BOZZA = { 'text/html': 'html', 'image/svg+xml': 'html', 'application/pdf': 'file', 'image/png': 'file', 'image/jpeg': 'file', 'image/webp': 'file', 'image/gif': 'file' };
+const CSP_BOZZA = "default-src 'none'; img-src data:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'";
+const URL_SICURO = /^https:\/\/[^\s"'<>\\]+$/i;
+function pulisciBozza(html) {
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  doc.querySelectorAll('script,iframe,frame,frameset,object,embed,applet,base,form,noscript,template,portal,meta[http-equiv],link:not([rel~="stylesheet"])').forEach((n) => n.remove());
+  doc.querySelectorAll('link[rel~="stylesheet"]').forEach((n) => { if (!/^https:\/\/fonts\.googleapis\.com\//.test(n.getAttribute('href') || '')) n.remove(); });
+  doc.querySelectorAll('*').forEach((el) => {
+    for (const at of Array.from(el.attributes)) {
+      const n = at.name.toLowerCase(), v = at.value.trim();
+      if (n.startsWith('on') || n === 'srcdoc' || n === 'formaction' || n === 'action' || n === 'ping') { el.removeAttribute(at.name); continue; }
+      if (n === 'href' && !/^(#|https:\/\/)/i.test(v)) el.removeAttribute(at.name);
+      else if (/^(src|xlink:href|poster|background|data|srcset|lowsrc)$/.test(n) && !/^data:image\/(png|jpeg|webp|gif);/i.test(v)) el.removeAttribute(at.name);
+    }
+  });
+  const meta = doc.createElement('meta'); meta.setAttribute('http-equiv', 'Content-Security-Policy'); meta.setAttribute('content', CSP_BOZZA);
+  doc.head.insertBefore(meta, doc.head.firstChild);
+  return '<!DOCTYPE html>' + doc.documentElement.outerHTML;
+}
+function mostraIsolata(w, titolo, html) {
+  w.document.open();
+  w.document.write('<!DOCTYPE html><meta charset="utf-8"><title></title><style>html,body{margin:0;height:100%;background:#0b0d12;font:14px system-ui,sans-serif;color:#cfd3dc}header{padding:8px 14px;border-bottom:1px solid #222}iframe{border:0;width:100%;height:calc(100% - 37px);background:#fff}</style><header></header><iframe sandbox="" referrerpolicy="no-referrer"></iframe>');
+  w.document.close();
+  w.document.title = 'Bozza · ' + titolo;
+  w.document.querySelector('header').textContent = 'Bozza (vista protetta: script e collegamenti esterni disattivati) · ' + titolo;
+  w.document.querySelector('iframe').srcdoc = pulisciBozza(html);
+}
 async function apriBozza(b) {
   if (!b) return;
-  if (b.link) { window.open(b.link, '_blank', 'noopener'); return; }
-  const w = window.open('', '_blank'); if (w) w.document.write('<p style="font:16px sans-serif;padding:30px">Apro la bozza…</p>');
+  if (b.link) { if (URL_SICURO.test(b.link)) window.open(b.link, '_blank', 'noopener,noreferrer'); else toast('Link non valido: sono ammessi solo indirizzi https://'); return; }
+  const w = window.open('', '_blank'); if (w) { w.opener = null; w.document.write('<p style="font:16px sans-serif;padding:30px">Apro la bozza…</p>'); }
   try {
     let j;
     if (b.locale) { const x = ls.get('hq.bozza.' + (b.id || ''), null) || {}; j = { ok: !!x.dati, ...x }; }
-    else j = await api('bozza_leggi', { fileId: b.fileId });
+    else j = await api('bozza_leggi', { fileId: b.fileId, id: b.id });
     if (!j.ok) throw new Error(j.errore || 'non trovata');
+    const tipo = String(j.tipo || b.tipo || 'text/html').split(';')[0].trim().toLowerCase(), modo = TIPI_BOZZA[tipo];
+    if (!modo) throw new Error('tipo di file non ammesso (' + tipo + ')');
     const bin = atob(j.dati), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    const url = URL.createObjectURL(new Blob([u], { type: j.tipo || b.tipo || 'text/html' }));
-    if (w) w.location.href = url; else window.open(url, '_blank');
+    if (modo === 'html') {
+      if (!w) throw new Error('il browser ha bloccato la finestra: consenti i popup');
+      mostraIsolata(w, String(j.nome || b.nome || 'bozza'), new TextDecoder('utf-8').decode(u));
+    } else {
+      const url = URL.createObjectURL(new Blob([u], { type: tipo }));
+      if (w) w.location.href = url; else window.open(url, '_blank', 'noopener');
+    }
   } catch (e) { if (w) w.close(); toast('Bozza non aperta: ' + e.message); }
 }
 function rif() { const p = location.hash.slice(1) || 'oggi'; vai(p); }
@@ -1560,8 +1680,10 @@ function mailBind(a) {
       let testo = $('#mt').value;
       if (usa && b0.link) testo = /\[Qui la bozza[^\]]*\]/.test(testo) ? testo.replace(/\[Qui la bozza[^\]]*\]/, 'Ecco la bozza: ' + b0.link) : testo.replace(/\n\nUn saluto,/, '\n\nEcco la bozza: ' + b0.link + '\n\nUn saluto,');
       else if (usa) testo = testo.replace(/\[Qui la bozza[^\]]*\]/, 'Vi allego la bozza che abbiamo preparato.');
-      const j = await api('mail', { id: a.id, a: $('#ma').value.trim(), oggetto: $('#mo').value.trim(), testo, bozzaId: usa && !b0.link ? b0.fileId : '' });
-      if (!j.ok) { toast(j.errore); b.disabled = false; b.textContent = 'Approva e invia →'; return; }
+      // P0.5: una chiave per ogni bozza di mail; un doppio clic o un nuovo tentativo non spediscono due volte
+      if (!a._chiaveInvio) a._chiaveInvio = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g, '');
+      const j = await api('mail', { id: a.id, a: $('#ma').value.trim(), oggetto: $('#mo').value.trim(), testo, bozzaId: usa && !b0.link ? b0.fileId : '', chiave: a._chiaveInvio, approva: true });
+      if (!j.ok) { if (!j.giaFatto) delete a._chiaveInvio; toast(j.errore); b.disabled = false; b.textContent = 'Approva e invia →'; return; }
       await carica(); toast('Mail inviata dal tuo Gmail'); rCont();
     } catch (e) { toast('Errore: ' + e.message); b.disabled = false; b.textContent = 'Approva e invia →'; }
   };
@@ -1949,10 +2071,8 @@ $('#clo').addEventListener('click', async () => {
 
 /* ================= AVVIO ================= */
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#drawer').classList.remove('on'); } });
-const salvato = ls.get('hq.codice', '');
-if (!API) { entra('prova'); }
-else if (salvato) entra(salvato);
-else setTimeout(() => $('#lc').focus(), 100);
+if (!API) { entra('prova', ''); }
+else riprendi().then((ok) => { if (!ok) { SESS.set(''); googleSeConfigurato(); setTimeout(() => $('#lu').focus(), 100); } });
 }
 </script>
 </body>

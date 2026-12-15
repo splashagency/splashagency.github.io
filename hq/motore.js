@@ -60,8 +60,19 @@
   const ATECO_OK = /^(1[0-9]|2[0-9]|3[0-9]|4[1-3]|45|46|49|5[0-3]|5[89]|6[0-3]|69|7[0-9]|8[0-2]|95)/;
   const ATECO_LOC = /^(47|55|56\.10\.(11|12|20)|86\.2|93\.13|96\.0[24]|68\.31|85\.5[35])/;
   const ATECO_NO = /^(47\.(11|19|26|30|62|78\.4|9)|56\.10\.30|56\.[23])/;
-  const NO_TXT = /\b(bar\b|caff|gelat|cremeri|yogurt|tabacch|edicola|kebab|piadin|fast food|chiosc|sala giochi|slot|scommess|supermerc|ipermerc|discount|centro commerciale|parrocchi|partito|comune di|ausl|poliambulatorio ausl|carabinieri|polizia|scuola statale|istituto comprensivo|asilo nido comunale)/i;
+  const NO_TXT = /\b(caff|gelat|cremeri|yogurt|tabacch|edicola|kebab|piadin|fast food|chiosc|sala giochi|slot|scommess|supermerc|ipermerc|discount|centro commerciale|parrocchi|partito|comune di|ausl|poliambulatorio ausl|carabinieri|polizia|scuola statale|istituto comprensivo|asilo nido comunale)/i;
   const LOC_TXT = /(ristor|trattor|osteri|pizz|pasticc|panific|forno|gastronom|alimentar|macelle|pescher|frutta|enotec|abbigliam|calzatur|boutique|profumer|cosmetic|parrucch|barbier|estet|unghie|tatuag|farmaci|sanitaria|ottic|gioiell|giocattol|librer|cartoler|telefonia|animali|fior|ferrament|arredo|mobili|negozio|palestr|fitness|yoga|pilates|dentist|odontoiatr|medic|fisioterap|veterinar|hotel|b&b|bed and|affittacamer|agriturism|immobil|autoscuol|agenzia viaggi|lavanderi|calzolai|sartori)/i;
+  /* P0 — riconoscere un bar dal NOME per parole intere, non per sottostringa:
+   * «Bar Sport», «Snack-bar», «Pub» → bar · «Barbiere», «Barber Shop», «Barberia» → barbiere ·
+   * «Barbaro Costruzioni», «Cobar», «Barò» → nessuno dei due. Testato in tests/p0-regressioni.test.js */
+  const BARBIERE = /^(barbiere|barbieri|barberia|barbieria|barber|barbers|barbershop)$/;
+  const BAR = /^(bar|pub|snackbar|winebar|lounge)$/;
+  SP.classificaBar = function (testo) {
+    const t = norm(testo).split(/[^a-z0-9]+/).filter(Boolean);
+    const barbiere = t.some((w) => BARBIERE.test(w));
+    const bar = t.some((w) => BAR.test(w));
+    return barbiere && bar ? 'misto' : barbiere ? 'barbiere' : bar ? 'bar' : null;
+  };
   SP.target = function (l) {
     if (SP.isCatena(l)) return { tipo: 'escluso', perche: 'catena o grande gruppo' };
     if (/^(25-50|50-100|100-500|>500)/.test(l.fatturatoFascia || '')) return { tipo: 'escluso', perche: 'azienda troppo grande' };
@@ -72,7 +83,7 @@
       return ATECO_OK.test(l.ateco) ? { tipo: 'azienda' } : { tipo: 'escluso', perche: 'settore fuori target (ATECO ' + l.ateco + ')' };
     }
     const s = norm((l.settore || '') + ' ' + (l.nome || ''));
-    if (NO_TXT.test(s) && !/ristor|trattor|pizzer|hotel/.test(s)) return { tipo: 'escluso', perche: 'bar, gelateria, tabacchi, edicola, ente o simili' };
+    if ((NO_TXT.test(s) || SP.classificaBar(s) === 'bar') && !/ristor|trattor|pizzer|hotel/.test(s)) return { tipo: 'escluso', perche: 'bar, gelateria, tabacchi, edicola, ente o simili' };
     if (LOC_TXT.test(s)) return { tipo: 'locale' };
     if (/officin|carrozz|gommist|elettrauto|studio|ingegner|architett|commercialist|avvocat|consulen|azienda|industri|impiant|idraul|elettricist|edil|infiss|serrament|falegnam|carpent|metal|meccanic|tipograf|trasport|logistic|spedizion|magazzin|ingross|engineering|informatic|software|artigian|ufficio|s\.?r\.?l/.test(s)) return { tipo: 'azienda' };
     return { tipo: 'locale' };
