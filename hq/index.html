@@ -512,7 +512,7 @@ main{overflow:auto;position:relative}
 <aside id="drawer" aria-label="Scheda attività"></aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="motore.js"></script>
+<script src="motore.js?v=11"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 {
@@ -569,11 +569,17 @@ function norm(a) {
   ['verifiche', 'economia', 'offerta', 'perche'].forEach((k) => { if (typeof a[k] === 'string' && /^[\[{]/.test(a[k])) { try { a[k] = JSON.parse(a[k]); } catch (e) {} } });
   if (!Array.isArray(a.perche)) a.perche = a.perche ? [String(a.perche)] : [];
   a.verifiche = a.verifiche && typeof a.verifiche === 'object' ? a.verifiche : {};
-  a.punteggio = +a.punteggio || 0; a.lat = +a.lat || null; a.lon = +a.lon || null;
-  return a;
+  a.lat = +a.lat || null; a.lon = +a.lon || null;
+  ['Facebook', 'Instagram'].forEach((k) => { const m = new RegExp(k + ': (https?://\\S+)').exec(a.note || ''); if (m && !a[k.toLowerCase()]) a[k.toLowerCase()] = m[1]; });
+  a._st = a.stato;
+  return valuta(a);
 }
+/* punteggio e motivi nascono dalle prove di adesso, non da quelle del giorno in cui la scheda è stata salvata */
+function valuta(a) { const c = SP.caso(a); a.punteggio = c.punteggio; a.perche = c.perche; return a; }
 async function salva(a) {
   a.aggiornato = new Date().toISOString();
+  if (a._st && a._st !== a.stato) SP.ricorda(a, a._st, a.stato);
+  a._st = a.stato; valuta(a);
   const i = S.att.findIndex((x) => x.id === a.id); if (i >= 0) S.att[i] = a; else S.att.push(a);
   conta();
   try {
@@ -604,7 +610,7 @@ try { localStorage.removeItem('hq.codice'); } catch (e) {}   // il vecchio codic
 async function avvia() {
   $('#login').classList.add('hide'); $('#app').classList.remove('hide');
   $('#mode').innerHTML = API ? 'Dati condivisi su <b style="color:var(--ok)">Google</b>' + (S.utente ? ' · ' + esc(S.utente.nome) : '') : '<b>Modalità prova</b>: i dati restano su questo browser finché non colleghi il motore Google.';
-  await SP.carica(); await carica(); try { ripristinaRicerca(); } catch (e) {} vai(location.hash.slice(1) || 'oggi');
+  await SP.carica(); await carica(); try { ripristinaRicerca(); } catch (e) {} vai(location.hash.slice(1) || 'oggi'); setTimeout(autoAvvia, 4000);
 }
 async function entra(utente, password) {
   $('#le').textContent = '';
@@ -800,7 +806,8 @@ function rOggi() {
   caldi.forEach((a) => gia.add(a.id));
   const daChiamare = att.filter((a) => !gia.has(a.id) && a.telefono && (a.stato === 'Da chiamare' || a.stato === 'Pre-contatto')).sort((a, b) => b.punteggio - a.punteggio).slice(0, Math.max(0, Math.min(5, LC - ch)));
   const daScrivere = att.filter((a) => !gia.has(a.id) && (a.stato === 'Da scrivere' || (a.stato === 'Pre-contatto' && a.email && !a.telefono))).sort((a, b) => b.punteggio - a.punteggio).slice(0, Math.max(0, Math.min(3, LM - ma)));
-  const bozze = att.filter((a) => a.stato === 'Selezionata' && a.punteggio >= 70 && !bozzaDi(a)).sort((a, b) => b.punteggio - a.punteggio).slice(0, 3);
+  const bozze = att.filter((a) => a.stato === 'Selezionata' && !bozzaDi(a)).map((a) => ({ a, c: SP.caso(a) })).filter((x) => x.c.aggancio && !x.c.nodi.length).sort((x, y) => y.a.punteggio - x.a.punteggio).slice(0, 3);
+  const dubbi = att.filter((a) => vivo(a) && !gia.has(a.id)).map((a) => ({ a, c: SP.caso(a) })).filter((x) => x.c.nodi.length).sort((x, y) => (y.c.nodi.some((n) => n.k === 'offerta') ? 100 : y.a.punteggio / 10) - (x.c.nodi.some((n) => n.k === 'offerta') ? 100 : x.a.punteggio / 10)).slice(0, 3);
   const riga = (a, s, az, tipo) => '<div class="og-t" data-act="' + tipo + '" data-id="' + esc(a.id) + '"><span class="sc ' + cls(a.punteggio) + '">' + a.punteggio + '</span><div style="min-width:0"><div class="t">' + esc(a.nome) + '</div><div class="s">' + s + '</div></div><span class="btn sm go">' + az + '</span></div>';
   const gr = (t, col, n) => '<div class="og-gr"><i style="background:' + col + '"></i>' + t + ' · ' + n + '</div>';
   let h = '', nTot = 0;
@@ -809,8 +816,9 @@ function rOggi() {
   if (caldi.length) { nTot += caldi.length; h += gr('Interessati da seguire', 'var(--ok)', caldi.length) + caldi.map((a) => riga(a, 'Hanno detto sì: manda la proposta o fissa l\'incontro', '✉ Scrivi', 'mail')).join(''); }
   if (daChiamare.length) { nTot += daChiamare.length; h += gr('Le prossime chiamate', 'var(--a)', daChiamare.length) + daChiamare.map((a) => riga(a, esc(a.categoria || '') + ' · ' + esc(a.comune || '') + (bozzaDi(a) ? ' · 📎 bozza pronta' : ''), '☎ Chiama', 'call')).join(''); }
   if (daScrivere.length) { nTot += daScrivere.length; h += gr('Mail da scrivere', '#9C7BFF', daScrivere.length) + daScrivere.map((a) => riga(a, esc(a.categoria || '') + ' · ' + esc(a.comune || ''), '✉ Scrivi', 'mail')).join(''); }
-  if (bozze.length) { nTot += bozze.length; h += gr('Bozze da preparare', 'var(--mu)', bozze.length) + bozze.map((a) => riga(a, 'Punteggio alto e nessuna bozza: preparala prima di chiamare', 'Apri', 'open')).join(''); }
-  $('#ogplan').innerHTML = h || '<div class="empty">Niente in programma. Vai su <b>Esplora</b> e salva qualche attività: il piano si riempie da solo.</div>';
+  if (bozze.length) { nTot += bozze.length; h += gr('Bozze da preparare', 'var(--mu)', bozze.length) + bozze.map((x) => riga(x.a, 'Parti da: ' + esc(x.c.aggancio.t), 'Apri', 'open')).join(''); }
+  if (dubbi.length) { nTot += dubbi.length; h += gr('Da chiarire', 'var(--wa)', dubbi.length) + dubbi.map((x) => riga(x.a, esc((x.c.nodi.find((n) => n.k === 'offerta') || x.c.nodi[0]).t), 'Apri', 'open')).join(''); }
+  $('#ogplan').innerHTML = (h ? h + autoHtml() : '') || autoHtml() || '<div class="empty">Niente in programma. Vai su <b>Esplora</b> e salva qualche attività: il piano si riempie da solo.</div>';
   $('#ogpn').textContent = nTot ? nTot + ' cose, in ordine di urgenza' : '';
 
   /* sottotitolo */
@@ -973,7 +981,8 @@ const DAL_NOME = [
   [/assicuraz/i, 'services_and_business>financial_service>insurance_agency', 'Agenzia assicurativa'],
   [/immobiliar/i, 'services_and_business>real_estate_service>real_estate_agent', 'Agenzia immobiliare'],
   [/impresa edile|\bedil|costruzion|idraul|elettric|impiant|termoidraul|serrament|infissi|falegnam/i, 'services_and_business>home_service>contractor', 'Impresa / impianti'],
-  [/carpenteria|meccanica|lavorazion|stampagg|tornerie|\bsrl\b|s\.r\.l/i, 'services_and_business>b2b_service>manufacturer', 'Azienda'],
+  [/carpenteria|meccanica|lavorazion|stampagg|tornerie/i, 'services_and_business>b2b_service>manufacturer', 'Azienda'],
+  [/\bsrl\b|s\.r\.l/i, 'services_and_business>b2b_service', 'Azienda'],
   [/parrucch|acconciat|estetic|beauty|barbier|nail|unghie/i, 'lifestyle_services>personal_or_beauty_service>beauty_salon', 'Bellezza'],
   [/dentist|odontoiatr|fisioterap|osteopat|psicolog|medic|veterinar|ambulatori/i, 'health_care>outpatient_care_facility', 'Studio medico'],
   [/officina|carrozzer|gommist|elettrauto|autolavag/i, 'travel_and_transportation>vehicle_service>automotive_service>automotive_repair', 'Officina auto'],
@@ -1103,7 +1112,7 @@ function leadOsm(el) {
   const cat = catOsm(t); if (!cat) return null;
   const raw = t.amenity || t.shop || t.office || t.craft || t.healthcare || t.tourism || t.leisure || t.man_made || t.building || '';
   const lab = IT_OSM[raw] || (raw ? raw.replace(/_/g, ' ').replace(/^./, (m) => m.toUpperCase()) : 'Attività');
-  const pseudo = { rist: 'food_and_drink>restaurant', alim: 'shopping>food_and_beverage_store', bel: 'lifestyle_services>personal_or_beauty_service', sal: 'health_care', off: 'travel_and_transportation>vehicle_service', stud: 'services_and_business>professional_service', art: 'services_and_business>b2b_service>manufacturer', ric: 'lodging', spo: 'sports_and_recreation', neg: 'shopping' }[cat];
+  const pseudo = { rist: 'food_and_drink>restaurant', alim: 'shopping>food_and_beverage_store', bel: 'lifestyle_services>personal_or_beauty_service', sal: 'health_care', off: 'travel_and_transportation>vehicle_service', stud: 'services_and_business>professional_service', art: /logistic/.test(raw) ? 'services_and_business>shipping_or_delivery_service' : /electrician|plumber|hvac|builder|carpenter|painter|roofer|window|tiler|plasterer|glaz|locksmith|stonemason/.test(raw) ? 'services_and_business>home_service>contractor' : t.man_made === 'works' || t.industrial || /industrial|metal_construction|metal_works|machin|electronic|plastic/.test(raw) ? 'services_and_business>b2b_service>manufacturer' : t.craft ? 'services_and_business>craft' : 'services_and_business>b2b_service', ric: 'lodging', spo: 'sports_and_recreation', neg: 'shopping' }[cat];
   return {
     id: 'osm-' + el.type[0] + el.id, src: 'osm', nome: t.name, categoria: lab, settore: lab, path: pseudo + '>' + raw, cat, ricetta: ricOv(cat, pseudo + '>' + raw),
     indirizzo: [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '), comune: t['addr:city'] || '', lat, lon,
@@ -1149,7 +1158,6 @@ function togliDoppioni(L) {
 const VAL = { ric: 12, bel: 11, sal: 9, off: 10, spo: 10, rist: 10, alim: 9, stud: 8, art: 9, neg: 6, alt: 3 };
 const VALP = [[/dental|dentist/, 15], [/>hospital|outpatient_care_facility$|physical_medicine/, 13], [/sport_league/, 6], [/hotel|bed_and_breakfast|holiday_rental|service_apartment|private_lodging/, 13], [/manufacturer|machine_shop|metal_fabricat|automation|industrial_company|plastics_company/, 13], [/physical_therapy|osteopathic|podiatry|dermatology|veterinar|nutrition_service|massage|spa$|>spa/, 12], [/hair_salon|barber|beauty_salon|nail_salon|tattoo/, 11], [/automotive_repair|auto_body|tire_|motorcycle_repair|car_wash/, 11], [/real_estate_agent/, 11], [/gym|yoga|pilates|dance_studio|martial_arts|fitness|driving_school|language_school|music_school/, 11], [/italian_restaurant|pizza|seafood_restaurant|>restaurant$|bistro|casual_eatery$/, 10], [/electrician|plumbing|hvac|windows_installation|contractor|painting|locksmith/, 10], [/bakery|butcher|delicatessen|pasta_store|fishmonger|produce_store/, 9], [/auto_dealer|motorcycle_dealer/, 9], [/accountant|notary|engineering|architect|land_surveying|insurance_agency|tax_service/, 8], [/clothing|shoe_store|jewelry|eyewear|furniture|florist|gift_shop|bookstore/, 8], [/attorney|legal_service/, 6], [/psycholog|psychotherap|counseling|psychiatr|doctors_office|family_practice/, 5]];
 function qualifica(l) {
-  const perche = [];
   const no = (r) => { l.escluso = true; l.punteggio = 0; l.perche = ['Esclusa: ' + r + '.']; return l; };
   if (l.stato && l.stato !== 'open') return no(l.stato === 'permanently_closed' ? 'risulta chiusa definitivamente' : 'risulta chiusa');
   for (const [re, r] of ESCLUDI) if (re.test(l.path)) return no(r);
@@ -1160,27 +1168,11 @@ function qualifica(l) {
   if (/^ic\b|^i\.?c\.?\s|istituto comprensivo|scuola (statale|primaria|secondaria)|liceo|\bi\.?i\.?s\.?\b/i.test(l.nome)) return no('scuola pubblica');
   if (/\b(comune di|parrocchia|ausl|carabinieri|polizia|questura|scuola (statale|primaria|media|dell'infanzia)|istituto comprensivo|asilo nido comunale|partito|sindacato|cgil|cisl|uil|caritas|croce rossa|pro loco)\b/i.test(l.nome)) return no('ente pubblico, sindacato o associazione');
   if (l.conf && l.conf < 0.3) return no('dati troppo vecchi, probabilmente non esiste più');
-  let p = 36;
-  let v = VAL[l.cat] || 5; for (const [re, x] of VALP) if (re.test(l.path)) { v = x; break; } p += v;
-  if (l.ricetta === 'produzione') p += 4;
-  if (l.ricetta === 'immobiliare') p += 2;
-  const rn = ((SP.pb() && SP.pb().ricette[l.ricetta]) || {}).nome || '';
-  perche.push('Settore «' + (rn || l.categoria) + '»: ' + (v >= 11 ? 'prenotazioni, recensioni e messaggi automatici rendono molto.' : v >= 9 ? 'bisogni chiari (clienti nuovi, richieste, preventivi).' : 'buon margine con i moduli base.'));
-  const soloSoc = l.sito && SOLO_SOCIAL.test(l.sito);
-  if (!l.sito) { p += 16; perche.push('Nessun sito trovato: è l\'occasione più forte (controlla su Google).'); }
-  else if (soloSoc) { p += 13; perche.push('Come «sito» usa solo una pagina social: niente sito vero.'); }
-  else { p += 3; perche.push('Ha un sito: guarda se è vecchio, lento o senza prenotazioni/preventivi.'); }
-  const haSoc = !!(l.facebook || l.instagram || (l.socials || []).length);
-  if (!haSoc) { p += 2; perche.push('Nessun social collegato.'); }
-  else if (!l.sito || soloSoc) { p += 5; perche.push('È attiva sui social ma non ha un sito: sa che online conta, le manca lo strumento.'); }
-  if (l.telefono) { p += 8; perche.push('Telefono presente: si può chiamare subito.'); }
-  else { p -= 12; perche.push('Nessun telefono nei dati: va cercato su Google prima di chiamare.'); }
-  if (l.email) { p += 4; perche.push('Mail nei dati pubblici: da verificare sul loro sito.'); }
-  p += Math.round(((l.conf || 0.6) - 0.75) * 16);
-  if (l.fonti.length > 1) p += 2;
-  if (l.conf >= 0.85) perche.push('Dati affidabili (' + Math.round(l.conf * 100) + '%)' + (l.fonti.length > 1 ? ', confermata da ' + l.fonti.length + ' fonti.' : '.'));
-  else if (l.conf < 0.5) { p -= 4; perche.push('Dati poco sicuri (' + Math.round(l.conf * 100) + '%): controlla che esista ancora.'); }
-  l.escluso = false; l.punteggio = Math.max(1, Math.min(98, Math.round(p))); l.perche = perche; l.tipo = /art|stud/.test(l.cat) ? 'azienda' : 'locale';
+  let v = VAL[l.cat] || 5; for (const [re, x] of VALP) if (re.test(l.path)) { v = x; break; }
+  l.vs = Math.min(15, v + (l.ricetta === 'immobiliare' ? 2 : 0));
+  let c = SP.caso(l); const set = c.nodi.find((n) => n.k === 'settore');
+  if (set) { const prima = l.categoria; Object.assign(l, set.correggi); c = SP.caso(l); c.perche.push('Categoria corretta dal nome (nei dati era «' + prima + '»).'); }
+  l.escluso = false; l.punteggio = c.punteggio; l.perche = c.perche; l.tipo = /art|stud/.test(l.cat) ? 'azienda' : 'locale';
   return l;
 }
 
@@ -1379,11 +1371,11 @@ function dettaglio(id) {
     '<div style="margin-top:16px" id="mdo"></div>' +
     '<p class="sm mu" style="margin-top:14px">Dati pubblici da ' + esc((l.fonti || []).join(', ') || 'fonti aperte') + '. Prima di contattare, controlla su Google che nome, telefono e sito siano giusti.</p>';
   $('#mdx').onclick = () => { d.classList.add('hide'); S.sel = null; punti(); };
-  if (!l.escluso) montaDossier($('#mdo'), sv || l, sv ? async (nd) => { sv.verifiche = Object.assign({}, sv.verifiche, { indagine: nd }); await salva(sv); } : null);
+  if (!l.escluso) montaDossier($('#mdo'), sv || l, sv ? async (nd) => { sv.verifiche = Object.assign({}, sv.verifiche, { indagine: nd }); await salva(sv); } : async (nd) => { l.verifiche = Object.assign({}, l.verifiche, { indagine: nd }); if (!S.att.some((x) => x.id === l.id)) { qualifica(l); dettaglio(id); } });
   const b = $('#addsel'); if (b) b.onclick = async () => {
     const extra = [l.facebook && 'Facebook: ' + l.facebook, l.instagram && 'Instagram: ' + l.instagram, 'Fonti: ' + (l.fonti || []).join(', ') + ' (affidabilità ' + conf + '%)'].filter(Boolean).join('\n');
-    const a = { id: l.id, nome: l.nome, categoria: l.categoria, ricetta: l.ricetta, tipo: l.tipo || '', indirizzo: l.indirizzo, comune: l.comune, lat: l.lat, lon: l.lon, telefono: l.telefono, email: l.email, sito: l.sito, orari: l.orari || '', osm: l.osm || '', punteggio: l.punteggio, perche: l.perche, stato: 'Selezionata', canale: '', note: extra, prossima: '', verifiche: S.dos[l.id] ? { indagine: S.dos[l.id] } : {}, economia: {}, offerta: {}, fonteContatto: l.email ? 'dati pubblici (' + (l.fonti || []).join(', ') + ') — da confermare sul sito' : '' };
-    await salva(norm(a)); toast('Aggiunta alla selezione'); dettaglio(id); listaRis();
+    const a = { id: l.id, nome: l.nome, categoria: l.categoria, ricetta: l.ricetta, tipo: l.tipo || '', indirizzo: l.indirizzo, comune: l.comune, lat: l.lat, lon: l.lon, telefono: l.telefono, email: l.email, sito: l.sito, orari: l.orari || '', osm: l.osm || '', punteggio: l.punteggio, perche: l.perche, stato: 'Selezionata', canale: '', note: extra, prossima: '', verifiche: Object.assign({ vs: l.vs }, S.dos[l.id] ? { indagine: S.dos[l.id] } : {}), economia: {}, offerta: {}, fonteContatto: l.email ? 'dati pubblici (' + (l.fonti || []).join(', ') + ') — da confermare sul sito' : '' };
+    await salva(norm(a)); toast('Aggiunta alla selezione'); dettaglio(id); listaRis(); autoAvvia();
   };
 }
 
@@ -1404,20 +1396,24 @@ $('#sq').addEventListener('input', rSel);
 
 function apri(id) {
   const a = S.att.find((x) => x.id === id); if (!a) { const r = S.res.find((x) => x.id === id); if (r) { vai('mappa'); dettaglio(id); } return; }
-  const v = a.verifiche || {}, d = $('#drawer'), pb = SP.pb(), ric = pb.ricette[a.ricetta] || {};
+  const c = SP.caso(valuta(a)), v = Object.assign({}, a.verifiche || {}), d = $('#drawer'), pb = SP.pb(), ric = pb.ricette[a.ricetta] || {};
+  const dalSito = { telefono: !v.telefono && c.provato.telefono, sito: !v.sito && c.provato.sito }; if (dalSito.telefono) v.telefono = true; if (dalSito.sito) v.sito = true;
   d.innerHTML = '<button class="x" id="dx" aria-label="Chiudi">✕</button><div class="row"><span class="sc ' + cls(a.punteggio) + '" style="width:52px;height:52px;font-size:19px">' + a.punteggio + '</span><div><div style="font-weight:800;font-size:22px;letter-spacing:-.02em;padding-right:44px">' + esc(a.nome) + '</div><div class="mu sm">' + esc(a.categoria) + ' · ' + esc(a.comune || '') + '</div></div></div>' +
     '<div class="sec"><h4>Stato</h4><select class="in" id="dst">' + STATI.map((s) => '<option' + (s === a.stato ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></div>' +
-    '<div class="sec"><h4>Prima di contattare, controlla</h4>' + [['google', 'Ho controllato la scheda Google (nome, orari, recensioni)'], ['sito', 'Ho aperto il sito (o verificato che non c\'è)'], ['telefono', 'Il numero è quello giusto']].map(([k, t]) => '<label class="chk"><input type="checkbox" data-v="' + k + '"' + (v[k] ? ' checked' : '') + '> ' + t + '</label>').join('') + '<a class="btn sm" style="margin-top:6px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent(a.nome + ' ' + (a.comune || a.indirizzo || 'Bologna')) + '">Apri su Google Maps ↗</a></div>' +
+    (c.nodi.length ? '<div class="sec"><h4>Da chiarire</h4><div class="dos-l">' + c.nodi.map((n) => '<div><i style="background:var(--wa)"></i><div><b>' + esc(n.t) + '</b><span>' + esc(n.d) + '</span>' + (n.correggi ? '<button class="lk" data-cor>Usa «' + esc(n.correggi.categoria) + '»</button>' : n.k === 'offerta' ? '<button class="lk" data-off>Rivedi in Economia</button>' : '') + '</div></div>').join('') + '</div></div>' : '') +
+    '<div class="sec"><h4>Prima di contattare, controlla</h4>' + [['google', 'Ho controllato la scheda Google (nome, orari, recensioni)'], ['sito', 'Ho aperto il sito (o verificato che non c\'è)'], ['telefono', 'Il numero è quello giusto']].map(([k, t]) => '<label class="chk"><input type="checkbox" data-v="' + k + '"' + (v[k] ? ' checked' : '') + '> ' + t + (dalSito[k] ? ' <span class="mu sm">' + (k === 'telefono' ? '(è lo stesso del loro sito)' : '(aperto dall\'indagine)') + '</span>' : '') + '</label>').join('') + '<a class="btn sm" style="margin-top:6px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/' + encodeURIComponent(a.nome + ' ' + (a.comune || a.indirizzo || 'Bologna')) + '">Apri su Google Maps ↗</a></div>' +
     '<div class="sec"><h4>Contatti</h4><div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><input class="in" id="dtel" placeholder="Telefono" value="' + esc(a.telefono || '') + '"><input class="in" id="dmail" placeholder="Mail pubblica" value="' + esc(a.email || '') + '"></div><input class="in" id="dfon" style="margin-top:8px" placeholder="Dove hai trovato la mail (es. sito dell\'attività)" value="' + esc(a.fonteContatto || '') + '"></div>' +
     '<div class="sec"><h4>Dossier</h4><div id="ddo"></div></div>' +
     '<div class="sec"><h4>Bozza del sito</h4><div id="dbz"></div></div>' +
-    '<div class="sec"><h4>Perché è interessante</h4><ul class="why">' + (a.perche || []).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul><p class="sm mu" style="margin:12px 0 0"><b style="color:var(--tx)">Problema tipico:</b> ' + esc(ric.problemaTipico || '') + '</p></div>' +
+    '<div class="sec"><h4>Perché è interessante</h4><ul class="why">' + (a.perche || []).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul><p class="sm mu" style="margin:12px 0 0"><b style="color:var(--tx)">Problema tipico:</b> ' + esc(ric.problemaTipico || '') + '</p>' + ((v.decisioni || []).length ? '<details class="inc"><summary>Decisioni prese (' + v.decisioni.length + ')</summary><ul>' + v.decisioni.slice().reverse().map((x) => '<li>' + esc(new Date(x.il).toLocaleDateString('it-IT')) + ': ' + esc(x.da) + ' → ' + esc(x.a) + ' <span class="mu">(si sapeva: ' + esc(x.perche) + ', certezza ' + esc(x.c) + '%)</span></li>').join('') + '</ul></details>' : '') + '</div>' +
     '<div class="sec"><h4>Note</h4><textarea class="in" id="dnote" rows="4">' + esc(a.note || '') + '</textarea></div>' +
     '<div class="sec"><h4>Prossimo passo</h4><div class="row" style="flex-wrap:wrap;gap:8px"><button class="btn wa" data-to="Pre-contatto">📎 Pre-contatto</button><button class="btn pr" data-to="Da chiamare">☎ Da chiamare</button><button class="btn" data-to="Da scrivere">✉ Da scrivere</button><button class="btn" id="deco">€ Stima prezzi</button><button class="btn ko sm" data-to="Non contattare">Non contattare</button></div></div>' +
     '<div class="row" style="margin-top:22px;justify-content:flex-end"><button class="btn pr" id="dsv">Salva</button></div>';
   d.classList.add('on');
   const raccogli = () => { a.stato = $('#dst').value; a.telefono = $('#dtel').value.trim(); a.email = $('#dmail').value.trim(); a.fonteContatto = $('#dfon').value.trim(); a.note = $('#dnote').value; a.verifiche = Object.assign({}, a.verifiche); $$('[data-v]', d).forEach((c) => (a.verifiche[c.dataset.v] = c.checked)); };
   $('#dx').onclick = () => d.classList.remove('on');
+  const cor = $('[data-cor]', d); if (cor) cor.onclick = async () => { raccogli(); Object.assign(a, c.nodi.find((n) => n.correggi).correggi); delete a.verifiche.vs; await salva(a); toast('Settore corretto'); apri(a.id); rif(); };
+  const off = $('[data-off]', d); if (off) off.onclick = () => { d.classList.remove('on'); S.ecoId = a.id; vai('eco'); };
   const bz = () => {
     const b = bozzaDi(a);
     $('#dbz').innerHTML = (b ? '<div class="bzc"><span class="bzi">' + (b.link ? '🔗' : '📄') + '</span><div style="min-width:0;flex:1"><b>' + esc(b.nome || b.link) + '</b><div class="mu sm">' + (b.link ? 'link' : (b.kb || '?') + ' KB' + (b.locale ? ' · solo su questo browser' : ' · nel tuo Google Drive')) + ' · ' + new Date(b.data).toLocaleDateString('it-IT') + '</div></div><button class="btn sm" id="bzo">Apri</button><button class="btn sm ko" id="bzx" title="Togli la bozza">✕</button></div>' : '<p class="sm mu" style="margin:0 0 10px">Allega la bozza che hai preparato per questa attività: la apri durante la chiamata e la alleghi alla mail.</p>') +
@@ -1428,7 +1424,7 @@ function apri(id) {
     $('#bzls').onclick = async () => { const l = $('#bzl').value.trim(); if (!/^https?:\/\/\S+\.\S+/.test(l)) { $('#bzs').textContent = 'Incolla un link completo (https://…)'; return; } raccogli(); a.verifiche.bozza = { link: l, nome: l.replace(/^https?:\/\//, '').slice(0, 60), data: new Date().toISOString() }; if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Link della bozza salvato'); };
   };
   bz();
-  montaDossier($('#ddo'), a, async (nd) => { raccogli(); a.verifiche.indagine = nd; await salva(a); });
+  montaDossier($('#ddo'), a, async (nd) => { raccogli(); a.verifiche.indagine = nd; await salva(a); if (d.classList.contains('on')) apri(a.id); });
   $('#dsv').onclick = async () => { raccogli(); await salva(a); toast('Salvato'); d.classList.remove('on'); rif(); };
   $$('[data-to]', d).forEach((b) => (b.onclick = async () => {
     raccogli(); const to = b.dataset.to;
@@ -1445,26 +1441,20 @@ async function indagaSito(l) {
   if (!API) throw new Error('serve il collegamento con Google (non funziona in modalità prova)');
   const j = await api('indaga', { url: l.sito || '', nome: l.nome || '', categoria: l.categoria || '', indirizzo: l.indirizzo || '', comune: l.comune || '', telefono: l.telefono || '' });
   if (!j.ok) throw new Error(j.errore === 'azione sconosciuta' ? 'aggiorna il motore Google (versione 4)' : j.errore || 'indagine non riuscita');
-  return j.dossier;
+  const nd = j.dossier, w0 = ((l.verifiche || {}).indagine || {}).web;   // recensioni e notizie già raccolte non si perdono se la ricerca web non è attiva
+  if (w0 && !w0.assente && !w0.errore && (!nd.web || nd.web.assente || nd.web.errore)) nd.web = Object.assign({ quando: l.verifiche.indagine.quando }, w0);
+  return nd;
 }
 function letturaDossier(d, l) {
-  const anno = new Date().getFullYear(), punti = [], buoni = [], dati = [];
+  const punti = [], buoni = [], dati = [];
   const f = (s) => { try { return new Date(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return s; } };
-  if ((!l.sito && !(d && d.ok)) || (d && d.nota)) punti.push(['ko', 'Non ha un sito suo', 'Chi lo cerca su Google trova solo la scheda o i social.']);
-  else if (!d.ok) punti.push(['ko', 'Il sito non risponde', (d.errore || 'errore ' + d.stato) + ': chi lo cerca trova una pagina rotta.']);
+  const P = SP.prove(l, d); P.forEach((p) => punti.push([p.tono, p.t, p.d, p.cert]));
   if (d && d.ok) {
-    if (d.annoCopyright && anno - d.annoCopyright >= 3) punti.push(['ko', 'Sito fermo dal ' + d.annoCopyright, 'Nel fondo pagina c\'è © ' + d.annoCopyright + ': non lo aggiorna da ' + (anno - d.annoCopyright) + ' anni.']);
-    if (d.primoArchivio) { const y = +d.primoArchivio.slice(0, 4); dati.push(['Online dal', y + ' (archivio storico del web)']); if (anno - y >= 8 && !(d.annoCopyright && anno - d.annoCopyright < 2)) punti.push(['wa', 'Sito di ' + (anno - y) + ' anni fa', 'Il primo salvataggio nell\'archivio del web è del ' + y + '.']); }
-    if (!d.mobile) punti.push(['ko', 'Non è fatto per il telefono', 'Manca l\'impostazione per i cellulari: da telefono si vede piccolo o tagliato.']);
-    if (d.velocita != null) { dati.push(['Velocità da telefono', d.velocita + '/100 (Google)' + (d.caricamento ? ' · si carica in ' + d.caricamento : '')]); if (d.velocita < 50) punti.push(['ko', 'Lento da telefono: ' + d.velocita + '/100', 'Misurato con lo strumento di Google' + (d.caricamento ? ': il contenuto principale arriva dopo ' + d.caricamento : '') + '.']); else if (d.velocita < 75) punti.push(['wa', 'Velocità media: ' + d.velocita + '/100', 'Si può fare molto meglio.']); }
-    if (!d.https) punti.push(['ko', 'Senza lucchetto (non sicuro)', 'Il browser può mostrare «Non sicuro» accanto all\'indirizzo.']);
-    if (d.piattaforma) { dati.push(['Fatto con', d.piattaforma]); if (/italiaonline/i.test(d.piattaforma)) punti.push(['in', 'Cliente Italiaonline', 'Probabilmente paga un rinnovo ogni anno: chiedi quanto e se è contento.']); else if (/wix|jimdo|webnode|site123|aruba|ionos|register|google sites|flazio/i.test(d.piattaforma)) punti.push(['in', 'Sito fai-da-te (' + d.piattaforma + ')', 'Se lo fa da solo: offri di toglierglielo di mano.']); else if (/wordpress/i.test(d.piattaforma)) buoni.push('Fatto con WordPress: va aggiornato spesso, chiedi chi se ne occupa.'); }
+    if (d.primoArchivio) { const y = +d.primoArchivio.slice(0, 4); dati.push(['Online dal', y + ' (archivio storico del web)']); }
+    if (d.velocita != null) { dati.push(['Velocità da telefono', d.velocita + '/100 (Google)' + (d.caricamento ? ' · si carica in ' + d.caricamento : '')]); }
+    if (d.piattaforma) { dati.push(['Fatto con', d.piattaforma]); if (/wordpress/i.test(d.piattaforma)) buoni.push('Fatto con WordPress: va aggiornato spesso, chiedi chi se ne occupa.'); }
     if (d.realizzatoDa) dati.push(['Realizzato da', d.realizzatoDa]);
     if (d.generatore && !d.piattaforma) dati.push(['Programma', d.generatore]);
-    if (!d.piva) punti.push(['wa', 'Partita IVA non visibile', 'Di norma un\'attività con partita IVA deve indicarla sul sito.']);
-    if (!d.privacy) punti.push(['wa', 'Manca l\'informativa privacy', 'Rischio di sanzioni: un motivo concreto per rifare il sito in regola.']);
-    if ((d.analytics || d.pixel) && !d.cookie) punti.push(['wa', 'Traccia le visite senza banner cookie', 'Usa strumenti di misurazione ma non chiede il consenso.']);
-    if (!d.prenotazioni && /ristorazione|bellezza|ricettivo|sport|autoscuole|officine|professionisti/.test(l.ricetta || '')) punti.push(['wa', 'Niente prenotazioni online', 'Nel suo settore si prenota quasi tutto al telefono: tempo perso.']);
     if (d.analytics || d.pixel) buoni.push((d.pixel ? 'Ha il pixel di Facebook' : 'Misura le visite con Google') + ': è abituato a investire online.');
     if (d.lingue && d.lingue.length > 1) buoni.push('Sito in ' + d.lingue.length + ' lingue: lavora con clienti stranieri.');
     if (d.negozio) buoni.push('Vende online: ha già un budget per il digitale.');
@@ -1473,23 +1463,11 @@ function letturaDossier(d, l) {
     if (d.ms) dati.push(['Risposta del server', (d.ms / 1000).toFixed(1).replace('.', ',') + ' s' + (d.kb ? ' · ' + d.kb + ' KB' : '')]);
   }
   if (d && d.dominioDal) dati.push(['Dominio registrato', f(d.dominioDal) + (d.registrar ? ' · ' + d.registrar : '')]);
-  if (d && d.dominioScade) { const g = Math.round((new Date(d.dominioScade) - Date.now()) / 864e5); dati.push(['Dominio scade', f(d.dominioScade)]); if (g >= 0 && g < 90) punti.push(['in', 'Il dominio scade tra ' + g + ' giorni', 'Momento perfetto per proporre il cambio.']); }
-  if (d && d.piva) dati.push(['Partita IVA', d.piva + (d.ivaValida === false ? ' (non risulta valida)' : d.ivaValida ? ' (valida, VIES)' : '')]);
+  if (d && d.dominioScade) { dati.push(['Dominio scade', f(d.dominioScade)]); }
+  if (d && d.piva) dati.push(['Partita IVA', d.piva + (d.ivaValida === false ? ' (non iscritta al VIES: normale per chi lavora solo in Italia)' : d.ivaValida ? ' (valida, VIES)' : '')]);
   if (d && d.ragioneSociale) dati.push(['Ragione sociale', d.ragioneSociale]);
   if (d && d.sedeLegale) dati.push(['Sede legale', d.sedeLegale]);
-  const w = d && d.web && !d.web.assente && !d.web.errore ? d.web : null;
-  (d && d.domini || []).filter((x) => x.libero).slice(0, 1).forEach((x) => punti.push(['in', x.dominio + ' è libero', 'Il dominio col suo nome si può ancora registrare: digli che glielo prendiamo noi prima di altri.']));
-  if (w) {
-    const rec = (w.recensioni || []).filter((r) => r && r.voto);
-    const g = rec.find((r) => /google/i.test(r.dove)) || rec[0];
-    if (g && +g.voto < 4.2) punti.push(['ko', 'Voto basso: ' + String(g.voto).replace('.', ',') + ' su ' + g.dove, 'Ogni decimo in meno fa perdere clienti: il sistema recensioni è l\'aggancio giusto.']);
-    if (g && +g.numero && +g.numero < 40) punti.push(['wa', 'Poche recensioni (' + g.numero + ')', 'Chi lo confronta con altri vede meno «prove» che lavora bene.']);
-    if (/^no/i.test(w.rispondeAlleRecensioni || '')) punti.push(['in', 'Non risponde alle recensioni', 'Lo vedono tutti: rispondere lo facciamo noi, compreso nella scheda Google curata.']);
-    if ((w.lamentele || []).length) punti.push(['in', 'Lamentela ricorrente: ' + w.lamentele[0], 'Collegala a un servizio: spesso è un problema di prenotazioni, attese o informazioni.']);
-  }
-  const ord = { ko: 0, in: 1, wa: 2 };
-  punti.sort((x, y) => ord[x[0]] - ord[y[0]]);
-  const forza = Math.min(100, punti.reduce((s, p) => s + (p[0] === 'ko' ? 22 : p[0] === 'in' ? 16 : 9), 0));
+  const forza = Math.min(100, Math.round(P.reduce((s, p) => s + p.peso * (p.cert === 'ver' ? 1.4 : p.cert === 'ded' ? 0.9 : 0.4), 0)));
   return { punti, buoni, dati, forza };
 }
 function dossierHtml(d, l) {
@@ -1497,8 +1475,9 @@ function dossierHtml(d, l) {
   const L = letturaDossier(d, l), soc = d.social || {};
   const tono = { ko: '#FF6961', in: 'var(--a2)', wa: 'var(--wa)' };
   const w = d.web || {}, lst = (t, arr, cls) => (arr && arr.filter(Boolean).length ? '<div class="dw-s ' + (cls || '') + '"><b>' + t + '</b>' + arr.filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>' : '');
-  const web = w.assente ? '<div class="dw dw-off"><b>Ricerca sul web non attiva</b><span>Manca la chiave gratuita di Google AI Studio nel motore: con quella l\'indagine legge anche recensioni, notizie e concorrenti.</span></div>' :
-    w.errore ? (/quota|billing|no longer available/i.test(w.errore) ? '<div class="dw dw-off"><b>Recensioni e notizie: chiedile a Claude</b><span>La ricerca automatica sul web di Google è solo a pagamento. Scrivi a Claude in chat «indaga ' + esc(l.nome) + '»: cerca recensioni, notizie, chicche e concorrenti e mette il risultato qui.</span></div>' : '<div class="dw dw-off"><b>Ricerca sul web non riuscita</b><span>' + esc(w.errore) + '</span></div>') :
+  const daClaude = '<b>Recensioni e notizie: chiedile a Claude</b><span>1. Copia la richiesta e incollala in una chat di Claude. 2. Copia la sua risposta e incollala qui: entra nel dossier e aggiorna punteggio, mail e proposta.</span><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-cl-chiedi>Copia la richiesta</button><button class="btn sm" data-cl-incolla>Incolla la risposta</button></div><textarea class="in hide" data-cl-testo rows="4" placeholder="Incolla qui la risposta di Claude" style="margin-top:8px"></textarea>';
+  const web = w.assente ? '<div class="dw dw-off">' + daClaude + '</div>' :
+    w.errore ? (/quota|billing|no longer available/i.test(w.errore) ? '<div class="dw dw-off">' + daClaude + '</div>' : '<div class="dw dw-off"><b>Ricerca sul web non riuscita</b><span>' + esc(w.errore) + '</span></div>') :
     w.trovata === false ? '<div class="dw dw-off"><b>Sul web non si trova quasi niente</b><span>Anche questo è un dato: per chi lo cerca online è come se non esistesse.</span></div>' :
     (w.sintesi ? '<div class="dw">' +
       '<div class="dw-q">' + esc(w.sintesi) + (w.dal ? ' <em>Dal ' + esc(w.dal) + '.</em>' : '') + '</div>' +
@@ -1515,7 +1494,7 @@ function dossierHtml(d, l) {
   return '<div class="dos">' + web +
     '<div class="dos-h" style="margin-top:4px"><div><b>Opportunità</b><span class="mu sm"> · indagine del ' + new Date(d.quando).toLocaleDateString('it-IT') + '</span></div><span class="dos-f" style="color:' + (L.forza >= 60 ? 'var(--ok)' : L.forza >= 30 ? 'var(--wa)' : 'var(--mu)') + '">' + (L.forza >= 60 ? 'alta' : L.forza >= 30 ? 'media' : 'bassa') + '</span></div>' +
     '<div class="bar" style="margin:8px 0 12px"><i style="width:' + L.forza + '%;background:' + (L.forza >= 60 ? 'var(--ok)' : L.forza >= 30 ? 'var(--wa)' : 'var(--mu)') + '"></i></div>' +
-    (L.punti.length ? (() => { const pt = (p) => '<div><i style="background:' + tono[p[0]] + '"></i><div><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + '</span></div></div>'; return '<div class="dos-l">' + L.punti.slice(0, 6).map(pt).join('') + '</div>' + (L.punti.length > 6 ? '<details class="inc"><summary>Altri ' + (L.punti.length - 6) + ' punti</summary><div class="dos-l" style="margin-top:8px">' + L.punti.slice(6).map(pt).join('') + '</div></details>' : ''); })() : '<p class="sm mu">Nessun punto debole evidente: sito in ordine. Punta sulle funzioni (prenotazioni, recensioni, social).</p>') +
+    (L.punti.length ? (() => { const pt = (p) => '<div><i style="background:' + tono[p[0]] + '"></i><div><b>' + esc(p[1]) + '</b><span>' + esc(p[2]) + (p[3] === 'ded' ? ' <em>Indizio, da guardare.</em>' : p[3] === 'conf' ? ' <em>Da confermare.</em>' : '') + '</span></div></div>'; return '<div class="dos-l">' + L.punti.slice(0, 6).map(pt).join('') + '</div>' + (L.punti.length > 6 ? '<details class="inc"><summary>Altri ' + (L.punti.length - 6) + ' punti</summary><div class="dos-l" style="margin-top:8px">' + L.punti.slice(6).map(pt).join('') + '</div></details>' : ''); })() : '<p class="sm mu">Nessun punto debole evidente: sito in ordine. Punta sulle funzioni (prenotazioni, recensioni, social).</p>') +
     (L.buoni.length ? '<div class="dos-b">' + L.buoni.map((b) => '<span>✓ ' + esc(b) + '</span>').join('') + '</div>' : '') +
     (L.dati.length ? '<dl class="kv" style="margin-top:12px">' + L.dati.map((x) => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>' : '') +
     ((d.mail || []).length || (d.telefoni || []).length || Object.keys(soc).length || d.whatsapp ? '<div class="dos-c"><b class="sm">Contatti trovati sul sito</b>' +
@@ -1525,6 +1504,34 @@ function dossierHtml(d, l) {
       Object.entries(soc).map(([k, u]) => '<a class="dos-t" href="' + esc(/^https?:\/\//i.test(u || '') ? u : '#') + '" target="_blank" rel="noopener">' + esc(k[0].toUpperCase() + k.slice(1)) + ' ↗</a>').join('') + '</div>' : '') +
     '<p class="mu" style="font-size:11.5px;margin:10px 0 0">Solo fonti pubbliche sull\'attività: ricerca Google, recensioni, il suo sito, archivio del web, registro dei domini, banca dati europea delle partite IVA. Controlla sempre i punti chiave prima di usarli in chiamata.</p></div>';
 }
+/* Indagini automatiche: una alla volta, solo a pagina aperta, poche al giorno, solo su schede salvate e senza dossier fresco.
+   Leggono fonti pubbliche e scrivono soltanto il dossier della scheda: non contattano nessuno. */
+const AUTO = { max: 6, pausa: 3000, corre: false, chi: '', stop: '' };
+const autoSt = () => { const g = isoD(new Date()), o = ls.get('hq.auto', {}) || {}; return o.g === g ? o : { g, n: 0, falliti: o.falliti || {}, spento: !!o.spento }; };
+const autoSet = (o) => ls.set('hq.auto', Object.assign(autoSt(), o));
+function autoHtml() {
+  if (!API) return '';
+  const o = autoSt(), n = SP.daIndagare(S.att, o.falliti).length; if (!n && !AUTO.corre) return '';
+  return '<div class="row sm mu" style="justify-content:space-between;gap:12px;margin:14px 4px 0"><span>' + (AUTO.corre ? '<span class="spin" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Sto indagando ' + esc(AUTO.chi) + ' (' + o.n + ' di ' + AUTO.max + ' oggi)' : AUTO.stop ? esc(AUTO.stop) : o.spento ? 'Indagini automatiche ferme. ' + n + ' schede senza dossier.' : o.n >= AUTO.max ? 'Indagini di oggi fatte (' + o.n + '). Ne restano ' + n + ', domani continuo.' : n + ' schede senza dossier.') + '</span><button class="lk" data-auto-sw>' + (o.spento || AUTO.stop ? 'Riprendi' : 'Ferma') + '</button></div>';
+}
+const autoVede = () => { if ((location.hash.slice(1) || 'oggi') === 'oggi') try { rOggi(); } catch (e) {} };
+async function autoAvvia() {
+  if (AUTO.corre || !API || AUTO.stop) return; let ko = 0; AUTO.corre = true;
+  try {
+    while (S.sessione && document.visibilityState === 'visible') {
+      const o = autoSt(); if (o.spento || o.n >= AUTO.max) break;
+      const a = SP.daIndagare(S.att, o.falliti)[0]; if (!a) break;
+      AUTO.chi = a.nome; autoSet({ n: o.n + 1 }); autoVede();
+      try {
+        const nd = await indagaSito(a), b = S.att.find((x) => x.id === a.id);   // la scheda può essere stata ricaricata nel frattempo
+        if (b) { b.verifiche = Object.assign({}, b.verifiche, { indagine: nd }); if (!(await salva(b))) throw new Error('salvataggio'); } ko = 0;
+      } catch (e) { const f = autoSt().falliti || {}; f[a.id] = Date.now(); autoSet({ falliti: f }); if (++ko >= 2) { AUTO.stop = 'Indagini automatiche in pausa: due di fila non riuscite.'; break; } }
+      await new Promise((r) => setTimeout(r, AUTO.pausa));
+    }
+  } finally { AUTO.corre = false; autoVede(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.att.length) autoAvvia(); });
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-auto-sw]')) return; const fermo = autoSt().spento || AUTO.stop; AUTO.stop = ''; autoSet({ spento: !fermo }); autoVede(); if (fermo) autoAvvia(); });
 /* disegna il dossier in un contenitore, con il pulsante per farlo o rifarlo */
 function montaDossier(box, l, alSalvataggio) {
   const d = (l.verifiche && l.verifiche.indagine) || S.dos[l.id];
@@ -1539,6 +1546,9 @@ function montaDossier(box, l, alSalvataggio) {
     catch (err) { st.textContent = 'Non riuscita: ' + err.message; b.disabled = false; }
     finally { clearInterval(tm); }
   };
+  const chi = box.querySelector('[data-cl-chiedi]'), inc = box.querySelector('[data-cl-incolla]'), cam = box.querySelector('[data-cl-testo]');
+  if (chi) chi.onclick = async () => { try { await navigator.clipboard.writeText(SP.chiediRicerca(l)); toast('Richiesta copiata: incollala in una chat di Claude'); } catch (e) { cam.classList.remove('hide'); cam.value = SP.chiediRicerca(l); cam.select(); } };
+  if (inc) { inc.onclick = () => { cam.classList.remove('hide'); cam.value = ''; cam.focus(); }; cam.oninput = async () => { if (cam.value.trim().length < 20 || !/\}/.test(cam.value) || cam.disabled) return; const w = SP.leggiRisposta(cam.value); if (!w) return; cam.disabled = true; const nd = Object.assign({}, d, { web: w }); S.dos[l.id] = nd; if (alSalvataggio) await alSalvataggio(nd); montaDossier(box, l, alSalvataggio); toast('Risposta aggiunta al dossier'); }; cam.onchange = () => { if (!cam.disabled && cam.value.trim() && !SP.leggiRisposta(cam.value)) toast('Non trovo il JSON nella risposta: copiala intera'); }; }
   const ca = box.querySelector('[data-cp-ap]'); if (ca) ca.onclick = async () => { try { await navigator.clipboard.writeText(d.web.apertura); toast('Frase copiata'); } catch (e) {} };
   box.querySelectorAll('[data-usa-mail]').forEach((b) => (b.onclick = () => { const i = $('#dmail'); if (i) { i.value = b.dataset.usaMail; const f = $('#dfon'); if (f && !f.value) f.value = 'sito dell\'attività (' + ((d && d.dominio) || '') + ')'; toast('Mail inserita: ricordati di salvare'); } else { l.email = b.dataset.usaMail; toast('Mail copiata nella scheda'); } }));
   box.querySelectorAll('[data-usa-tel]').forEach((b) => (b.onclick = () => { const i = $('#dtel'); if (i) { i.value = b.dataset.usaTel; toast('Numero inserito: ricordati di salvare'); } }));
@@ -1609,8 +1619,6 @@ async function apriBozza(b) {
 function rif() { const p = location.hash.slice(1) || 'oggi'; vai(p); }
 
 /* ================= CONTATTI ================= */
-const GANCIO = { ristorazione: 'il menu digitale e le prenotazioni senza telefonate durante il servizio', ricettivo: 'più prenotazioni dirette, senza le commissioni dei portali', bellezza: 'le prenotazioni online e i richiami automatici dei clienti', officine: 'le prenotazioni dei tagliandi e i promemoria della revisione', librerie_negozi: 'la vetrina online e gli ordini con ritiro in negozio', professionisti: 'un\'area clienti per documenti e appuntamenti', sport: 'le prove gratuite prenotate online', gastronomia: 'gli ordini delle feste raccolti online con ritiro a orario', immobiliare: 'una valutazione online che porta richieste di vendita', autoscuole: 'iscrizioni online e promemoria agli allievi', artigiani: 'richieste di preventivo complete e un portfolio dei lavori', produzione: 'richieste di preventivo con il disegno allegato, anche in inglese', impianti_edilizia: 'richieste di sopralluogo complete e il portfolio dei lavori', ingrosso: 'un catalogo online per i rivenditori', logistica: 'richieste di quotazione complete', it_media: 'casi studio che chiudono contratti', servizi_imprese: 'richieste di sopralluogo dalle aziende della zona' };
-const gancio = (a) => GANCIO[a.ricetta] || 'una presenza online che vi porti clienti';
 function rCont() {
   const call = S.att.filter((a) => a.stato === 'Da chiamare' || a.stato === 'Da richiamare' || (a.stato === 'Pre-contatto' && a.telefono)).sort((a, b) => b.punteggio - a.punteggio);
   const mail = S.att.filter((a) => a.stato === 'Da scrivere' || a.stato === 'Interessata' || (a.stato === 'Pre-contatto' && a.email && !a.telefono)).sort((a, b) => (a.stato === 'Interessata' ? -1 : 1) - (b.stato === 'Interessata' ? -1 : 1) || b.punteggio - a.punteggio);
@@ -1626,10 +1634,11 @@ function rCont() {
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => { S.tab = b.dataset.t; S.qsel = null; rCont(); }));
 $('#queue').addEventListener('click', (e) => { const q = e.target.closest('[data-q]'); if (q) { S.qsel = q.dataset.q; rCont(); } });
 function callView(a) {
-  const zona = a.comune || 'Bologna', pieno = S.oggi.chiamate >= S.limiti.chiamate;
+  const zona = a.comune || 'Bologna', pieno = S.oggi.chiamate >= S.limiti.chiamate, c = SP.caso(a), p = SP.parti(a, c), nt = c.nodi.find((n) => n.k === 'telefono');
   return '<div class="card fade"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><div style="font-weight:800;font-size:22px">' + esc(a.nome) + '</div><div class="mu sm">' + esc(a.categoria) + ' · ' + esc(zona) + '</div></div><a class="tel" href="tel:' + esc((a.telefono || '').replace(/\s/g, '')) + '">☎ ' + esc(a.telefono || 'manca il numero') + '</a></div>' +
+    (nt ? '<p class="sm" style="margin:12px 0 0;color:#FFD49A">' + esc(nt.t) + '. ' + esc(nt.d) + '</p>' : '') +
     (pieno ? '<p class="tag y" style="margin-top:12px">Hai fatto le ' + S.limiti.chiamate + ' chiamate di oggi. Riprendi domani.</p>' : '') +
-    '<div class="sec"><h4>Copione (30 secondi)</h4><div class="script">«Buongiorno, sono <b>Radu di Splash</b>, siamo qui vicino, a Bologna. Ho guardato <b>' + esc(a.nome) + '</b> e vi ho preparato un\'idea su <b>' + esc(gancio(a)) + '</b>. È già pronta e gratis. <b>Ve la mando per mail o preferite che passi due minuti a farvela vedere?</b>»</div></div>' +
+    '<div class="sec"><h4>Copione (30 secondi)</h4><div class="script">«Buongiorno, sono <b>Radu di Splash</b>, siamo qui vicino, a Bologna. Ho guardato <b>' + esc(a.nome) + '</b>' + (p.k ? ' e una cosa mi ha colpito: <b>' + esc(p.dico) + '</b>' : '') + '. ' + (p.bozza ? 'Vi ho preparato una proposta concreta' : 'Vorrei proporvi una cosa concreta') + ': <b>' + esc(p.testoIdea) + '</b>. <b>' + (p.bozza ? 'Ve la mando per mail o preferite che passi due minuti a farvela vedere?' : 'Vi mando un esempio per mail o preferite che passi due minuti?') + '</b>»</div>' + (c.aggancio ? '<p class="sm mu" style="margin:8px 0 0">' + (c.aggancio.cert === 'ver' ? 'Fatto verificato: ' : 'È un indizio, guardalo prima di chiamare: ') + esc(c.aggancio.t) + '.</p>' : '<p class="sm mu" style="margin:8px 0 0">Copione generico: di questa attività non c\'è ancora niente di verificato.</p>') + '</div>' +
     '<div class="sec"><h4>Se dicono…</h4><div class="grid" style="gap:8px"><div class="card sm"><b>«Abbiamo già un sito»</b><br><span class="mu">Perfetto: l\'idea non è un sito nuovo, è far arrivare più ' + (/produzione|impianti|ingrosso|logistica|servizi/.test(a.ricetta) ? 'richieste di preventivo' : 'clienti e prenotazioni') + ' da quello che avete. Ve la mando e la guardate quando volete.</span></div><div class="card sm"><b>«Non abbiamo tempo»</b><br><span class="mu">Proprio per questo: ve la mando per mail, due minuti di lettura. Se non vi serve, amen.</span></div><div class="card sm"><b>«Quanto costa?»</b><br><span class="mu">Dipende da cosa vi serve davvero: prima guardate l\'idea, poi se vi interessa vi faccio un preventivo preciso.</span></div></div></div>' +
     '<div class="sec"><h4>Com\'è andata?</h4><textarea class="in" id="cnota" rows="2" placeholder="Nota (facoltativa): con chi hai parlato, cosa ha detto"></textarea>' +
     '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><input type="email" class="in" id="cmail" placeholder="Mail che ti hanno dato (se dicono «mandala»)" value="' + esc(a.email || '') + '" style="flex:1;min-width:220px"><input type="date" class="in" id="cdata" style="width:180px" aria-label="Data per richiamare"></div>' +
@@ -1651,13 +1660,11 @@ function callBind(a) {
     } catch (err) { toast('Errore: ' + err.message); b.disabled = false; }
   }));
 }
-function testoMail(a) {
-  const ric = SP.pb().ricette[a.ricetta] || {}, caldo = a.stato === 'Interessata';
-  const ogg = (caldo ? 'L\'idea per ' : 'Un\'idea per ') + a.nome;
-  const corpo = caldo
-    ? 'Buongiorno,\n\ncome d\'accordo al telefono, ecco l\'idea che abbiamo preparato per ' + a.nome + ': ' + gancio(a) + '.\n\nIn breve: ' + (ric.obiettivo || '') + '\n\n[Qui la bozza: allega il dossier o il link]\n\nSe vi convince, vi preparo un preventivo preciso su quello che vi serve davvero. Nessun impegno.\n\nUn saluto,\nRadu'
-    : 'Buongiorno,\n\nsono Radu di Splash, una piccola realtà di Bologna che crea servizi su misura per le attività della zona.\n\nHo guardato ' + a.nome + ' e vi ho preparato un\'idea concreta su ' + gancio(a) + '. L\'obiettivo: ' + (ric.obiettivo || '').replace(/\.$/, '').toLowerCase() + '.\n\nSe vi va, vi mando la bozza completa o passo dieci minuti a mostrarvela. Nessun impegno.\n\nUn saluto,\nRadu';
-  return { ogg, corpo };
+/* il testo di partenza nasce dalle prove; se l'hai corretto a mano resta il tuo, e ricorda su quali prove si regge */
+function testoMail(a) { const m = (a.verifiche || {}).mail, n = SP.scrivi(a); return m && m.corpo && !!m.caldo === n.caldo ? Object.assign({ mio: true }, m) : n; }
+function esitoMail(a, t) {
+  const c = SP.controllo(a, t), L = c.voci.slice().sort((x, y) => (x.livello === 'blocca' ? 0 : 1) - (y.livello === 'blocca' ? 0 : 1));
+  return (L.length ? '<div class="dos-l" style="margin-top:10px">' + L.map((x) => '<div><i style="background:' + (x.livello === 'blocca' ? 'var(--ko)' : 'var(--wa)') + '"></i><div><b>' + esc(x.testo) + '</b>' + (x.come ? '<span>' + esc(x.come) + '</span>' : '') + (x.auto ? '<button class="lk" data-rip>Rifai solo quella frase</button>' : '') + '</div></div>').join('') + '</div>' : '<p class="sm" style="margin:10px 0 0;color:#8FF0BF">Controllo passato: il fatto citato risulta ancora vero.</p>') + (t.mio ? '<p class="sm mu" style="margin:8px 0 0">Testo corretto da te. <button class="lk" data-auto>Riparti da quello automatico</button></p>' : '');
 }
 function mailView(a) {
   const t = testoMail(a), caldo = a.stato === 'Interessata', pieno = !caldo && S.oggi.mailFreddo >= S.limiti.mail;
@@ -1666,13 +1673,23 @@ function mailView(a) {
     '<div class="sec"><label class="sm mu">A</label><input class="in" id="ma" value="' + esc(a.email || '') + '" style="margin-top:6px"></div>' +
     '<div class="sec" style="margin-top:12px"><label class="sm mu">Oggetto</label><input class="in" id="mo" value="' + esc(t.ogg) + '" style="margin-top:6px"></div>' +
     '<div class="sec" style="margin-top:12px"><label class="sm mu">Testo</label><textarea class="in" id="mt" rows="12" style="margin-top:6px">' + esc(t.corpo) + '</textarea>' +
-    (caldo ? '' : '<div class="foot">In fondo viene aggiunto da solo:\n— Radu · Splash · assistenzasplash@gmail.com\nTi scriviamo perché abbiamo trovato questo indirizzo pubblicato come contatto della tua attività' + (a.fonteContatto ? ' (' + esc(a.fonteContatto) + ')' : '') + '. È l\'unica mail che ti mandiamo: se non ti interessa rispondi «no»… Informativa privacy: splashagency.github.io/privacy</div>') + '</div>' +
+    (caldo ? '' : '<div class="foot">In fondo viene aggiunto da solo:\n— Radu · Splash · assistenzasplash@gmail.com\nTi scriviamo perché abbiamo trovato questo indirizzo pubblicato come contatto della tua attività' + (a.fonteContatto ? ' (' + esc(a.fonteContatto) + ')' : '') + '. È l\'unica mail che ti mandiamo: se non ti interessa rispondi «no»… Informativa privacy: splashagency.github.io/privacy</div>') + '<div id="mq">' + esitoMail(a, t) + '</div></div>' +
     (bozzaDi(a) ? '<label class="chk" style="margin-top:12px"><input type="checkbox" id="mbz"' + (caldo ? ' checked' : '') + '> ' + (bozzaDi(a).link ? '🔗 Metti nel testo il link della bozza' : '📎 Allega la bozza «' + esc(bozzaDi(a).nome) + '»') + (caldo ? '' : ' <span class="mu sm">(nelle mail a freddo gli allegati finiscono più spesso nello spam)</span>') + '</label>' : '') +
     '<div class="row" style="margin-top:14px;justify-content:space-between;flex-wrap:wrap;gap:8px"><button class="btn ko sm" id="mno">Ha detto no: non contattare</button><button class="btn pr" id="ms"' + (pieno ? ' disabled' : '') + '>Approva e invia →</button></div></div>';
 }
 function mailBind(a) {
   $('#mno').onclick = async () => { await api('esito', { id: a.id, nome: a.nome, canale: 'mail', esito: 'no', nota: 'Ha chiesto di non essere contattata' }); await carica(); toast('Non verrà più contattata'); rCont(); };
+  const base = testoMail(a), ora = () => Object.assign({}, base, { ogg: $('#mo').value, corpo: $('#mt').value }), mq = $('#mq');
+  const tieni = async (m) => { a.verifiche = Object.assign({}, a.verifiche); if (m) a.verifiche.mail = { ogg: m.ogg, corpo: m.corpo, caldo: !!m.caldo, usa: m.usa || [] }; else delete a.verifiche.mail; base.mio = !!m; await salva(a); };
+  const vede = () => { mq.innerHTML = esitoMail(a, ora()); };
+  $('#mt').oninput = $('#mo').oninput = vede;
+  $('#mt').onchange = $('#mo').onchange = async () => { const m = ora(); await tieni(m); if ($('#mq') === mq) vede(); };
+  mq.onclick = async (e) => {
+    if (e.target.closest('[data-rip]')) { const r = SP.ripara(a, ora()); base.usa = r.usa; $('#mt').value = r.corpo; await tieni(r); vede(); toast('Rifatta solo la frase che non reggeva'); }
+    if (e.target.closest('[data-auto]')) { await tieni(null); rCont(); }
+  };
   $('#ms').onclick = async () => {
+    const no = SP.controllo(a, ora()).voci.find((x) => x.livello === 'blocca'); if (no) { toast(no.testo); return; }
     const b = $('#ms'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Invio…';
     try {
       const b0 = bozzaDi(a), usa = b0 && $('#mbz') && $('#mbz').checked;
@@ -1724,7 +1741,7 @@ function rPipe() {
     const tutteVuote = cols.every((c) => !c.A.length);
     return '<div class="fase" style="--c:' + f.c + '"><div class="fh"><span class="dot"></span>' + f.n + '<b>' + cols.reduce((s, c) => s + c.A.length, 0) + '</b></div><div class="fcols">' + cols.map((c, ci) => '<div class="col' + (c.A.length || (tutteVuote && ci === 0) ? '' : ' vuota') + '" data-col="' + c.st + '"><h5><span>' + c.st + '</span><b>' + c.A.length + '</b></h5>' +
       (c.A.length ? c.A.map((a) => '<div class="kc" draggable="true" data-k="' + esc(a.id) + '"><div class="kt"><span class="t">' + esc(a.nome) + '</span><span class="kp ' + cls(a.punteggio) + '">' + a.punteggio + '</span></div><div class="km">' + esc(a.categoria) + (a.comune ? ' · ' + esc(a.comune) : '') + '</div>' +
-        '<div class="kn">→ ' + esc(AZIONE[a.stato] || '') + ' ' + quando(a) + '</div>' +
+        '<div class="kn">→ ' + esc(a.stato === 'Selezionata' ? SP.caso(a).passo.t : AZIONE[a.stato] || '') + ' ' + quando(a) + '</div>' +
         '<div class="kf"><span class="kl">' + (valore(a) ? '<b>' + eur(valore(a)) + '</b>' : '<span class="mu">— €</span>') + '</span><span class="mu">' + ultimo(a) + '</span>' +
         '<span class="ka">' + (bozzaDi(a) ? '<button title="Apri la bozza" data-bz="' + esc(a.id) + '">📎</button>' : '') + (a.telefono ? '<a href="tel:' + esc(a.telefono.replace(/\s/g, '')) + '" title="Chiama" data-stop>☎</a>' : '') + (AVANTI[a.stato] ? '<button title="Avanti: ' + AVANTI[a.stato] + '" data-av="' + esc(a.id) + '">›</button>' : '') + '</span></div></div>').join('') : '<div class="kz">Trascina qui</div>') + '</div>').join('') + '</div></div>';
   }).join('');
@@ -1836,17 +1853,22 @@ const fine90 = (n) => (n <= 0 ? 0 : Math.max(99, Math.round(n / 50) * 50 - 1)); 
 /* tre proposte pronte (bassa, consigliata, alta): la più alta fa sembrare giusta quella in mezzo */
 function proposta(a) {
   const ric = a.ricetta || SP.ricettaKey(a), sito = a.sito && !SOLO_SOC.test(a.sito);
-  const need = (SETTORE[ric] || ['recensioni', 'social4']).slice();
-  const base = [sito ? 'restyling' : 'sito', 'google'].concat(!a.email || MAIL_GENERICA.test(a.email) ? ['mail'] : []);
+  const P = SP.prove(a), V = SP.servizi(a, P), ab = SP.abitudini(S.att.filter((x) => x.id !== a.id), ric), ok = (k) => !(V[k] && !V[k].si) && !ab.tolti.includes(k);
+  const prove = Object.keys(V).filter((k) => V[k].si && V[k].fatto && SERVIZI[k] && SERVIZI[k].g !== 'Base');
+  const need = [...new Set(prove.filter((k) => k !== 'mail' && k !== 'google').concat((SETTORE[ric] || ['recensioni', 'social4']).filter(ok), ab.aggiunti.filter((k) => SERVIZI[k])))];
+  const base = [V.restyling.si ? 'restyling' : V.sito.si ? 'sito' : ''].concat(ok('google') ? ['google'] : [], V.mail.si ? ['mail'] : []).filter(Boolean);
   const funzioni = need.filter((k) => SERVIZI[k] && k !== 'shop' && (SERVIZI[k].g === 'Funzioni' || SERVIZI[k].g === 'Clienti'));
   const crescita = need.filter((k) => SERVIZI[k] && (k === 'shop' || SERVIZI[k].g === 'Gestione'));
   const ess = base.concat(funzioni.slice(0, 1));
-  const cons = [...new Set(base.concat(funzioni, ['recensioni']))];
+  const cons = [...new Set(base.concat(funzioni, ok('recensioni') ? ['recensioni'] : [], ab.aggiunti.filter((k) => SERVIZI[k])))];
   const comp = [...new Set(cons.concat(crescita.length ? crescita : ['social4'], ['modifiche']))];
-  const note = [];
-  note.push(sito ? 'Ha già un sito: proponi di rifarlo (guardalo prima: se è vecchio o lento è l\'argomento giusto).' : a.sito ? 'Come sito usa solo una pagina social: un sito vero lo rende più serio.' : 'Non ha un sito: chi lo cerca su Google non trova niente di suo.');
-  if (!a.email) note.push('Non si trova una mail pubblica: la mail col proprio nome dà fiducia.');
-  else if (MAIL_GENERICA.test(a.email)) note.push('Usa una mail generica (' + a.email.split('@')[1] + '): con il proprio nome fa più professionale.');
+  const ET = { ver: 'verificato', ded: 'indizio', conf: 'da confermare' }, note = P.filter((p) => p.peso >= 5).slice(0, 4).map((p) => p.t + ' (' + ET[p.cert] + '): ' + p.d);
+  const fuori = [...new Set((SETTORE[ric] || []).concat(['restyling', 'recensioni', 'mail']))].filter((k) => V[k] && !V[k].si && !(k === 'restyling' && V.sito.si)), n = (k) => SERVIZI[k].n;
+  if (fuori.length) note.push('Non proposti: ' + fuori.map((k) => n(k) + ' (' + V[k].perche + ')').join('; ') + '.');
+  if (ab.tolti.length) note.push('Nelle tue proposte per questo settore togli sempre: ' + ab.tolti.map(n).join(', ') + '. Non li metto più.');
+  if (ab.aggiunti.length) note.push('Nelle tue proposte per questo settore aggiungi sempre: ' + ab.aggiunti.map(n).join(', ') + '. Li metto già.');
+  const salvati = (a.offerta && a.offerta.sel) || [], cad = salvati.filter((k) => V[k] && !V[k].si && V[k].fatto);
+  if (cad.length) note.unshift('Da rivedere nella proposta salvata: ' + cad.map((k) => n(k) + ' (' + V[k].perche + ')').join('; ') + '.');
   return { liv: { ess: { n: 'Essenziale', per: 'Il minimo per partire bene', s: ess }, cons: { n: 'Consigliata', per: 'Quello che gli serve davvero', s: cons }, comp: { n: 'Completa', per: 'Tutto seguito da voi', s: comp } }, need, note, ric };
 }
 function rEco() {
@@ -1882,7 +1904,7 @@ function rEco() {
     const h1 = anno1 / Math.max(1, hs + hm * 12), h2 = (p.mese * 12) / Math.max(1, hm * 12);
     return { K, p, unaT, hs, hm, costoVivo, anno1, tcv, firma, margM, margPct, cac, ltv, payback, h1, h2, giorno: p.mese / 30 };
   };
-  const keep = () => (a.offerta = Object.assign({}, a.offerta || {}, { v4: 1, prof, dim, liv, sel, ut, con }));
+  const keep = () => (a.offerta = Object.assign({}, a.offerta || {}, { v4: 1, prof, dim, liv, sel, ut, con, sugg: P.liv[liv] ? P.liv[liv].s : P.liv.cons.s }));
   const draw = () => {
     const c = calc(), gruppi = ['Base', 'Visibilità', 'Clienti', 'Funzioni', 'Gestione'];
     const col = (v, buono, ok) => (v >= buono ? 'var(--ok)' : v >= ok ? 'var(--wa)' : 'var(--ko)');
@@ -2055,7 +2077,7 @@ $('#clq').addEventListener('click', (e) => { const b = e.target.closest('[data-q
 function testoClaude() {
   const a = S.att.find((x) => x.id === $('#cla').value);
   let t = $('#clt').value.trim();
-  if (a) t += '\n\n[Attività: ' + a.nome + ' · ' + a.categoria + ' · ' + [a.indirizzo, a.comune].filter(Boolean).join(', ') + ' · tel ' + (a.telefono || '—') + ' · mail ' + (a.email || '—') + ' · sito ' + (a.sito || '—') + ' · stato ' + a.stato + ' · id ' + a.id + ']';
+  if (a) t += '\n\n' + SP.riassunto(a);
   return { t, a };
 }
 $('#cls').addEventListener('click', async () => {
