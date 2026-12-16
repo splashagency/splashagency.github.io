@@ -785,11 +785,14 @@ function ring(v, tot, col, lab) {
 function contattiDel(giorno) {
   let c = 0, m = 0; S.reg.forEach((r) => { if (isoD(r.data) !== giorno) return; if (r.canale === 'chiamata') c++; else if (r.canale === 'mail') m++; }); return { c, m };
 }
+/* nome nel saluto: quello di chi è entrato (robbe → «Rob») */
+const NOMI_SALUTO = { robbe: 'Rob', radu: 'Radu' };
+function nomeSaluto() { const u = S.utente || {}; return NOMI_SALUTO[u.id] || u.nome || u.id || ''; }
 function rOggi() {
   const now = new Date(), oggi = isoD(now), att = S.att, ora = now.getHours();
   const saluto = ora < 5 ? 'Buonanotte' : ora < 13 ? 'Buongiorno' : ora < 18 ? 'Buon pomeriggio' : 'Buonasera';
   $('#ogeye').textContent = now.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('#oghi').innerHTML = saluto + ', <span class="se">Radu</span>';
+  $('#oghi').innerHTML = saluto + ', <span class="se">' + esc(nomeSaluto()) + '</span>';
   const ch = S.oggi.chiamate, ma = S.oggi.mailFreddo, LC = S.limiti.chiamate, LM = S.limiti.mail;
 
   /* piano */
