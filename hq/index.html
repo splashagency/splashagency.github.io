@@ -433,6 +433,17 @@ main{overflow:auto;position:relative}
 .ag-md [hidden],.ag-pg [hidden]{display:none!important}
 @media (max-width:1180px){.ag-wrap{grid-template-columns:1fr}.ag-side{position:static;max-height:none}}
 @media (max-width:760px){.ag-c{min-height:64px;padding:3px}.ag-ch{font-size:0;height:6px;padding:0;border-left-width:0;border-radius:3px;background:var(--c)}.ag-ch.vr{background:transparent;border:1px dashed var(--c)}.ag-mo{font-size:10px}.ag-main{overflow-x:auto}.ag-r{grid-template-columns:30px minmax(0,1fr)}.ag-ro{display:none}.ag-g3,.ag-g2{grid-template-columns:1fr}.ag-q{width:100%}.ag-tt{font-size:18px}}
+/* ===== BOZZE ===== */
+.bz-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.bz-bar #bzq{flex:1;min-width:220px;height:44px;font-size:14px}.bz-or{width:200px;height:44px;font-size:14px}
+.bz-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.bz-c{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}.bz-c:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--ln));transform:translateY(-2px)}
+.bz-pv{height:112px;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;color:var(--tx);background:radial-gradient(120% 120% at 20% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),linear-gradient(160deg,var(--p2),var(--p3))}
+.bz-ic{font-size:34px;line-height:1}.bz-tp{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,#fff)}.bz-op{position:absolute;right:10px;top:10px;font-size:11.5px;color:var(--mu);opacity:0;transition:opacity .2s}.bz-pv:hover .bz-op{opacity:1}
+.bz-b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}.bz-t{display:flex;justify-content:space-between;gap:10px;align-items:center}.bz-t b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bz-s,.bz-f{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bz-f{font-size:13px}
+.bz-m{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bz-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.bz-r{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.bz-r b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.bz-or{width:100%}.bz-g{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -468,6 +479,7 @@ main{overflow:auto;position:relative}
     <button class="nv" data-p="mappa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Esplora<span class="ct" id="c-res"></span></button>
     <button class="nv" data-p="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg>Selezione<span class="ct" id="c-sel"></span></button>
     <button class="nv" data-p="cont"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Contatti<span class="ct" id="c-cont"></span></button>
+    <button class="nv" data-p="bozze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Bozze<span class="ct" id="c-bz"></span></button>
     <button class="nv" data-p="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda<span class="ct" id="c-ag"></span></button>
     <button class="nv" data-p="pipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>Pipeline</button>
     <button class="nv" data-p="eco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Economia</button>
@@ -499,6 +511,9 @@ main{overflow:auto;position:relative}
         <div class="card"><div class="og-h"><b>Ultimi movimenti</b><span class="mu sm">dal registro</span></div><div id="ogfeed"></div></div>
       </div>
     </section>
+
+    <!-- BOZZE -->
+    <section class="pg hide" id="pg-bozze"></section>
 
     <!-- AGENDA -->
     <section class="pg hide" id="pg-agenda"></section>
@@ -630,7 +645,7 @@ async function carica() {
   const j = await api('tutto');
   S.att = (j.attivita || []).map(norm); S.reg = j.registro || []; S.oggi = j.oggi || S.oggi; S.limiti = j.limiti || S.limiti;
   S.agenda = Array.isArray(j.agenda) ? j.agenda : [];
-  conta(); agBadge(); agControllaAvvisi();
+  conta(); agBadge(); bzBadge(); agControllaAvvisi();
 }
 function norm(a) {
   ['verifiche', 'economia', 'offerta', 'perche'].forEach((k) => { if (typeof a[k] === 'string' && /^[\[{]/.test(a[k])) { try { a[k] = JSON.parse(a[k]); } catch (e) {} } });
@@ -661,6 +676,7 @@ function conta() {
   $('#c-sel').textContent = S.att.filter((a) => a.stato !== 'Non contattare').length || '';
   const n = S.att.filter((a) => ['Da chiamare', 'Da richiamare', 'Da scrivere', 'Interessata'].includes(a.stato)).length;
   $('#c-cont').textContent = n || '';
+  bzBadge();
 }
 
 /* ================= LOGIN ================= */
@@ -774,13 +790,13 @@ $('#sicurezza').addEventListener('click', () => { if (API) apriSicurezza(); else
 $('#logout').addEventListener('click', esci);
 
 /* ================= NAVIGAZIONE ================= */
-const PG = ['oggi', 'mappa', 'sel', 'cont', 'agenda', 'pipe', 'eco', 'claude'];
+const PG = ['oggi', 'mappa', 'sel', 'bozze', 'cont', 'agenda', 'pipe', 'eco', 'claude'];
 function vai(p) {
   if (!PG.includes(p)) p = 'oggi';
   PG.forEach((x) => $('#pg-' + x).classList.toggle('hide', x !== p));
   $$('.nv[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
   if (location.hash.slice(1) !== p) history.replaceState(null, '', '#' + p);
-  ({ oggi: rOggi, mappa: rMappa, sel: rSel, cont: rCont, agenda: rAgenda, pipe: rPipe, eco: rEco, claude: rClaude })[p]();
+  ({ oggi: rOggi, mappa: rMappa, sel: rSel, bozze: rBozze, cont: rCont, agenda: rAgenda, pipe: rPipe, eco: rEco, claude: rClaude })[p]();
 }
 $$('.nv[data-p]').forEach((b) => b.addEventListener('click', () => vai(b.dataset.p)));
 document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) vai(g.dataset.go); });
@@ -793,7 +809,7 @@ const cls = (p) => (p >= 70 ? 'g' : p >= 52 ? 'b' : 'n');
 /* ================= RICERCA RAPIDA (Ctrl+K) ================= */
 (function () {
   let box = null, sel = 0, voci = [];
-  const PAG = [['oggi', 'Oggi', 'Il piano della giornata'], ['mappa', 'Esplora', 'Trova attività sulla mappa'], ['sel', 'Selezione', 'Le attività salvate'], ['agenda', 'Agenda', 'Appuntamenti, consegne e scadenze'], ['cont', 'Contatti', 'Chiamate e mail di oggi'], ['pipe', 'Pipeline', 'A che punto è ogni attività'], ['eco', 'Economia', 'Proposte e prezzi'], ['claude', 'Chiedi a Claude', 'Manda una richiesta']];
+  const PAG = [['oggi', 'Oggi', 'Il piano della giornata'], ['mappa', 'Esplora', 'Trova attività sulla mappa'], ['sel', 'Selezione', 'Le attività salvate'], ['bozze', 'Bozze', 'Tutte le bozze caricate'], ['agenda', 'Agenda', 'Appuntamenti, consegne e scadenze'], ['cont', 'Contatti', 'Chiamate e mail di oggi'], ['pipe', 'Pipeline', 'A che punto è ogni attività'], ['eco', 'Economia', 'Proposte e prezzi'], ['claude', 'Chiedi a Claude', 'Manda una richiesta']];
   const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   function calcola(q) {
     const n = norm(q).trim(); const out = [];
@@ -1563,8 +1579,8 @@ function apri(id) {
       '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><label class="btn sm" style="cursor:pointer">📄 Carica file<input type="file" id="bzf" accept=".html,.htm,.pdf,.png,.jpg,.jpeg,.zip" hidden></label><input class="in" id="bzl" placeholder="oppure incolla un link" style="flex:1;min-width:180px;height:34px;font-size:14px"><button class="btn sm" id="bzls">Salva link</button></div><div class="sm mu" id="bzs" style="margin-top:6px"></div>';
     const o = $('#bzo'); if (o) o.onclick = () => apriBozza(Object.assign({ id: a.id }, b));
     const x = $('#bzx'); if (x) x.onclick = async () => { raccogli(); delete a.verifiche.bozza; await salva(a); bz(); toast('Bozza tolta'); };
-    $('#bzf').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; $('#bzs').innerHTML = '<span class="spin" style="display:inline-block;vertical-align:middle"></span> Carico «' + esc(f.name) + '»…'; try { const nb = await caricaBozza(a, f); raccogli(); a.verifiche.bozza = nb; if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Bozza allegata'); } catch (err) { $('#bzs').textContent = 'Non caricata: ' + err.message; } };
-    $('#bzls').onclick = async () => { const l = $('#bzl').value.trim(); if (!/^https?:\/\/\S+\.\S+/.test(l)) { $('#bzs').textContent = 'Incolla un link completo (https://…)'; return; } raccogli(); a.verifiche.bozza = { link: l, nome: l.replace(/^https?:\/\//, '').slice(0, 60), data: new Date().toISOString() }; if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Link della bozza salvato'); };
+    $('#bzf').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; $('#bzs').innerHTML = '<span class="spin" style="display:inline-block;vertical-align:middle"></span> Carico «' + esc(f.name) + '»…'; try { const nb = await caricaBozza(a, f); raccogli(); a.verifiche.bozza = Object.assign(nb, { da: (S.utente && S.utente.id) || '' }); if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Bozza allegata'); } catch (err) { $('#bzs').textContent = 'Non caricata: ' + err.message; } };
+    $('#bzls').onclick = async () => { const l = $('#bzl').value.trim(); if (!/^https?:\/\/\S+\.\S+/.test(l)) { $('#bzs').textContent = 'Incolla un link completo (https://…)'; return; } raccogli(); a.verifiche.bozza = { link: l, nome: l.replace(/^https?:\/\//, '').slice(0, 60), data: new Date().toISOString(), da: (S.utente && S.utente.id) || '' }; if (a.stato === 'Selezionata') a.stato = 'Pre-contatto'; await salva(a); bz(); $('#dst').value = a.stato; toast('Link della bozza salvato'); };
   };
   bz();
   montaDossier($('#ddo'), a, async (nd) => { raccogli(); a.verifiche.indagine = nd; riqualificaDopoIndagine(a, nd); await salva(a); });
@@ -2720,6 +2736,61 @@ function agOggiMiei() {
   return agOccorrenze(g, g, true).filter((o) => !(o.ev.fatto && !o.rip) && (!(o.ev.chi || []).length || o.ev.chi.includes(io)));
 }
 function agBadge() { const b = $('#c-ag'); if (b) b.textContent = agOggiMiei().length || ''; }
+
+/* ================= BOZZE =================
+ * Tutte le schede che hanno una bozza (file caricato o link), in un posto solo.
+ * Sotto: le attività selezionate che ancora non ce l'hanno, per caricarla in un clic. */
+const BZ = Object.assign({ cerca: '', filtro: 'tutte', ordine: 'recenti' }, ls.get('hq.bozze.vista', {}));
+BZ.cerca = '';
+const BZ_MANDATE = ['Mail mandata', 'Da richiamare', 'Interessata', 'Appuntamento', 'Bozza mandata', 'Proposta', 'Cliente'];
+const BZ_TIPO = (b) => (b.link ? ['🔗', 'Link', '#7FA8FF'] : /pdf/i.test(b.tipo || b.nome) ? ['📄', 'PDF', '#FF8A65'] : /image\/|\.(png|jpe?g|webp|gif)$/i.test((b.tipo || '') + ' ' + (b.nome || '')) && !/svg/i.test(b.tipo || '') ? ['🖼', 'Immagine', '#2BD47D'] : ['🌐', 'Sito (HTML)', '#4A86FF']);
+function bzQuando(iso) {
+  if (!iso) return '';
+  const g = Math.floor((Date.now() - new Date(iso)) / 864e5);
+  return g <= 0 ? 'oggi' : g === 1 ? 'ieri' : g < 30 ? g + ' giorni fa' : new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const bzConta = () => S.att.filter((a) => bozzaDi(a) && a.stato !== 'Non contattare').length;
+function rBozze() {
+  const box = $('#pg-bozze'); if (!box) return;
+  const n = (t) => String(t || '').toLowerCase();
+  const tutte = S.att.filter((a) => bozzaDi(a) && a.stato !== 'Non contattare');
+  let lista = tutte.filter((a) => {
+    const b = bozzaDi(a), t = BZ_TIPO(b)[1];
+    if (BZ.filtro === 'file' && b.link) return false;
+    if (BZ.filtro === 'link' && !b.link) return false;
+    if (BZ.filtro === 'dacontattare' && !['Selezionata', 'Da analizzare', 'Analizzata', 'Proposta pronta', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'Da scrivere'].includes(a.stato)) return false;
+    if (BZ.filtro === 'inviate' && !BZ_MANDATE.includes(a.stato)) return false;
+    return !BZ.cerca || n(a.nome + ' ' + a.categoria + ' ' + a.comune + ' ' + b.nome + ' ' + t + ' ' + a.stato).includes(n(BZ.cerca));
+  });
+  const ord = { recenti: (x, y) => String(bozzaDi(y).data || '').localeCompare(String(bozzaDi(x).data || '')), punteggio: (x, y) => y.punteggio - x.punteggio, nome: (x, y) => String(x.nome).localeCompare(String(y.nome)) };
+  lista.sort(ord[BZ.ordine] || ord.recenti);
+  const senza = S.att.filter((a) => !bozzaDi(a) && ['Selezionata', 'Da analizzare', 'Analizzata', 'Proposta pronta', 'Da verificare', 'Pre-contatto', 'Da chiamare', 'Da scrivere'].includes(a.stato)).sort((x, y) => y.punteggio - x.punteggio);
+  const settimana = tutte.filter((a) => Date.now() - new Date(bozzaDi(a).data || 0) < 7 * 864e5).length;
+  const card = (a) => {
+    const b = bozzaDi(a), [ic, tipo, col] = BZ_TIPO(b);
+    return '<div class="bz-c" style="--c:' + col + '"><button class="bz-pv" data-bzapri="' + esc(a.id) + '" title="Apri la bozza"><span class="bz-ic">' + ic + '</span><span class="bz-tp">' + tipo + '</span><span class="bz-op">Apri ↗</span></button>' +
+      '<div class="bz-b"><div class="bz-t"><b title="' + esc(a.nome) + '">' + esc(a.nome) + '</b><span class="sc ' + cls(a.punteggio) + '" style="width:30px;height:30px;font-size:12px;flex:none">' + a.punteggio + '</span></div>' +
+      '<div class="mu sm bz-s">' + esc([a.categoria, a.comune].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="bz-f" title="' + esc(b.nome || '') + '">' + esc(b.nome || '') + (b.kb ? ' <span class="mu">· ' + b.kb + ' KB</span>' : '') + '</div>' +
+      '<div class="bz-m"><span class="tag">' + esc(a.stato) + '</span><span class="mu sm">caricata ' + bzQuando(b.data) + (b.da ? ' da ' + esc(NOMI_SALUTO[b.da] || b.da) : '') + '</span></div>' +
+      '<div class="bz-a"><button class="btn sm pr" data-bzapri="' + esc(a.id) + '">Apri bozza</button><button class="btn sm" data-open="' + esc(a.id) + '">Scheda</button>' + (b.link ? '<button class="btn sm" data-bzcopia="' + esc(a.id) + '" title="Copia il link per mandarlo al cliente">Copia link</button>' : '') + '</div></div></div>';
+  };
+  box.innerHTML = '<div class="hd"><div><h2>Bozze</h2><p>Tutte le bozze caricate nelle schede, in un posto solo. Per aggiungerne una: apri la scheda e usa «Carica file» o «Link».</p></div></div>' +
+    '<div class="grid k4" style="margin-bottom:16px">' + [['Bozze pronte', tutte.length], ['Nuove questa settimana', settimana], ['Già mandate o in trattativa', tutte.filter((a) => BZ_MANDATE.includes(a.stato)).length], ['Selezionate senza bozza', senza.length]].map((k) => '<div class="card kpi"><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div></div>').join('') + '</div>' +
+    '<div class="bz-bar"><input class="in" id="bzq" placeholder="Cerca per attività, comune, nome del file…" value="' + esc(BZ.cerca) + '">' +
+    '<div class="ag-seg">' + [['tutte', 'Tutte'], ['dacontattare', 'Da mandare'], ['inviate', 'Già mandate'], ['file', 'File'], ['link', 'Link']].map((f) => '<button data-bzf="' + f[0] + '"' + (BZ.filtro === f[0] ? ' class="on"' : '') + '>' + f[1] + '</button>').join('') + '</div>' +
+    '<select class="in bz-or" id="bzo">' + [['recenti', 'Più recenti'], ['punteggio', 'Punteggio più alto'], ['nome', 'Nome A-Z']].map((o) => '<option value="' + o[0] + '"' + (BZ.ordine === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>' +
+    (lista.length ? '<div class="bz-g">' + lista.map(card).join('') + '</div>' : '<div class="card ag-vuoto">' + (tutte.length ? 'Nessuna bozza corrisponde alla ricerca.' : 'Ancora nessuna bozza. Apri una scheda selezionata e carica il file della bozza: comparirà qui.') + '</div>') +
+    (senza.length ? '<div class="card" style="margin-top:20px"><div class="og-h"><b>Selezionate senza bozza</b><span class="mu sm">' + senza.length + ' · le migliori per prime</span></div>' + senza.slice(0, 12).map((a) => '<div class="bz-r"><span class="sc ' + cls(a.punteggio) + '" style="width:34px;height:34px;font-size:13px;flex:none">' + a.punteggio + '</span><div style="min-width:0;flex:1"><b>' + esc(a.nome) + '</b><div class="mu sm">' + esc([a.categoria, a.comune, a.stato].filter(Boolean).join(' · ')) + '</div></div><button class="btn sm" data-bzcarica="' + esc(a.id) + '">📎 Carica bozza</button></div>').join('') + (senza.length > 12 ? '<div class="mu sm" style="margin-top:8px">… e altre ' + (senza.length - 12) + ' in Selezione.</div>' : '') + '</div>' : '');
+  let tq; $('#bzq').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => { BZ.cerca = e.target.value.trim(); const p = e.target.selectionStart; rBozze(); const q = $('#bzq'); q.focus(); q.setSelectionRange(p, p); }, 200); };
+  box.querySelectorAll('[data-bzf]').forEach((b) => (b.onclick = () => { BZ.filtro = b.dataset.bzf; ls.set('hq.bozze.vista', { filtro: BZ.filtro, ordine: BZ.ordine }); rBozze(); }));
+  $('#bzo').onchange = (e) => { BZ.ordine = e.target.value; ls.set('hq.bozze.vista', { filtro: BZ.filtro, ordine: BZ.ordine }); rBozze(); };
+  box.querySelectorAll('[data-bzapri]').forEach((b) => (b.onclick = () => { const a = S.att.find((x) => x.id === b.dataset.bzapri); if (a) apriBozza(Object.assign({ id: a.id }, bozzaDi(a))); }));
+  box.querySelectorAll('[data-bzcopia]').forEach((b) => (b.onclick = async () => { const a = S.att.find((x) => x.id === b.dataset.bzcopia); try { await navigator.clipboard.writeText(bozzaDi(a).link); toast('Link copiato'); } catch (e) { prompt('Copia il link:', bozzaDi(a).link); } }));
+  box.querySelectorAll('[data-bzcarica]').forEach((b) => (b.onclick = () => { apri(b.dataset.bzcarica); setTimeout(() => { const s = $('#dbz'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80); }));
+  bzBadge();
+}
+function bzBadge() { const e = $('#c-bz'); if (e) e.textContent = bzConta() || ''; }
 
 }
 </script>
