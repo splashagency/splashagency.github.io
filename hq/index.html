@@ -444,6 +444,41 @@ main{overflow:auto;position:relative}
 .bz-m{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bz-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .bz-r{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}.bz-r b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.bz-or{width:100%}.bz-g{grid-template-columns:1fr}}
+/* ===== FATTURE ===== */
+.ft-ban{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.35);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.ft-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.ft-k .v{font-size:24px}
+.ft-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.ft-anno{width:110px;height:44px;font-size:14px}
+.ft-fl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.ft-fl #ftq{flex:1;min-width:220px;height:42px;font-size:14px}
+.ft-chips{display:flex;gap:6px;flex-wrap:wrap}.ft-chips button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--p1);color:var(--mu);font-size:13px}.ft-chips button.on{background:var(--p3);color:var(--tx);border-color:#3a3d46}
+.ft-tb{padding:6px}.ft-tr{display:grid;grid-template-columns:96px 96px minmax(0,1fr) 120px 170px 170px;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:11px 10px;border-radius:10px;font-size:14px;cursor:pointer}
+.ft-tr:not(.ft-th):hover{background:var(--p2)}.ft-th{cursor:default;font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ln);border-radius:0}
+.ft-tr .r,.ft-doc .r,.ft-t .r{text-align:right}.ft-n{font-weight:700;font-variant-numeric:tabular-nums}.ft-n i{font-style:normal;font-size:10.5px;background:rgba(156,123,255,.18);color:#C9B8FF;border-radius:5px;padding:1px 5px}
+.ft-cl{min-width:0}.ft-cl b,.ft-cl small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ft-cl small{color:var(--mu);font-size:12px}
+.ft-bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 75%,#fff);white-space:nowrap}
+.ft-bd:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--c)}
+.ft-inc{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}.ft-ic{border-left:3px solid var(--c)}.ft-ich{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ft-pr{height:6px;background:var(--p3);border-radius:999px;overflow:hidden;margin-top:12px}.ft-pr i{display:block;height:100%;background:var(--ok);border-radius:999px}.ft-pr.lg{height:10px}
+.ft-fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ft-big{font-size:26px;font-weight:800;margin-top:6px}.ft-big small{font-size:13px;color:var(--mu);font-weight:500}
+.ft-rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.ft-rw.tot{border-top:1px solid var(--ln);margin-top:6px;padding-top:10px;font-size:17px}
+.ft-t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}.ft-t th{text-align:left;color:var(--mu);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:6px 4px;border-bottom:1px solid var(--ln)}.ft-t td{padding:8px 4px;border-bottom:1px solid #1d1f25}
+.ag-md.ft-md{width:min(720px,100%)}.ag-md.ft-wide{width:min(1180px,100%)}
+.ft-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ft-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.ft-g4{display:grid;grid-template-columns:2.2fr .7fr 1fr .7fr;gap:10px}
+.ft-ed{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.ft-edl{display:grid;gap:14px}.ft-edr{position:sticky;top:0;display:grid;gap:12px}
+.ft-sez{border:1px solid var(--ln);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--p2)}.ft-sez .in{background:var(--p1)}
+.ft-sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ft-sh>b{font-size:15px}
+.ag-seg.sm button{height:30px;font-size:12.5px;padding:0 12px}
+.fr-h,.fr{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 100px 30px;gap:8px;align-items:start}.fr-h{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.fr textarea.in{min-height:44px;resize:vertical;font-size:14px;padding:10px 12px}.fr .in{height:44px;font-size:14px}.fr-t{padding-top:12px;font-weight:700;font-size:14px}
+.fr-x{border:0;background:none;color:var(--mu);height:32px;width:28px;border-radius:8px;cursor:pointer}.fr-x:hover:not([disabled]){background:rgba(255,90,90,.15);color:#FFAAAA}.fr-x[disabled]{opacity:.25;cursor:default}
+.ft-tot{background:linear-gradient(160deg,var(--p2),var(--p1))}.ft-chk ul{margin:8px 0 0 18px;padding:0;color:#FFD49A;font-size:13px;display:grid;gap:3px}
+.ft-dv{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.ft-pap{border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.ft-side{display:grid;gap:12px;position:sticky;top:0}.ft-acts{display:grid;gap:8px}.ft-acts .btn{width:100%}
+.ft-how{margin-top:10px;font-size:13px;color:var(--mu)}.ft-how summary{cursor:pointer;color:var(--a2)}.ft-how ol{margin:8px 0 0 18px;padding:0;display:grid;gap:4px}
+.ft-meta{line-height:1.5}.ft-meta a{color:var(--a2)}
+@media (max-width:1100px){.ft-ed,.ft-dv{grid-template-columns:1fr}.ft-edr,.ft-side{position:static}.ft-fg{grid-template-columns:1fr}}
+@media (max-width:900px){.ft-k{grid-template-columns:1fr 1fr}.ft-tr{grid-template-columns:80px minmax(0,1fr) 100px}.ft-tr>span:nth-child(2),.ft-tr>span:nth-child(6){display:none}.ft-tr>span:nth-child(5){grid-column:2/4}}
+@media (max-width:620px){.ft-g3,.ft-g4,.ft-g2{grid-template-columns:1fr}.fr-h{display:none}.fr{grid-template-columns:1fr 1fr;}.fr textarea{grid-column:1/-1}.ft-doc{padding:22px 18px!important}.ft-dh{flex-direction:column}.ft-dn{text-align:left!important}}
+.ft-doc{padding:40px 44px;color:#15171c;background:#fff;font-size:13px;line-height:1.45}.ft-doc .mu{color:#6b7280}.ft-dh{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #15171c;padding-bottom:18px}.ft-lg{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}.ft-dn{text-align:right}.ft-dt{font-size:20px;font-weight:800;letter-spacing:.08em;margin-bottom:6px}.ft-miss{color:#c2410c;font-weight:600}.ft-dc{margin:22px 0 14px;padding:14px 16px;background:#f5f6f8;border-radius:8px;max-width:420px;margin-left:auto}.ft-ca{margin:10px 0;font-weight:600}.ft-dl{width:100%;border-collapse:collapse;margin-top:10px}.ft-dl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;border-bottom:1px solid #d1d5db;padding:8px 6px}.ft-dl td{border-bottom:1px solid #eef0f3;padding:9px 6px;vertical-align:top}.ft-doc .r{text-align:right;white-space:nowrap}.ft-ds{display:flex;justify-content:flex-end;margin-top:14px}.ft-ds>div{min-width:280px}.ft-doc .ft-rw{display:flex;justify-content:space-between;gap:16px;padding:4px 0}.ft-doc .ft-rw.tot{border-top:2px solid #15171c;margin-top:6px;padding-top:8px;font-size:16px}.ft-dp{margin-top:18px}.ft-dd{margin-top:12px;font-size:11px;color:#4b5563}.ft-cort{border-top:1px solid #e5e7eb;padding-top:10px;color:#6b7280;font-style:italic}
 </style>
 </head>
 <body>
@@ -481,6 +516,7 @@ main{overflow:auto;position:relative}
     <button class="nv" data-p="cont"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Contatti<span class="ct" id="c-cont"></span></button>
     <button class="nv" data-p="bozze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Bozze<span class="ct" id="c-bz"></span></button>
     <button class="nv" data-p="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda<span class="ct" id="c-ag"></span></button>
+    <button class="nv" data-p="fatture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 12h7M9 16h7M9 8h3"/></svg>Fatture<span class="ct" id="c-ft"></span></button>
     <button class="nv" data-p="pipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg>Pipeline</button>
     <button class="nv" data-p="eco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Economia</button>
     <button class="nv" data-p="claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>Chiedi a Claude</button>
@@ -514,6 +550,9 @@ main{overflow:auto;position:relative}
 
     <!-- BOZZE -->
     <section class="pg hide" id="pg-bozze"></section>
+
+    <!-- FATTURE -->
+    <section class="pg hide" id="pg-fatture"></section>
 
     <!-- AGENDA -->
     <section class="pg hide" id="pg-agenda"></section>
@@ -591,6 +630,7 @@ main{overflow:auto;position:relative}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="motore.js"></script>
+<script src="fatture-core.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 {
@@ -602,7 +642,7 @@ const STATI = ['Selezionata', 'Da analizzare', 'Analizzata', 'Proposta pronta', 
 const $ = (q, r) => (r || document).querySelector(q);
 const $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = { sessione: '', utente: null, att: [], reg: [], agenda: [], oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', brandCnt: {}, center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
+const S = { sessione: '', utente: null, att: [], reg: [], agenda: [], fatt: { emittente: {}, completo: false, fatture: [] }, oggi: { chiamate: 0, mailFreddo: 0 }, limiti: { chiamate: 10, mail: 5 }, res: [], cats: new Set(['rist', 'alim', 'neg', 'bel', 'sal', 'stud', 'off', 'art', 'ric', 'spo', 'alt']), flt: new Set(), subs: new Set(), area: '', brandCnt: {}, center: null, sel: null, tab: 'call', qsel: null, filt: 'Tutte' };
 const ls = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -624,6 +664,7 @@ function locale(azione, q) {
   if (azione === 'login') return { ok: true };
   if (azione === 'tutto') return { ok: true, attivita: att, agenda: ls.get('hq.agenda', []), registro: reg.slice(-400), oggi: oggi(), limiti: { chiamate: 10, mail: 5 } };
   if (azione === 'agenda_salva') { const l = ls.get('hq.agenda', []), e = q.evento || {}, i = l.findIndex((x) => x.id === e.id); if (!String(e.titolo || '').trim()) return { ok: false, errore: 'Scrivi un titolo.' }; if (i >= 0 && +e.versione !== +l[i].versione) return { ok: false, conflitto: true, errore: 'Cambiato nel frattempo', evento: l[i] }; const ora = new Date().toISOString(), v = Object.assign({}, e, { versione: (i >= 0 ? +l[i].versione : 0) + 1, creatoDa: i >= 0 ? l[i].creatoDa : 'prova', creato: i >= 0 ? l[i].creato : ora, aggiornatoDa: 'prova', aggiornato: ora }); if (i >= 0) l[i] = v; else l.push(v); ls.set('hq.agenda', l); return { ok: true, evento: v }; }
+  if (/^(fattura_|emittente_)/.test(azione)) return { ok: false, errore: 'In modalità prova le fatture non si salvano: entrate con il vostro utente.' };
   if (azione === 'agenda_elimina') { const l = ls.get('hq.agenda', []); ls.set('hq.agenda', l.filter((x) => x.id !== q.id)); return { ok: true }; }
   if (azione === 'salva') { (q.attivita || []).forEach((a) => { const i = att.findIndex((x) => String(x.id) === String(a.id)); const v = Object.assign({}, a, { aggiornato: new Date().toISOString(), creato: a.creato || new Date().toISOString() }); if (i >= 0) att[i] = v; else att.push(v); }); salvaTutto(); return { ok: true }; }
   if (azione === 'esito') {
@@ -645,7 +686,8 @@ async function carica() {
   const j = await api('tutto');
   S.att = (j.attivita || []).map(norm); S.reg = j.registro || []; S.oggi = j.oggi || S.oggi; S.limiti = j.limiti || S.limiti;
   S.agenda = Array.isArray(j.agenda) ? j.agenda : [];
-  conta(); agBadge(); bzBadge(); agControllaAvvisi();
+  S.fatt = j.fatturazione && Array.isArray(j.fatturazione.fatture) ? j.fatturazione : { emittente: {}, completo: false, fatture: [] };
+  conta(); agBadge(); bzBadge(); ftBadgeMenu(); agControllaAvvisi();
 }
 function norm(a) {
   ['verifiche', 'economia', 'offerta', 'perche'].forEach((k) => { if (typeof a[k] === 'string' && /^[\[{]/.test(a[k])) { try { a[k] = JSON.parse(a[k]); } catch (e) {} } });
@@ -790,13 +832,13 @@ $('#sicurezza').addEventListener('click', () => { if (API) apriSicurezza(); else
 $('#logout').addEventListener('click', esci);
 
 /* ================= NAVIGAZIONE ================= */
-const PG = ['oggi', 'mappa', 'sel', 'bozze', 'cont', 'agenda', 'pipe', 'eco', 'claude'];
+const PG = ['oggi', 'mappa', 'sel', 'bozze', 'cont', 'agenda', 'fatture', 'pipe', 'eco', 'claude'];
 function vai(p) {
   if (!PG.includes(p)) p = 'oggi';
   PG.forEach((x) => $('#pg-' + x).classList.toggle('hide', x !== p));
   $$('.nv[data-p]').forEach((b) => b.classList.toggle('on', b.dataset.p === p));
   if (location.hash.slice(1) !== p) history.replaceState(null, '', '#' + p);
-  ({ oggi: rOggi, mappa: rMappa, sel: rSel, bozze: rBozze, cont: rCont, agenda: rAgenda, pipe: rPipe, eco: rEco, claude: rClaude })[p]();
+  ({ oggi: rOggi, mappa: rMappa, sel: rSel, bozze: rBozze, cont: rCont, agenda: rAgenda, fatture: rFatture, pipe: rPipe, eco: rEco, claude: rClaude })[p]();
 }
 $$('.nv[data-p]').forEach((b) => b.addEventListener('click', () => vai(b.dataset.p)));
 document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) vai(g.dataset.go); });
@@ -809,7 +851,7 @@ const cls = (p) => (p >= 70 ? 'g' : p >= 52 ? 'b' : 'n');
 /* ================= RICERCA RAPIDA (Ctrl+K) ================= */
 (function () {
   let box = null, sel = 0, voci = [];
-  const PAG = [['oggi', 'Oggi', 'Il piano della giornata'], ['mappa', 'Esplora', 'Trova attività sulla mappa'], ['sel', 'Selezione', 'Le attività salvate'], ['bozze', 'Bozze', 'Tutte le bozze caricate'], ['agenda', 'Agenda', 'Appuntamenti, consegne e scadenze'], ['cont', 'Contatti', 'Chiamate e mail di oggi'], ['pipe', 'Pipeline', 'A che punto è ogni attività'], ['eco', 'Economia', 'Proposte e prezzi'], ['claude', 'Chiedi a Claude', 'Manda una richiesta']];
+  const PAG = [['oggi', 'Oggi', 'Il piano della giornata'], ['mappa', 'Esplora', 'Trova attività sulla mappa'], ['sel', 'Selezione', 'Le attività salvate'], ['bozze', 'Bozze', 'Tutte le bozze caricate'], ['agenda', 'Agenda', 'Appuntamenti, consegne e scadenze'], ['fatture', 'Fatture', 'Registro, incassi e fattura elettronica'], ['cont', 'Contatti', 'Chiamate e mail di oggi'], ['pipe', 'Pipeline', 'A che punto è ogni attività'], ['eco', 'Economia', 'Proposte e prezzi'], ['claude', 'Chiedi a Claude', 'Manda una richiesta']];
   const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   function calcola(q) {
     const n = norm(q).trim(); const out = [];
@@ -2302,6 +2344,7 @@ const AG_TIPI = {
   promemoria: { n: 'Promemoria', ic: '🔔', c: '#9BA0AA' },
   personale: { n: 'Personale', ic: '●', c: '#E879F9' },
   richiamo: { n: 'Richiamo da una scheda', ic: '↻', c: '#7FA8FF' },
+  incasso: { n: 'Incasso atteso', ic: '€', c: '#34D399' },
 };
 const AG_RIPETI = [['', 'Non si ripete'], ['giorni_lavoro', 'Ogni giorno lavorativo (lun-ven)'], ['settimana', 'Ogni settimana'], ['due_settimane', 'Ogni 2 settimane'], ['mese', 'Ogni mese'], ['anno', 'Ogni anno']];
 const AG_PROMEMORIA = [['0', 'All\'ora dell\'evento'], ['10', '10 minuti prima'], ['30', '30 minuti prima'], ['60', '1 ora prima'], ['120', '2 ore prima'], ['1440', '1 giorno prima']];
@@ -2362,6 +2405,10 @@ function agOccorrenze(da, al, grezzo) {   /* grezzo: senza filtri e senza richia
       out.push({ ev: { id: 'r_' + a.id, titolo: (a.stato === 'Appuntamento' ? 'Appuntamento: ' : 'Richiama ') + a.nome, tipo: 'richiamo', attivita: a.id, attivitaNome: a.nome, chi: [], luogo: [a.indirizzo, a.comune].filter(Boolean).join(', '), note: a.stato, virtuale: true }, giorno: g, fineGiorno: g, ini: ora, fin: '', chiave: 'r_' + a.id, rip: false });
     });
   }
+  if (!grezzo) ftTutte().forEach((f) => {   /* le fatture da incassare compaiono alla scadenza */
+    const r = ftResiduo(f); if (!r || !f.scadenza || f.scadenza < da || f.scadenza > al) return;
+    out.push({ ev: { id: 'f_' + f.id, titolo: 'Incasso ' + ftCliente(f.cliente) + ' · ' + ftE(r), tipo: 'incasso', chi: [], luogo: '', note: 'Fattura ' + ftNum(f), attivitaNome: '', virtuale: true }, giorno: f.scadenza, fineGiorno: f.scadenza, ini: '', fin: '', chiave: 'f_' + f.id, rip: false });
+  });
   return (grezzo ? out : out.filter(agVisibile)).sort(agOrdina);
 }
 function agVisibile(o) {
@@ -2513,6 +2560,7 @@ function agRilegaLato() {
 }
 function agApriOcc(id, giorno) {
   if (String(id).startsWith('r_')) { apri(id.slice(2)); return; }
+  if (String(id).startsWith('f_')) { ftDettaglio(id.slice(2)); return; }
   const e = (S.agenda || []).find((x) => x.id === id); if (e) agEditor(e, giorno);
 }
 document.addEventListener('keydown', (e) => {
@@ -2558,7 +2606,7 @@ function agEditor(e, giorno, ora) {
   const m = document.createElement('div'); m.id = 'agmod'; m.className = 'ag-ov';
   m.innerHTML = '<div class="ag-md" role="dialog" aria-modal="true" aria-label="' + (nuovo ? 'Nuovo evento' : 'Modifica evento') + '"><div class="ag-mt"><h3>' + (nuovo ? 'Nuovo evento' : 'Modifica evento') + '</h3><button class="x" id="agx" aria-label="Chiudi">✕</button></div>' +
     '<input class="in ag-ti" id="age-t" maxlength="140" placeholder="Cosa c\'è? (es. Sopralluogo Officina Rossi)" value="' + esc(base.titolo) + '">' +
-    '<div class="ag-tp">' + Object.entries(AG_TIPI).filter(([k]) => k !== 'richiamo').map(([k, t]) => '<button type="button" data-tp="' + k + '" class="' + (base.tipo === k ? 'on' : '') + '" style="--c:' + t.c + '">' + t.ic + ' ' + t.n + '</button>').join('') + '</div>' +
+    '<div class="ag-tp">' + Object.entries(AG_TIPI).filter(([k]) => k !== 'richiamo' && k !== 'incasso').map(([k, t]) => '<button type="button" data-tp="' + k + '" class="' + (base.tipo === k ? 'on' : '') + '" style="--c:' + t.c + '">' + t.ic + ' ' + t.n + '</button>').join('') + '</div>' +
     '<div class="ag-g2"><label>Giorno<input class="in" type="date" id="age-d" value="' + gIni + '"></label><label class="ag-tg2"><input type="checkbox" id="age-tg"' + (base.tuttoIlGiorno ? ' checked' : '') + '> Tutto il giorno</label></div>' +
     '<div class="ag-g3" id="age-ore"><label>Dalle<input class="in" type="time" id="age-oi" step="300" value="' + oIni + '"></label><label>Alle<input class="in" type="time" id="age-of" step="300" value="' + oFin + '"></label><label>Fino al giorno<input class="in" type="date" id="age-df" value="' + gFin + '"></label></div>' +
     '<div class="ag-du" id="age-du">' + [15, 30, 60, 90, 120].map((n) => '<button type="button" data-du="' + n + '">' + (n < 60 ? n + ' min' : n / 60 + ' h').replace('.5', ',5') + '</button>').join('') + '</div>' +
@@ -2791,6 +2839,385 @@ function rBozze() {
   bzBadge();
 }
 function bzBadge() { const e = $('#c-bz'); if (e) e.textContent = bzConta() || ''; }
+
+/* ================= FATTURE =================
+ * Registro, editor, emissione (numero assegnato dal server), XML per lo SdI, PDF di cortesia, incassi,
+ * stato SdI, note di credito, riepilogo fiscale del forfettario. I calcoli sono quelli di fatture-core.js (FC),
+ * identici nel backend. Prezzi e importi in centesimi; nella pagina si mostrano in euro. */
+const FT = Object.assign({ tab: 'registro', filtro: 'tutte', cerca: '', anno: new Date().getFullYear() }, ls.get('hq.fatture.vista', {}));
+FT.cerca = ''; FT.anno = new Date().getFullYear();
+const ftVista = () => ls.set('hq.fatture.vista', { tab: FT.tab, filtro: FT.filtro });
+const FT_SDI = { da_inviare: ['Da inviare allo SdI', '#FFB547'], inviata: ['Inviata', '#7FA8FF'], consegnata: ['Consegnata', '#2BD47D'], mancata_consegna: ['Nel cassetto fiscale', '#2BD47D'], scartata: ['Scartata', '#FF5A5A'] };
+const ftE = (c) => FC.euroIt(+c || 0);
+const ftNum = (f) => (f.stato === 'bozza' ? 'Bozza' : f.numero + '/' + f.anno);
+const ftCliente = (c) => (c ? (c.tipo === 'privato' ? [c.nome, c.cognome].filter(Boolean).join(' ') : c.denominazione) : '') || 'Cliente da indicare';
+const ftTot = (f) => { const t = f.totali && f.stato !== 'bozza' ? f.totali : FC.totali(f.righe, f.opzioni); return Object.assign({ base: (+t.imponibile || 0) + (+t.rivalsa || 0) }, t); };
+const ftIncassato = (f) => (f.pagamenti || []).reduce((s, p) => s + (+p.importo || 0), 0);
+const ftResiduo = (f) => (f.stato === 'emessa' && f.tipo !== 'TD04' ? Math.max(0, ftTot(f).totale - ftIncassato(f)) : 0);
+const ftData = (d) => (d ? new Date(String(d).slice(0, 10) + 'T12:00:00').toLocaleDateString('it-IT') : '—');
+const ftOggi = () => isoD(new Date());
+const ftNuovoId = () => 'ft_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const ftTutte = () => (S.fatt && S.fatt.fatture) || [];
+function ftIncasso(f) {
+  if (f.stato !== 'emessa') return ['Bozza', 'var(--mu)'];
+  if (f.tipo === 'TD04') return ['Nota di credito', '#9C7BFF'];
+  const r = ftResiduo(f), inc = ftIncassato(f);
+  if (!r) return ['Pagata', '#2BD47D'];
+  if (f.scadenza && f.scadenza < ftOggi()) { const g = Math.round((agD(ftOggi()) - agD(f.scadenza)) / 864e5); return ['Scaduta da ' + g + (g === 1 ? ' giorno' : ' giorni'), '#FF5A5A']; }
+  return inc ? ['Incassato in parte', '#FFB547'] : ['Da incassare', '#7FA8FF'];
+}
+const ftBadge = (t) => '<span class="ft-bd" style="--c:' + t[1] + '">' + esc(t[0]) + '</span>';
+function ftAggiorna(f) { const l = ftTutte(), i = l.findIndex((x) => x.id === f.id); if (i >= 0) l[i] = f; else l.push(f); ftBadgeMenu(); }
+function ftBadgeMenu() { const b = $('#c-ft'); if (b) { const n = ftTutte().filter((f) => ftResiduo(f) && f.scadenza && f.scadenza < ftOggi()).length; b.textContent = n || ''; b.style.color = n ? '#FFAAAA' : ''; } }
+
+/* ---- numeri dell'anno ---- */
+function ftNumeri(anno) {
+  const em = ftTutte().filter((f) => f.stato === 'emessa' && +f.anno === +anno);
+  const fatturato = em.reduce((s, f) => s + (f.tipo === 'TD04' ? -1 : 1) * ftTot(f).base, 0);
+  let incassato = 0; ftTutte().forEach((f) => (f.pagamenti || []).forEach((p) => { if (String(p.data).slice(0, 4) === String(anno) && f.tipo !== 'TD04') incassato += +p.importo || 0; }));
+  const aperte = ftTutte().filter((f) => ftResiduo(f));
+  const daInc = aperte.reduce((s, f) => s + ftResiduo(f), 0), scad = aperte.filter((f) => f.scadenza && f.scadenza < ftOggi());
+  return { em, fatturato, incassato, daInc, nAperte: aperte.length, scadute: scad.reduce((s, f) => s + ftResiduo(f), 0), nScad: scad.length, bozze: ftTutte().filter((f) => f.stato === 'bozza').length };
+}
+
+/* ---- pagina ---- */
+function rFatture() {
+  const box = $('#pg-fatture'); if (!box) return;
+  const e = (S.fatt && S.fatt.emittente) || {}, completo = !FC.erroriEmittente(e).length, N = ftNumeri(FT.anno);
+  const anni = [...new Set([new Date().getFullYear()].concat(ftTutte().filter((f) => f.anno).map((f) => +f.anno)))].sort((a, b) => b - a);
+  box.innerHTML = '<div class="hd"><div><h2>Fatture</h2><p>Regime forfettario · fattura elettronica. Preparate qui, il file XML si carica gratis sul portale dell\'Agenzia delle Entrate.</p></div>' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="ftset">⚙ Dati fiscali</button><button class="btn" id="ftcsv">⬇ Registro (CSV)</button><button class="btn pr" id="ftnew">+ Nuova fattura</button></div></div>' +
+    (completo ? '' : '<div class="ft-ban"><div><b>Partita IVA non ancora configurata.</b> Potete già preparare le fatture in bozza; per emetterle servono i dati fiscali.<div class="mu sm" style="margin-top:4px">Manca: ' + esc(FC.erroriEmittente(e).join(' · ')) + '</div></div><button class="btn sm pr" id="ftset2">Inserisci i dati fiscali</button></div>') +
+    '<div class="ft-k">' +
+    '<div class="card kpi"><div class="l">Fatturato ' + FT.anno + '</div><div class="v">' + ftE(N.fatturato) + '</div><div class="mu sm">' + N.em.length + ' documenti emessi</div></div>' +
+    '<div class="card kpi"><div class="l">Incassato ' + FT.anno + '</div><div class="v" style="color:var(--ok)">' + ftE(N.incassato) + '</div><div class="mu sm">conta per le tasse (principio di cassa)</div></div>' +
+    '<div class="card kpi"><div class="l">Da incassare</div><div class="v">' + ftE(N.daInc) + '</div><div class="mu sm">' + N.nAperte + ' fatture aperte</div></div>' +
+    '<div class="card kpi"' + (N.nScad ? ' style="border-color:rgba(255,90,90,.45)"' : '') + '><div class="l">Scadute</div><div class="v"' + (N.nScad ? ' style="color:#FF8A8A"' : '') + '>' + ftE(N.scadute) + '</div><div class="mu sm">' + (N.nScad ? N.nScad + ' da sollecitare' : 'nessun ritardo') + '</div></div></div>' +
+    '<div class="ft-bar"><div class="ag-seg">' + [['registro', 'Registro'], ['incassi', 'Da incassare' + (N.nAperte ? ' (' + N.nAperte + ')' : '')], ['fisco', 'Riepilogo fiscale']].map((t) => '<button data-ftt="' + t[0] + '"' + (FT.tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>').join('') + '</div>' +
+    '<select class="in ft-anno" id="ftanno">' + anni.map((a) => '<option' + (a === FT.anno ? ' selected' : '') + '>' + a + '</option>').join('') + '</select></div>' +
+    '<div id="ftbody"></div>';
+  ({ registro: ftRegistro, incassi: ftIncassi, fisco: ftFisco })[FT.tab] ? ({ registro: ftRegistro, incassi: ftIncassi, fisco: ftFisco })[FT.tab]() : ftRegistro();
+  $('#ftnew').onclick = () => ftEditor(null);
+  $('#ftset').onclick = ftDatiFiscali; const s2 = $('#ftset2'); if (s2) s2.onclick = ftDatiFiscali;
+  $('#ftcsv').onclick = ftCsv;
+  $('#ftanno').onchange = (ev) => { FT.anno = +ev.target.value; rFatture(); };
+  box.querySelectorAll('[data-ftt]').forEach((b) => (b.onclick = () => { FT.tab = b.dataset.ftt; ftVista(); rFatture(); }));
+  ftBadgeMenu();
+}
+function ftRegistro() {
+  const b = $('#ftbody'), q = FT.cerca.toLowerCase();
+  let l = ftTutte().filter((f) => f.stato === 'bozza' || +f.anno === FT.anno);
+  const filtri = { tutte: () => true, bozze: (f) => f.stato === 'bozza', emesse: (f) => f.stato === 'emessa' && f.tipo !== 'TD04', aperte: (f) => ftResiduo(f) > 0, scadute: (f) => ftResiduo(f) > 0 && f.scadenza && f.scadenza < ftOggi(), nc: (f) => f.tipo === 'TD04', sdi: (f) => f.stato === 'emessa' && (f.sdi || {}).stato !== 'consegnata' && (f.sdi || {}).stato !== 'mancata_consegna' };
+  l = l.filter(filtri[FT.filtro] || filtri.tutte).filter((f) => !q || (ftCliente(f.cliente) + ' ' + ftNum(f) + ' ' + (f.righe || []).map((r) => r.descrizione).join(' ')).toLowerCase().includes(q));
+  l.sort((x, y) => (x.stato === 'bozza' ? 0 : 1) - (y.stato === 'bozza' ? 0 : 1) || (y.anno - x.anno) || (y.numero - x.numero) || String(y.aggiornato).localeCompare(String(x.aggiornato)));
+  b.innerHTML = '<div class="ft-fl"><div class="ft-chips">' + [['tutte', 'Tutte'], ['bozze', 'Bozze'], ['emesse', 'Emesse'], ['aperte', 'Da incassare'], ['scadute', 'Scadute'], ['sdi', 'Da sistemare con lo SdI'], ['nc', 'Note di credito']].map((c) => '<button data-ftf="' + c[0] + '"' + (FT.filtro === c[0] ? ' class="on"' : '') + '>' + c[1] + '</button>').join('') + '</div>' +
+    '<input class="in" id="ftq" placeholder="Cerca cliente, numero, descrizione…" value="' + esc(FT.cerca) + '"></div>' +
+    (l.length ? '<div class="card ft-tb"><div class="ft-tr ft-th"><span>Numero</span><span>Data</span><span>Cliente</span><span class="r">Totale</span><span>Incasso</span><span>SdI</span></div>' +
+      l.map((f) => { const t = ftTot(f), sd = FT_SDI[(f.sdi || {}).stato]; return '<button class="ft-tr" data-ftapri="' + esc(f.id) + '"><span class="ft-n">' + (f.tipo === 'TD04' ? '<i>NC</i> ' : '') + esc(ftNum(f)) + '</span><span>' + ftData(f.data) + '</span><span class="ft-cl"><b>' + esc(ftCliente(f.cliente)) + '</b><small>' + esc(((f.righe || [])[0] || {}).descrizione || '') + '</small></span><span class="r"><b>' + (f.tipo === 'TD04' ? '−' : '') + ftE(t.totale) + '</b></span><span>' + ftBadge(ftIncasso(f)) + '</span><span>' + (f.stato === 'emessa' && sd ? ftBadge(sd) : '<span class="mu sm">—</span>') + '</span></button>'; }).join('') + '</div>'
+      : '<div class="card ag-vuoto">' + (ftTutte().length ? 'Nessuna fattura con questi filtri.' : 'Ancora nessuna fattura.<br><button class="btn pr" id="ftnew2" style="margin-top:14px">+ Prepara la prima</button>') + '</div>');
+  b.querySelectorAll('[data-ftf]').forEach((x) => (x.onclick = () => { FT.filtro = x.dataset.ftf; ftVista(); ftRegistro(); }));
+  b.querySelectorAll('[data-ftapri]').forEach((x) => (x.onclick = () => ftDettaglio(x.dataset.ftapri)));
+  const n2 = $('#ftnew2'); if (n2) n2.onclick = () => ftEditor(null);
+  let tq; $('#ftq').oninput = (ev) => { clearTimeout(tq); tq = setTimeout(() => { FT.cerca = ev.target.value.trim(); const p = ev.target.selectionStart; ftRegistro(); const i = $('#ftq'); i.focus(); i.setSelectionRange(p, p); }, 200); };
+}
+function ftSollecito(f) {
+  const e = f.emittente || S.fatt.emittente || {};
+  return 'Buongiorno,\nvi scriviamo per ricordarvi che la fattura n. ' + ftNum(f) + ' del ' + ftData(f.data) + ', di ' + ftE(ftTot(f).totale) + ', risulta ancora da saldare' + (f.scadenza ? ' (scadenza ' + ftData(f.scadenza) + ')' : '') + '.\n' +
+    (ftIncassato(f) ? 'Abbiamo già ricevuto ' + ftE(ftIncassato(f)) + ': restano ' + ftE(ftResiduo(f)) + '.\n' : '') +
+    (e.iban ? 'Potete fare il bonifico su IBAN ' + e.iban + (e.nome ? ' intestato a ' + e.nome + ' ' + (e.cognome || '') : '') + ', indicando il numero della fattura.\n' : '') +
+    'Se avete già pagato, ignorate pure questo messaggio.\n\nGrazie, a presto\nSplash';
+}
+function ftIncassi() {
+  const b = $('#ftbody'), l = ftTutte().filter((f) => ftResiduo(f)).sort((x, y) => String(x.scadenza || '9').localeCompare(String(y.scadenza || '9')));
+  b.innerHTML = l.length ? '<div class="ft-inc">' + l.map((f) => { const t = ftTot(f), inc = ftIncassato(f), p = Math.round((inc / t.totale) * 100), st = ftIncasso(f);
+    return '<div class="card ft-ic" style="--c:' + st[1] + '"><div class="ft-ich"><div><b>' + esc(ftCliente(f.cliente)) + '</b><div class="mu sm">Fattura ' + esc(ftNum(f)) + ' del ' + ftData(f.data) + ' · scadenza ' + ftData(f.scadenza) + '</div></div>' + ftBadge(st) + '</div>' +
+      '<div class="ft-pr"><i style="width:' + p + '%"></i></div><div class="ft-ich" style="margin-top:6px"><span class="mu sm">Incassato ' + ftE(inc) + ' di ' + ftE(t.totale) + '</span><b>Restano ' + ftE(ftResiduo(f)) + '</b></div>' +
+      '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn sm pr" data-ftinc="' + esc(f.id) + '">€ Registra incasso</button><button class="btn sm" data-ftsol="' + esc(f.id) + '">Copia sollecito</button><button class="btn sm" data-ftapri="' + esc(f.id) + '">Apri</button></div></div>'; }).join('') + '</div>'
+    : '<div class="card ag-vuoto">Nessuna fattura da incassare. 🎉</div>';
+  b.querySelectorAll('[data-ftapri]').forEach((x) => (x.onclick = () => ftDettaglio(x.dataset.ftapri)));
+  b.querySelectorAll('[data-ftinc]').forEach((x) => (x.onclick = () => ftRegistraIncasso(ftTutte().find((f) => f.id === x.dataset.ftinc))));
+  b.querySelectorAll('[data-ftsol]').forEach((x) => (x.onclick = async () => { const t = ftSollecito(ftTutte().find((f) => f.id === x.dataset.ftsol)); try { await navigator.clipboard.writeText(t); toast('Testo del sollecito copiato'); } catch (e) { prompt('Copia il testo:', t); } }));
+}
+function ftFisco() {
+  const b = $('#ftbody'), e = (S.fatt && S.fatt.emittente) || {}, N = ftNumeri(FT.anno);
+  const coeff = +(e.coefficiente || 67), aliq = +(e.aliquota || 5), reddito = Math.round(N.incassato * coeff / 100), imposta = Math.round(reddito * aliq / 100);
+  const trim = [[1, 3, '31 maggio ' + FT.anno], [4, 6, '30 settembre ' + FT.anno], [7, 9, '30 novembre ' + FT.anno], [10, 12, '28 febbraio ' + (FT.anno + 1)]].map(([m0, m1, scad], i) => {
+    const l = N.em.filter((f) => { const m = +String(f.data).slice(5, 7); return m >= m0 && m <= m1 && ftTot(f).bollo; });
+    return '<tr><td>' + (i + 1) + '° trimestre</td><td>' + l.length + '</td><td class="r">' + ftE(l.length * 200) + '</td><td>' + scad + '</td></tr>';
+  }).join('');
+  const nums = N.em.map((f) => +f.numero).sort((a, b) => a - b), buchi = [];
+  for (let i = 1; i <= (nums[nums.length - 1] || 0); i++) if (!nums.includes(i)) buchi.push(i);
+  const pct = Math.min(100, (N.incassato / 8500000) * 100);
+  b.innerHTML = '<div class="ft-fg">' +
+    '<div class="card"><div class="og-h"><b>Stima delle tasse ' + FT.anno + '</b><span class="mu sm">forfettario ' + aliq + '%</span></div>' +
+    '<div class="ft-rw"><span>Incassato nell\'anno</span><b>' + ftE(N.incassato) + '</b></div><div class="ft-rw"><span>× coefficiente di redditività ' + coeff + '%</span><b>' + ftE(reddito) + '</b></div><div class="ft-rw tot"><span>Imposta sostitutiva stimata (' + aliq + '%)</span><b>' + ftE(imposta) + '</b></div>' +
+    '<p class="mu sm" style="margin:10px 0 0">Stima grezza: non toglie i contributi INPS (che si deducono) e non considera acconti già versati. Il coefficiente dipende dal codice ATECO (67% è quello dei servizi informatici): controllalo nei dati fiscali. Per il calcolo vero chiedi a un commercialista o al CAF.</p></div>' +
+    '<div class="card"><div class="og-h"><b>Soglia del forfettario</b><span class="mu sm">ricavi incassati</span></div><div class="ft-big">' + ftE(N.incassato) + ' <small>di 85.000,00 €</small></div><div class="ft-pr lg"><i style="width:' + pct + '%;background:' + (pct > 90 ? 'var(--ko)' : pct > 70 ? 'var(--wa)' : 'var(--ok)') + '"></i></div>' +
+    '<p class="mu sm" style="margin:10px 0 0">Sopra 85.000 € si esce dal forfettario dall\'anno dopo; sopra 100.000 € si esce subito e da quel momento si applica l\'IVA.</p></div>' +
+    '<div class="card"><div class="og-h"><b>Imposta di bollo da versare</b><span class="mu sm">2 € per ogni fattura sopra 77,47 €</span></div><table class="ft-t"><tr><th>Periodo</th><th>Fatture</th><th class="r">Importo</th><th>Scadenza F24</th></tr>' + trim + '</table>' +
+    '<p class="mu sm" style="margin:10px 0 0">L\'importo esatto lo calcola l\'Agenzia nel portale «Fatture e Corrispettivi» (sezione imposta di bollo), da dove si paga con F24. Se in un trimestre è poco si può versare insieme al successivo: controlla le regole dell\'anno.</p></div>' +
+    '<div class="card"><div class="og-h"><b>Controllo numerazione ' + FT.anno + '</b></div>' + (nums.length ? (buchi.length ? '<p style="color:#FFAAAA;margin:0">⚠ Mancano i numeri: ' + buchi.join(', ') + '</p>' : '<p style="color:var(--ok);margin:0">✓ Numerazione regolare: da 1 a ' + nums[nums.length - 1] + ' senza buchi.</p>') : '<p class="mu" style="margin:0">Nessuna fattura emessa nel ' + FT.anno + '.</p>') +
+    '<p class="mu sm" style="margin:10px 0 0">I numeri li assegna il sistema all\'emissione, in ordine di data: non si possono saltare né ripetere. Un documento sbagliato si storna con una nota di credito, non si cancella.</p></div></div>';
+}
+
+/* ---- dati fiscali ---- */
+function ftDatiFiscali() {
+  const e = Object.assign({ coefficiente: '67', aliquota: '5', scadenzaGiorni: '30' }, (S.fatt && S.fatt.emittente) || {});
+  const m = document.createElement('div'); m.id = 'ftmod'; m.className = 'ag-ov';
+  const campo = (k, l, ph, extra) => '<label>' + l + '<input class="in" data-fe="' + k + '" value="' + esc(e[k] || '') + '" placeholder="' + esc(ph || '') + '"' + (extra || '') + '></label>';
+  m.innerHTML = '<div class="ag-md ft-md" role="dialog" aria-modal="true" aria-label="Dati fiscali"><div class="ag-mt"><h3>Dati fiscali di chi fattura</h3><button class="x" data-ftchiudi aria-label="Chiudi">✕</button></div>' +
+    '<p class="mu sm" style="margin:0">Finiscono in ogni fattura emessa. Si possono salvare anche incompleti; per emettere servono tutti quelli obbligatori. Regime: <b>forfettario (RF19)</b>.</p>' +
+    '<div class="ft-g2">' + campo('nome', 'Nome *', 'Radu') + campo('cognome', 'Cognome *') + '</div>' + campo('nomeCommerciale', 'Nome commerciale (solo sul PDF)', 'Splash') +
+    '<div class="ft-g2">' + campo('piva', 'Partita IVA *', '11 cifre', ' inputmode="numeric" maxlength="11"') + campo('cf', 'Codice fiscale *', '16 caratteri', ' maxlength="16" style="text-transform:uppercase"') + '</div>' +
+    '<div class="ft-g4">' + campo('indirizzo', 'Indirizzo della sede *', 'Via …') + campo('civico', 'N. civico') + campo('cap', 'CAP *', '', ' inputmode="numeric" maxlength="5"') + campo('provincia', 'Prov. *', 'BO', ' maxlength="2" style="text-transform:uppercase"') + '</div>' + campo('comune', 'Comune *') +
+    '<div class="ft-g2">' + campo('iban', 'IBAN (per i bonifici)', 'IT…') + campo('banca', 'Banca') + '</div>' +
+    '<div class="ft-g3">' + campo('email', 'Email', 'assistenzasplash@gmail.com') + campo('pec', 'PEC') + campo('telefono', 'Telefono') + '</div>' +
+    '<div class="ft-g3"><label>Aliquota imposta<select class="in" data-fe="aliquota"><option value="5"' + (e.aliquota !== '15' ? ' selected' : '') + '>5% (primi 5 anni)</option><option value="15"' + (e.aliquota === '15' ? ' selected' : '') + '>15%</option></select></label>' + campo('coefficiente', 'Coefficiente di redditività %', '67', ' inputmode="numeric"') +
+    '<label>Pagamento entro<select class="in" data-fe="scadenzaGiorni">' + [['0', 'A vista'], ['15', '15 giorni'], ['30', '30 giorni'], ['60', '60 giorni'], ['90', '90 giorni']].map((o) => '<option value="' + o[0] + '"' + (String(e.scadenzaGiorni) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>' +
+    '<label class="ag-tg2"><input type="checkbox" data-fe="rivalsa"' + (e.rivalsa ? ' checked' : '') + '> Aggiungi la rivalsa INPS 4% (solo se iscritti alla Gestione separata INPS)</label>' +
+    campo('notaPiede', 'Nota in fondo al PDF (facoltativa)', 'Grazie per averci scelto!') +
+    '<div id="fe-st"></div><div class="ag-err" id="fe-e"></div>' +
+    '<div class="ag-ac"><span style="flex:1"></span><button class="btn" data-ftchiudi>Annulla</button><button class="btn pr" id="fe-ok">Salva i dati fiscali</button></div></div>';
+  document.body.appendChild(m);
+  const chiudi = () => m.remove();
+  m.querySelectorAll('[data-ftchiudi]').forEach((b) => (b.onclick = chiudi)); m.onclick = (ev) => { if (ev.target === m) chiudi(); };
+  const leggi = () => { const o = {}; m.querySelectorAll('[data-fe]').forEach((i) => (o[i.dataset.fe] = i.type === 'checkbox' ? i.checked : i.value.trim())); o.cf = o.cf.toUpperCase(); o.provincia = o.provincia.toUpperCase(); return o; };
+  const stato = () => { const x = FC.erroriEmittente(leggi()); $('#fe-st', m).innerHTML = x.length ? '<div class="ag-wn">Per emettere mancano: ' + esc(x.join(' · ')) + '</div>' : '<div class="ag-wn" style="background:rgba(43,212,125,.1);border-color:rgba(43,212,125,.35);color:#9FF0C4">✓ Dati completi: potete emettere le fatture.</div>'; };
+  m.querySelectorAll('[data-fe]').forEach((i) => (i.oninput = i.onchange = stato)); stato();
+  $('#fe-ok', m).onclick = async () => {
+    const b = $('#fe-ok', m); b.disabled = true;
+    try { const j = await api('emittente_salva', { emittente: leggi() }); if (j.ok) { S.fatt.emittente = j.emittente; chiudi(); toast(j.completo ? 'Dati fiscali completi ✓' : 'Dati salvati (ancora incompleti)'); rFatture(); return; } $('#fe-e', m).textContent = j.errore || 'Non salvato'; }
+    catch (x) { $('#fe-e', m).textContent = 'Connessione assente: non salvato.'; }
+    b.disabled = false;
+  };
+}
+
+/* ---- editor ---- */
+function ftEditor(f, modo) {
+  const e = (S.fatt && S.fatt.emittente) || {};
+  const nuova = !f;
+  const base = f ? JSON.parse(JSON.stringify(f)) : { id: ftNuovoId(), tipo: 'TD01', cliente: { tipo: 'azienda', nazione: 'IT' }, attivita: '', righe: [{ descrizione: '', quantita: '1', prezzo: '' }], opzioni: { modalita: 'MP05', rivalsa: !!e.rivalsa, bolloAlCliente: true, causale: '', scadenzaGiorni: String(e.scadenzaGiorni || '30') }, scadenza: '', note: '', versione: 0, collegata: null };
+  const c = Object.assign({ tipo: 'azienda', nazione: 'IT' }, base.cliente || {});
+  const titolo = modo === 'correggi' ? 'Correggi la fattura ' + ftNum(base) + ' (scartata)' : base.tipo === 'TD04' ? 'Nota di credito' + (base.collegata ? ' sulla fattura ' + base.collegata.numero : '') : nuova ? 'Nuova fattura' : 'Modifica bozza';
+  const att = S.att.filter((a) => a.stato !== 'Non contattare').slice().sort((a, b) => String(a.nome).localeCompare(String(b.nome)));
+  const m = document.createElement('div'); m.id = 'ftmod'; m.className = 'ag-ov';
+  const ci = (k, l, ph, extra) => '<label data-fc-w="' + k + '">' + l + '<input class="in" data-fc="' + k + '" value="' + esc(c[k] || '') + '" placeholder="' + esc(ph || '') + '"' + (extra || '') + '></label>';
+  m.innerHTML = '<div class="ag-md ft-md ft-wide" role="dialog" aria-modal="true" aria-label="' + esc(titolo) + '"><div class="ag-mt"><h3>' + esc(titolo) + '</h3><button class="x" data-ftchiudi aria-label="Chiudi">✕</button></div>' +
+    '<div class="ft-ed"><div class="ft-edl">' +
+    '<div class="ft-sez"><div class="ft-sh"><b>Cliente</b><div class="ag-seg sm"><button data-ct="azienda"' + (c.tipo !== 'privato' ? ' class="on"' : '') + '>Azienda / P.IVA</button><button data-ct="privato"' + (c.tipo === 'privato' ? ' class="on"' : '') + '>Privato</button></div></div>' +
+    '<label>Prendi i dati da una scheda<input class="in" id="fc-a" list="fc-al" placeholder="Scrivi il nome dell\'attività…" value="' + esc((S.att.find((a) => a.id === base.attivita) || {}).nome || '') + '"><datalist id="fc-al">' + att.map((a) => '<option value="' + esc(a.nome) + '">' + esc([a.comune, a.stato].filter(Boolean).join(' · ')) + '</option>').join('') + '</datalist></label>' +
+    '<div class="ft-az">' + ci('denominazione', 'Ragione sociale *', 'Officina Rossi Srl') + '<div class="ft-g2">' + ci('piva', 'Partita IVA', '11 cifre', ' inputmode="numeric" maxlength="11"') + ci('cf', 'Codice fiscale (se diverso)', '', ' maxlength="16" style="text-transform:uppercase"') + '</div></div>' +
+    '<div class="ft-pv"><div class="ft-g2">' + ci('nome', 'Nome *') + ci('cognome', 'Cognome *') + '</div>' + ci('cf', 'Codice fiscale *', '16 caratteri', ' maxlength="16" style="text-transform:uppercase" data-cf2="1"') + '</div>' +
+    '<div class="ft-g4">' + ci('indirizzo', 'Indirizzo *', 'Via …') + ci('civico', 'N.') + ci('cap', 'CAP *', '', ' inputmode="numeric" maxlength="5"') + ci('provincia', 'Prov. *', 'BO', ' maxlength="2" style="text-transform:uppercase"') + '</div>' +
+    '<div class="ft-g2">' + ci('comune', 'Comune *') + ci('nazione', 'Nazione', 'IT', ' maxlength="2" style="text-transform:uppercase"') + '</div>' +
+    '<div class="ft-g2">' + ci('codiceDestinatario', 'Codice destinatario SdI', '7 caratteri (se lo sa)', ' maxlength="7" style="text-transform:uppercase"') + ci('pec', 'PEC', 'se non ha il codice') + '</div>' +
+    '<p class="mu sm" style="margin:2px 0 0">Il codice destinatario lo chiedete al cliente. Se non ce l\'ha, lasciate vuoto: la fattura arriva comunque nel suo cassetto fiscale (e alla PEC, se la indicate).</p></div>' +
+    '<div class="ft-sez"><div class="ft-sh"><b>Cosa fatturate</b><div class="row" style="gap:6px"><button class="btn sm" id="fr-imp" hidden>Importa dal preventivo</button><button class="btn sm" id="fr-add">+ Riga</button></div></div><div id="fr-l"></div></div>' +
+    '<div class="ft-sez"><div class="ft-sh"><b>Pagamento</b></div><div class="ft-g3"><label>Modalità<select class="in" id="fo-m">' + Object.entries(FC.MODALITA).map(([k, v]) => '<option value="' + k + '"' + (base.opzioni.modalita === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label>' +
+    '<label>Scadenza<select class="in" id="fo-s">' + [['0', 'A vista'], ['15', '15 giorni'], ['30', '30 giorni'], ['60', '60 giorni'], ['90', '90 giorni'], ['data', 'Data precisa…']].map((o) => '<option value="' + o[0] + '"' + ((base.scadenza ? 'data' : String(base.opzioni.scadenzaGiorni || '30')) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' +
+    '<label id="fo-dw"' + (base.scadenza ? '' : ' hidden') + '>Paga entro il<input class="in" type="date" id="fo-d" value="' + esc(base.scadenza || '') + '"></label></div>' +
+    '<label class="ag-tg2"><input type="checkbox" id="fo-r"' + (base.opzioni.rivalsa ? ' checked' : '') + '> Rivalsa INPS 4%</label><label class="ag-tg2"><input type="checkbox" id="fo-b"' + (base.opzioni.bolloAlCliente !== false ? ' checked' : '') + '> Il bollo da 2 € lo paga il cliente (quando serve)</label>' +
+    '<label>Causale / descrizione in fattura (facoltativa)<input class="in" id="fo-c" maxlength="600" value="' + esc(base.opzioni.causale || '') + '" placeholder="es. Realizzazione sito web — acconto 50%"></label>' +
+    '<label>Note interne (non vanno in fattura)<textarea class="in" id="fo-n" rows="2" maxlength="3000">' + esc(base.note || '') + '</textarea></label></div>' +
+    '</div><div class="ft-edr"><div class="card ft-tot" id="ft-tot"></div><div id="ft-chk"></div></div></div>' +
+    '<div class="ag-err" id="ft-e"></div>' +
+    '<div class="ag-ac"><span style="flex:1"></span><button class="btn" data-ftchiudi>Annulla</button><button class="btn" id="ft-sv">' + (modo === 'correggi' ? 'Salva la correzione' : 'Salva bozza') + '</button>' + (modo === 'correggi' ? '' : '<button class="btn pr" id="ft-em">Salva ed emetti…</button>') + '</div></div>';
+  document.body.appendChild(m);
+  const chiudi = () => { m.remove(); document.removeEventListener('keydown', tasti, true); };
+  const tasti = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); chiudi(); } };
+  document.addEventListener('keydown', tasti, true);
+  m.querySelectorAll('[data-ftchiudi]').forEach((b) => (b.onclick = chiudi));
+  let righe = (base.righe || []).map((r) => Object.assign({}, r)), attId = base.attivita || '';
+  const tipoCli = () => (m.querySelector('[data-ct].on') || {}).dataset.ct || 'azienda';
+  const vis = () => { const p = tipoCli() === 'privato'; m.querySelector('.ft-az').hidden = p; m.querySelector('.ft-pv').hidden = !p; m.querySelectorAll('.ft-az input').forEach((i) => (i.disabled = p)); m.querySelectorAll('.ft-pv input').forEach((i) => (i.disabled = !p)); };
+  m.querySelectorAll('[data-ct]').forEach((b) => (b.onclick = () => { m.querySelectorAll('[data-ct]').forEach((x) => x.classList.toggle('on', x === b)); vis(); agg(); }));
+  vis();
+  const leggiCli = () => { const o = { tipo: tipoCli() }; m.querySelectorAll('[data-fc]').forEach((i) => { if (!i.disabled || !(i.dataset.fc in o)) if (!i.disabled) o[i.dataset.fc] = i.value.trim(); }); ['cf', 'provincia', 'nazione', 'codiceDestinatario'].forEach((k) => (o[k] = String(o[k] || '').toUpperCase())); if (!o.nazione) o.nazione = 'IT'; return o; };
+  const leggi = () => {
+    const sc = $('#fo-s', m).value;
+    return Object.assign({}, base, { cliente: leggiCli(), attivita: attId, righe: righe.map((r) => ({ descrizione: r.descrizione, quantita: r.quantita, prezzo: r.prezzo })),
+      opzioni: { modalita: $('#fo-m', m).value, rivalsa: $('#fo-r', m).checked, bolloAlCliente: $('#fo-b', m).checked, causale: $('#fo-c', m).value.trim(), scadenzaGiorni: sc === 'data' ? '' : sc },
+      scadenza: sc === 'data' ? $('#fo-d', m).value : '', note: $('#fo-n', m).value });
+  };
+  function disegnaRighe() {
+    $('#fr-l', m).innerHTML = '<div class="fr-h"><span>Descrizione</span><span>Q.tà</span><span>Prezzo €</span><span class="r">Totale</span><span></span></div>' + righe.map((r, i) => '<div class="fr"><textarea class="in" rows="1" data-fr="' + i + '" data-k="descrizione" maxlength="1000" placeholder="es. Realizzazione sito web">' + esc(r.descrizione || '') + '</textarea><input class="in" data-fr="' + i + '" data-k="quantita" inputmode="decimal" value="' + esc(r.quantita == null ? '1' : r.quantita) + '"><input class="in" data-fr="' + i + '" data-k="prezzo" inputmode="decimal" placeholder="0,00" value="' + esc(r.prezzo == null ? '' : r.prezzo) + '"><span class="r fr-t" data-frt="' + i + '"></span><button class="fr-x" data-frx="' + i + '" title="Togli la riga" aria-label="Togli la riga"' + (righe.length < 2 ? ' disabled' : '') + '>✕</button></div>').join('');
+    m.querySelectorAll('[data-fr]').forEach((i) => (i.oninput = () => { righe[+i.dataset.fr][i.dataset.k] = i.value; agg(); }));
+    m.querySelectorAll('[data-frx]').forEach((b) => (b.onclick = () => { righe.splice(+b.dataset.frx, 1); disegnaRighe(); agg(); }));
+  }
+  $('#fr-add', m).onclick = () => { righe.push({ descrizione: '', quantita: '1', prezzo: '' }); disegnaRighe(); agg(); const t = m.querySelectorAll('textarea[data-fr]'); t[t.length - 1].focus(); };
+  const prev = () => { const a = S.att.find((x) => x.id === attId); return a && a.offerta && a.offerta.preventivo ? a : null; };
+  const impBtn = () => { $('#fr-imp', m).hidden = !prev() || base.tipo === 'TD04'; };
+  $('#fr-imp', m).onclick = () => {
+    const a = prev(); if (!a) return; const p = a.offerta.preventivo, mesi = new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+    const nuove = [];
+    if (p.att) nuove.push({ descrizione: 'Quota di attivazione — ' + ((a.offerta.sel || []).map((k) => (SERVIZI[k] || {}).n).filter(Boolean).join(', ') || 'servizi digitali') + ' (preventivo n. ' + p.numero + ')', quantita: '1', prezzo: String(p.att) });
+    if (p.unaT) nuove.push({ descrizione: 'Lavori una tantum (preventivo n. ' + p.numero + ')', quantita: '1', prezzo: String(p.unaT) });
+    if (p.mese) nuove.push({ descrizione: 'Canone mensile servizi Splash — ' + mesi, quantita: '1', prezzo: String(p.mese) });
+    righe = righe.filter((r) => String(r.descrizione).trim() || String(r.prezzo).trim()).concat(nuove); disegnaRighe(); agg(); toast('Righe importate dal preventivo ' + p.numero + ': togli quelle che non fatturi ora');
+  };
+  $('#fc-a', m).oninput = () => {
+    const n = $('#fc-a', m).value.trim().toLowerCase(), a = S.att.find((x) => String(x.nome).toLowerCase() === n); attId = a ? a.id : ''; impBtn();
+    if (!a) return;
+    const set = (k, v) => { const i = m.querySelector('[data-fc="' + k + '"]:not([disabled])') || m.querySelector('[data-fc="' + k + '"]'); if (i && !i.value.trim() && v) i.value = v; };
+    set('denominazione', a.nome); set('indirizzo', a.indirizzo); set('comune', a.comune); set('piva', a.piva); set('pec', a.pec);
+    const cap = String(a.indirizzo || '').match(/\b(\d{5})\b/); if (cap) set('cap', cap[1]);
+    agg();
+  };
+  impBtn();
+  $('#fo-s', m).onchange = () => { $('#fo-dw', m).hidden = $('#fo-s', m).value !== 'data'; agg(); };
+  ['#fo-m', '#fo-r', '#fo-b', '#fo-d'].forEach((s) => ($(s, m).onchange = agg));
+  m.querySelectorAll('[data-fc]').forEach((i) => (i.oninput = agg));
+  function agg() {
+    const f = leggi(), t = FC.totali(f.righe, f.opzioni);
+    t.linee.forEach((l, i) => { const s = m.querySelector('[data-frt="' + i + '"]'); if (s) s.textContent = l.totale ? ftE(l.totale) : ''; });
+    $('#ft-tot', m).innerHTML = '<div class="ft-rw"><span>Imponibile</span><b>' + ftE(t.imponibile) + '</b></div>' + (t.rivalsa ? '<div class="ft-rw"><span>Rivalsa INPS 4%</span><b>' + ftE(t.rivalsa) + '</b></div>' : '') +
+      '<div class="ft-rw"><span>IVA</span><b class="mu">non applicata</b></div>' + (t.bollo ? '<div class="ft-rw"><span>Imposta di bollo' + (t.bolloCliente ? '' : ' (a vostro carico)') + '</span><b>' + ftE(t.bollo) + '</b></div>' : '<div class="ft-rw"><span>Imposta di bollo</span><b class="mu">non serve (sotto 77,47 €)</b></div>') +
+      '<div class="ft-rw tot"><span>' + (base.tipo === 'TD04' ? 'Totale da stornare' : 'Totale documento') + '</span><b>' + ftE(t.totale) + '</b></div><p class="mu sm" style="margin:10px 0 0;line-height:1.45">' + esc(FC.DICITURA) + '</p>';
+    const err = FC.erroriFattura(f), errE = FC.erroriEmittente(e);
+    $('#ft-chk', m).innerHTML = '<div class="card ft-chk"><b>Pronta per l\'emissione?</b>' + (err.length ? '<ul>' + err.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p style="color:var(--ok);margin:6px 0 0">✓ Dati della fattura completi</p>') +
+      (errE.length ? '<p class="mu sm" style="margin:8px 0 0">Dati fiscali di chi fattura ancora incompleti: la bozza si salva, l\'emissione no.</p>' : '') + '</div>';
+    const em = $('#ft-em', m); if (em) em.disabled = !!(err.length || errE.length);
+  }
+  disegnaRighe(); agg();
+  async function salva() {
+    const f = leggi(), b1 = $('#ft-sv', m), b2 = $('#ft-em', m); $('#ft-e', m).textContent = '';
+    if (!f.righe.some((r) => String(r.descrizione).trim() || String(r.prezzo).trim())) { $('#ft-e', m).textContent = 'Aggiungi almeno una riga.'; return null; }
+    b1.disabled = true; if (b2) b2.disabled = true;
+    try {
+      const j = await api('fattura_salva', { fattura: f });
+      if (j.ok) { ftAggiorna(j.fattura); return j.fattura; }
+      if (j.conflitto && j.fattura) { ftAggiorna(j.fattura); chiudi(); toast(j.errore); ftDettaglio(j.fattura.id); return null; }
+      $('#ft-e', m).textContent = j.errore || 'Non salvato';
+    } catch (x) { $('#ft-e', m).textContent = 'Connessione assente: non salvato.'; }
+    b1.disabled = false; agg(); return null;
+  }
+  $('#ft-sv', m).onclick = async () => { const f = await salva(); if (f) { chiudi(); toast(modo === 'correggi' ? 'Correzione salvata: scarica il nuovo XML e rimandalo' : 'Bozza salvata'); rFatture(); if (modo === 'correggi') ftDettaglio(f.id); } };
+  const em = $('#ft-em', m); if (em) em.onclick = async () => { const f = await salva(); if (f) { chiudi(); rFatture(); ftEmetti(f); } };
+  setTimeout(() => { const i = m.querySelector(c.tipo === 'privato' ? '[data-fc="nome"]' : '#fc-a'); if (i) i.focus(); }, 30);
+}
+
+/* ---- emissione ---- */
+function ftEmetti(f) {
+  const e = (S.fatt && S.fatt.emittente) || {}, errE = FC.erroriEmittente(e), err = FC.erroriFattura(f);
+  const ult = ftTutte().filter((x) => x.stato === 'emessa' && +x.anno === new Date().getFullYear()).sort((a, b) => b.numero - a.numero)[0];
+  const m = document.createElement('div'); m.id = 'ftmod'; m.className = 'ag-ov';
+  m.innerHTML = '<div class="ag-md ft-md" role="dialog" aria-modal="true" aria-label="Emetti"><div class="ag-mt"><h3>Emetti ' + (f.tipo === 'TD04' ? 'la nota di credito' : 'la fattura') + '</h3><button class="x" data-ftchiudi aria-label="Chiudi">✕</button></div>' +
+    (errE.length || err.length ? '<div class="ag-wn ko">Non si può ancora emettere. Mancano: ' + esc(errE.concat(err).join(' · ')) + '</div>' :
+      '<p style="margin:0">Cliente: <b>' + esc(ftCliente(f.cliente)) + '</b> · Totale <b>' + ftE(ftTot(f).totale) + '</b></p>' +
+      '<label>Data del documento<input class="in" type="date" id="fe-d" value="' + ftOggi() + '" max="' + ftOggi() + '"' + (ult ? ' min="' + ult.data + '"' : '') + '></label>' +
+      '<div class="ag-wn">Il numero (' + (ult ? 'sarà il ' + (ult.numero + 1) : 'sarà il primo dell\'anno') + ') viene assegnato adesso ed è <b>definitivo</b>: da quel momento la fattura non si modifica più (si corregge solo con una nota di credito). Poi va inviata allo SdI <b>entro 12 giorni</b> dalla data.</div>') +
+    '<div class="ag-err" id="fe-e"></div><div class="ag-ac"><span style="flex:1"></span><button class="btn" data-ftchiudi>Annulla</button>' + (errE.length || err.length ? (errE.length ? '<button class="btn pr" id="fe-set">Completa i dati fiscali</button>' : '') : '<button class="btn pr" id="fe-ok">Emetti</button>') + '</div></div>';
+  document.body.appendChild(m);
+  const chiudi = () => m.remove();
+  m.querySelectorAll('[data-ftchiudi]').forEach((b) => (b.onclick = chiudi));
+  const s = $('#fe-set', m); if (s) s.onclick = () => { chiudi(); ftDatiFiscali(); };
+  const ok = $('#fe-ok', m); if (ok) ok.onclick = async () => {
+    ok.disabled = true;
+    try {
+      const j = await api('fattura_emetti', { id: f.id, versione: f.versione, data: $('#fe-d', m).value });
+      if (j.ok) { ftAggiorna(j.fattura); chiudi(); toast((j.fattura.tipo === 'TD04' ? 'Nota di credito ' : 'Fattura ') + j.fattura.numero + '/' + j.fattura.anno + ' emessa'); rFatture(); ftDettaglio(j.fattura.id); return; }
+      if (j.fattura) ftAggiorna(j.fattura);
+      $('#fe-e', m).textContent = j.errore || 'Non emessa';
+    } catch (x) { $('#fe-e', m).textContent = 'Connessione assente: non emessa.'; }
+    ok.disabled = false;
+  };
+}
+
+/* ---- documento (anteprima e PDF di cortesia) ---- */
+function ftDocumento(f) {
+  const e = f.emittente || (S.fatt && S.fatt.emittente) || {}, c = f.cliente || {}, t = ftTot(f);
+  const ind = (o) => esc([[o.indirizzo, o.civico].filter(Boolean).join(' '), [o.cap, o.comune, o.provincia ? '(' + o.provincia + ')' : ''].filter(Boolean).join(' ')].filter(Boolean).join(' — '));
+  return '<div class="ft-doc"><div class="ft-dh"><div><div class="ft-lg">' + esc(e.nomeCommerciale || 'Splash') + '</div><div>' + esc([e.nome, e.cognome].filter(Boolean).join(' ')) + '</div><div>' + ind(e) + '</div>' +
+    (e.piva ? '<div>P.IVA ' + esc(e.piva) + ' · C.F. ' + esc(e.cf || '') + '</div>' : '<div class="ft-miss">Partita IVA da inserire</div>') + (e.email ? '<div>' + esc(e.email) + (e.pec ? ' · PEC ' + esc(e.pec) : '') + '</div>' : '') + '</div>' +
+    '<div class="ft-dn"><div class="ft-dt">' + (f.tipo === 'TD04' ? 'NOTA DI CREDITO' : 'FATTURA') + '</div><div><b>N. ' + esc(f.stato === 'bozza' ? '— (bozza)' : f.numero + '/' + f.anno) + '</b></div><div>Data ' + (f.stato === 'bozza' ? '—' : ftData(f.data)) + '</div>' + (f.collegata ? '<div>Storno della fattura ' + esc(f.collegata.numero) + (f.collegata.data ? ' del ' + ftData(f.collegata.data) : '') + '</div>' : '') + '</div></div>' +
+    '<div class="ft-dc"><div class="mu">Spett.le</div><b>' + esc(ftCliente(c)) + '</b><div>' + ind(c) + '</div><div>' + (c.piva ? 'P.IVA ' + esc(c.piva) : '') + (c.cf ? (c.piva ? ' · ' : '') + 'C.F. ' + esc(c.cf) : '') + '</div>' + (c.codiceDestinatario ? '<div>Codice destinatario ' + esc(c.codiceDestinatario) + '</div>' : '') + (c.pec ? '<div>PEC ' + esc(c.pec) + '</div>' : '') + '</div>' +
+    (f.opzioni && f.opzioni.causale ? '<p class="ft-ca">' + esc(f.opzioni.causale) + '</p>' : '') +
+    '<table class="ft-dl"><tr><th>Descrizione</th><th class="r">Q.tà</th><th class="r">Prezzo</th><th class="r">Importo</th></tr>' + FC.totali(f.righe, f.opzioni).linee.map((l) => '<tr><td>' + esc(l.descrizione) + '</td><td class="r">' + String(l.quantita).replace('.', ',') + '</td><td class="r">' + ftE(l.prezzo) + '</td><td class="r">' + ftE(l.totale) + '</td></tr>').join('') + '</table>' +
+    '<div class="ft-ds"><div><div class="ft-rw"><span>Imponibile</span><b>' + ftE(t.imponibile) + '</b></div>' + (t.rivalsa ? '<div class="ft-rw"><span>Rivalsa INPS 4%</span><b>' + ftE(t.rivalsa) + '</b></div>' : '') + '<div class="ft-rw"><span>IVA</span><b>non applicata</b></div>' +
+    (t.bollo ? '<div class="ft-rw"><span>Imposta di bollo (virtuale)</span><b>' + (t.bolloCliente ? ftE(t.bollo) : 'assolta') + '</b></div>' : '') + '<div class="ft-rw tot"><span>Totale</span><b>' + ftE(t.totale) + '</b></div></div></div>' +
+    '<div class="ft-dp"><b>Pagamento:</b> ' + esc(FC.MODALITA[(f.opzioni || {}).modalita] || 'Bonifico') + (f.scadenza ? ' entro il ' + ftData(f.scadenza) : '') + ((f.opzioni || {}).modalita === 'MP05' && e.iban ? ' · IBAN <b>' + esc(e.iban) + '</b>' + (e.banca ? ' (' + esc(e.banca) + ')' : '') : '') + '</div>' +
+    '<div class="ft-dd">' + esc(FC.DICITURA) + (t.bollo ? ' ' + esc(FC.DICITURA_BOLLO) : '') + '</div>' + (e.notaPiede ? '<div class="ft-dd">' + esc(e.notaPiede) + '</div>' : '') +
+    '<div class="ft-dd ft-cort">' + (f.stato === 'bozza' ? 'BOZZA — documento non valido ai fini fiscali.' : 'Copia di cortesia priva di valore fiscale ai sensi dell\'art. 21 DPR 633/72: l\'originale è il file elettronico trasmesso al Sistema di Interscambio.') + '</div></div>';
+}
+function ftPdf(f) {
+  const w = window.open('', '_blank'); if (!w) { toast('Il browser ha bloccato la finestra: consenti i popup'); return; }
+  w.opener = null;
+  w.document.open();
+  w.document.write('<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>' + esc((f.tipo === 'TD04' ? 'Nota di credito ' : 'Fattura ') + (f.stato === 'bozza' ? 'bozza' : f.numero + '-' + f.anno) + ' - ' + ftCliente(f.cliente)) + '</title><style>' + FT_CSS_DOC + 'body{margin:0;background:#eceef2;font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#15171c}.bar{position:sticky;top:0;display:flex;gap:8px;justify-content:center;padding:10px;background:#15171c}.bar button{border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}.pg{max-width:800px;margin:24px auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.12)}@media print{.bar{display:none}body{background:#fff}.pg{box-shadow:none;margin:0;max-width:none}}</style></head><body><div class="bar"><button onclick="window.print()">Stampa o salva PDF</button><button onclick="window.close()">Chiudi</button></div><div class="pg">' + ftDocumento(f) + '</div></body></html>');
+  w.document.close();
+}
+const FT_CSS_DOC = '.ft-doc{padding:40px 44px;color:#15171c;background:#fff;font-size:13px;line-height:1.45}.ft-doc .mu{color:#6b7280}.ft-dh{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #15171c;padding-bottom:18px}.ft-lg{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}.ft-dn{text-align:right}.ft-dt{font-size:20px;font-weight:800;letter-spacing:.08em;margin-bottom:6px}.ft-miss{color:#c2410c;font-weight:600}.ft-dc{margin:22px 0 14px;padding:14px 16px;background:#f5f6f8;border-radius:8px;max-width:420px;margin-left:auto}.ft-ca{margin:10px 0;font-weight:600}.ft-dl{width:100%;border-collapse:collapse;margin-top:10px}.ft-dl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6b7280;border-bottom:1px solid #d1d5db;padding:8px 6px}.ft-dl td{border-bottom:1px solid #eef0f3;padding:9px 6px;vertical-align:top}.ft-doc .r{text-align:right;white-space:nowrap}.ft-ds{display:flex;justify-content:flex-end;margin-top:14px}.ft-ds>div{min-width:280px}.ft-doc .ft-rw{display:flex;justify-content:space-between;gap:16px;padding:4px 0}.ft-doc .ft-rw.tot{border-top:2px solid #15171c;margin-top:6px;padding-top:8px;font-size:16px}.ft-dp{margin-top:18px}.ft-dd{margin-top:12px;font-size:11px;color:#4b5563}.ft-cort{border-top:1px solid #e5e7eb;padding-top:10px;color:#6b7280;font-style:italic}';
+
+/* ---- dettaglio ---- */
+function ftDettaglio(id) {
+  const f = ftTutte().find((x) => x.id === id); if (!f) return;
+  const vecchio = $('#ftmod'); if (vecchio) vecchio.remove();
+  const sdi = f.sdi || {}, t = ftTot(f), em = f.stato === 'emessa', scart = em && sdi.stato === 'scartata';
+  const m = document.createElement('div'); m.id = 'ftmod'; m.className = 'ag-ov';
+  m.innerHTML = '<div class="ag-md ft-md ft-wide" role="dialog" aria-modal="true" aria-label="Fattura"><div class="ag-mt"><h3>' + (f.tipo === 'TD04' ? 'Nota di credito ' : 'Fattura ') + esc(ftNum(f)) + ' · ' + esc(ftCliente(f.cliente)) + '</h3><button class="x" data-ftchiudi aria-label="Chiudi">✕</button></div>' +
+    '<div class="ft-dv"><div class="ft-pap">' + ftDocumento(f) + '</div><div class="ft-side">' +
+    '<div class="card"><div class="ft-rw"><span>Stato</span>' + ftBadge(ftIncasso(f)) + '</div>' + (em ? '<div class="ft-rw"><span>SdI</span>' + ftBadge(FT_SDI[sdi.stato] || FT_SDI.da_inviare) + '</div>' : '') + '<div class="ft-rw"><span>Totale</span><b>' + ftE(t.totale) + '</b></div>' + (em && f.tipo !== 'TD04' ? '<div class="ft-rw"><span>Incassato</span><b>' + ftE(ftIncassato(f)) + '</b></div>' : '') + '</div>' +
+    (f.stato === 'bozza' ? '<div class="ft-acts"><button class="btn pr" id="fd-em">Emetti…</button><button class="btn" id="fd-mod">Modifica</button><button class="btn" id="fd-pdf">Anteprima PDF</button><button class="btn ko" id="fd-del">Elimina bozza</button></div>' :
+      '<div class="ft-acts"><button class="btn pr" id="fd-xml">⬇ Scarica XML per lo SdI</button><button class="btn" id="fd-pdf">PDF di cortesia</button>' + (f.tipo !== 'TD04' && ftResiduo(f) ? '<button class="btn" id="fd-inc">€ Registra incasso</button>' : '') + (scart ? '<button class="btn" id="fd-cor">Correggi e rimanda</button>' : '') + (f.tipo !== 'TD04' ? '<button class="btn" id="fd-nc">Nota di credito</button>' : '') + '<button class="btn" id="fd-dup">Duplica in bozza</button></div>' +
+      '<div class="card"><b>Stato con lo SdI</b><div class="ft-g2" style="margin-top:8px;grid-template-columns:1fr auto"><select class="in" id="fd-s">' + Object.entries(FT_SDI).map(([k, v]) => '<option value="' + k + '"' + ((sdi.stato || 'da_inviare') === k ? ' selected' : '') + '>' + v[0] + '</option>').join('') + '</select><button class="btn sm" id="fd-ss">Aggiorna</button></div><input class="in" id="fd-sn" placeholder="Nota (es. motivo dello scarto)" value="' + esc(sdi.nota || '') + '" style="margin-top:8px;height:40px;font-size:14px">' +
+      '<details class="ft-how"><summary>Come si invia allo SdI (gratis)</summary><ol><li>Scarica il file XML qui sopra.</li><li>Entra in «Fatture e Corrispettivi» sul sito dell\'Agenzia delle Entrate (SPID o CIE).</li><li>Fatture elettroniche → Trasmissione → carica il file e invia.</li><li>Torna qui e segna «Inviata»; quando arriva la ricevuta, «Consegnata» (o «Nel cassetto fiscale» se il cliente non ha un recapito).</li><li>Se arriva uno scarto: segna «Scartata», poi «Correggi e rimanda» entro 5 giorni (stesso numero e data).</li></ol></details></div>' +
+      (f.tipo !== 'TD04' ? '<div class="card"><b>Incassi</b>' + ((f.pagamenti || []).length ? (f.pagamenti || []).map((p, i) => '<div class="ft-rw"><span>' + ftData(p.data) + ' · ' + esc(FC.MODALITA[p.metodo] || '') + (p.da ? ' · ' + esc(NOMI_SALUTO[p.da] || p.da) : '') + '</span><span><b>' + ftE(p.importo) + '</b> <button class="fr-x" data-fdtogli="' + i + '" title="Togli questo incasso" aria-label="Togli questo incasso">✕</button></span></div>').join('') : '<p class="mu sm" style="margin:6px 0 0">Nessun incasso registrato.</p>') + '</div>' : '')) +
+    '<div class="mu sm ft-meta">Creata da ' + esc(NOMI_SALUTO[f.creatoDa] || f.creatoDa || '—') + (f.creato ? ' il ' + ftData(f.creato) : '') + (f.aggiornatoDa ? ' · ultima modifica di ' + esc(NOMI_SALUTO[f.aggiornatoDa] || f.aggiornatoDa) : '') + (f.attivita ? ' · <a href="#" id="fd-sch">apri la scheda</a>' : '') + (f.note ? '<div style="margin-top:6px">📝 ' + esc(f.note) + '</div>' : '') + '</div>' +
+    '<div class="ag-err" id="fd-e"></div></div></div></div>';
+  document.body.appendChild(m);
+  const chiudi = () => { m.remove(); document.removeEventListener('keydown', tasti, true); };
+  const tasti = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); chiudi(); } };
+  document.addEventListener('keydown', tasti, true);
+  m.querySelectorAll('[data-ftchiudi]').forEach((b) => (b.onclick = chiudi)); m.onclick = (ev) => { if (ev.target === m) chiudi(); };
+  const on = (s, fn) => { const b = $(s, m); if (b) b.onclick = fn; };
+  const err = (j) => { $('#fd-e', m).textContent = j.errore || 'Operazione non riuscita'; if (j.fattura) { ftAggiorna(j.fattura); } };
+  on('#fd-pdf', () => ftPdf(f));
+  on('#fd-mod', () => { chiudi(); ftEditor(f); });
+  on('#fd-em', () => { chiudi(); ftEmetti(f); });
+  on('#fd-cor', () => { chiudi(); ftEditor(f, 'correggi'); });
+  on('#fd-inc', () => ftRegistraIncasso(f));
+  on('#fd-sch', (ev) => { ev.preventDefault(); chiudi(); apri(f.attivita); });
+  on('#fd-del', async () => { if (!confirm('Eliminare questa bozza?')) return; const j = await api('fattura_elimina', { id: f.id, versione: f.versione }); if (j.ok) { S.fatt.fatture = ftTutte().filter((x) => x.id !== f.id); chiudi(); toast('Bozza eliminata'); rFatture(); } else err(j); });
+  on('#fd-xml', () => {
+    const e = f.emittente || {}; if (FC.erroriEmittente(e).length) { $('#fd-e', m).textContent = 'Mancano i dati fiscali in questa fattura.'; return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([FC.xml(f, e)], { type: 'application/xml' })); a.download = FC.nomeFile(f, e); document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast('Scaricato ' + a.download + ': caricalo su «Fatture e Corrispettivi»');
+  });
+  on('#fd-ss', async () => { const j = await api('fattura_sdi', { id: f.id, versione: f.versione, sdi: { stato: $('#fd-s', m).value, nota: $('#fd-sn', m).value } }); if (j.ok) { ftAggiorna(j.fattura); toast('Stato SdI aggiornato'); rFatture(); ftDettaglio(f.id); } else err(j); });
+  m.querySelectorAll('[data-fdtogli]').forEach((b) => (b.onclick = async () => { if (!confirm('Togliere questo incasso?')) return; const j = await api('fattura_pagamento', { id: f.id, versione: f.versione, togli: +b.dataset.fdtogli }); if (j.ok) { ftAggiorna(j.fattura); rFatture(); ftDettaglio(f.id); } else err(j); }));
+  on('#fd-nc', () => { chiudi(); ftEditor(Object.assign(JSON.parse(JSON.stringify(f)), { id: ftNuovoId(), tipo: 'TD04', stato: 'bozza', numero: '', anno: '', data: '', versione: 0, pagamenti: [], sdi: {}, scadenza: '', note: '', collegata: { id: f.id, numero: f.numero + '/' + f.anno, data: f.data } })); });
+  on('#fd-dup', () => { chiudi(); ftEditor(Object.assign(JSON.parse(JSON.stringify(f)), { id: ftNuovoId(), tipo: 'TD01', stato: 'bozza', numero: '', anno: '', data: '', versione: 0, pagamenti: [], sdi: {}, scadenza: '', collegata: null })); });
+}
+function ftRegistraIncasso(f) {
+  if (!f) return;
+  const m = document.createElement('div'); m.className = 'ag-ov'; m.id = 'ftinc';
+  m.innerHTML = '<div class="ag-md ft-md" role="dialog" aria-modal="true" aria-label="Registra incasso"><div class="ag-mt"><h3>Registra incasso · ' + esc(ftNum(f)) + '</h3><button class="x" data-ftchiudi aria-label="Chiudi">✕</button></div>' +
+    '<p class="mu" style="margin:0">' + esc(ftCliente(f.cliente)) + ' · restano <b style="color:var(--tx)">' + ftE(ftResiduo(f)) + '</b></p>' +
+    '<div class="ft-g3"><label>Data<input class="in" type="date" id="fi-d" value="' + ftOggi() + '" max="' + ftOggi() + '"></label><label>Importo €<input class="in" id="fi-i" inputmode="decimal" value="' + FC.euro(ftResiduo(f)).replace('.', ',') + '"></label><label>Metodo<select class="in" id="fi-m">' + Object.entries(FC.MODALITA).map(([k, v]) => '<option value="' + k + '"' + (((f.opzioni || {}).modalita || 'MP05') === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></label></div>' +
+    '<label>Nota<input class="in" id="fi-n" maxlength="200" placeholder="es. bonifico CRO …"></label><div class="ag-err" id="fi-e"></div>' +
+    '<div class="ag-ac"><span style="flex:1"></span><button class="btn" data-ftchiudi>Annulla</button><button class="btn pr" id="fi-ok">Registra</button></div></div>';
+  document.body.appendChild(m);
+  const chiudi = () => m.remove(); m.querySelectorAll('[data-ftchiudi]').forEach((b) => (b.onclick = chiudi));
+  $('#fi-ok', m).onclick = async () => {
+    const b = $('#fi-ok', m); b.disabled = true;
+    try {
+      const j = await api('fattura_pagamento', { id: f.id, versione: f.versione, pagamento: { data: $('#fi-d', m).value, importo: $('#fi-i', m).value, metodo: $('#fi-m', m).value, nota: $('#fi-n', m).value } });
+      if (j.ok) { ftAggiorna(j.fattura); chiudi(); toast(ftResiduo(j.fattura) ? 'Incasso registrato' : 'Fattura saldata ✓'); rFatture(); if ($('#ftmod')) ftDettaglio(f.id); return; }
+      if (j.fattura) ftAggiorna(j.fattura); $('#fi-e', m).textContent = j.errore || 'Non registrato';
+    } catch (x) { $('#fi-e', m).textContent = 'Connessione assente: non registrato.'; }
+    b.disabled = false;
+  };
+}
+function ftCsv() {
+  const r = [['Numero', 'Tipo', 'Data', 'Cliente', 'P.IVA', 'Codice fiscale', 'Imponibile', 'Rivalsa', 'Bollo', 'Totale', 'Incassato', 'Da incassare', 'Scadenza', 'Stato SdI']];
+  ftTutte().filter((f) => f.stato === 'emessa' && +f.anno === FT.anno).sort((a, b) => a.numero - b.numero).forEach((f) => { const t = ftTot(f), s = (f.tipo === 'TD04' ? -1 : 1); r.push([f.numero + '/' + f.anno, f.tipo === 'TD04' ? 'Nota di credito' : 'Fattura', ftData(f.data), ftCliente(f.cliente), (f.cliente || {}).piva || '', (f.cliente || {}).cf || '', FC.euro(s * t.imponibile), FC.euro(s * t.rivalsa), FC.euro(t.bollo), FC.euro(s * t.totale), FC.euro(ftIncassato(f)), FC.euro(ftResiduo(f)), ftData(f.scadenza), (FT_SDI[(f.sdi || {}).stato] || ['Da inviare'])[0]]); });
+  if (r.length === 1) { toast('Nessuna fattura emessa nel ' + FT.anno); return; }
+  const cella = (v) => { v = String(v); if (/^-?\d+\.\d{2}$/.test(v)) return v.replace('.', ','); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };   /* niente formule nascoste in Excel */
+  const csv = '\ufeff' + r.map((x) => x.map(cella).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'registro-fatture-' + FT.anno + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast('Registro ' + FT.anno + ' esportato (si apre con Excel)');
+  return csv;
+}
 
 }
 </script>
